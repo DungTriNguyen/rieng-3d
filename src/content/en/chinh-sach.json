@@ -1,0 +1,159 @@
+{
+  "dat-hang": {
+    "ten": "Orders and payment",
+    "tieuDe": "Orders and payment",
+    "moDau": "This site does not take payments. You agree on the item, the price and the delivery date with us in the chat, then pay by bank transfer.",
+    "seo": {
+      "tieuDe": "Order and payment policy",
+      "moTa": "How we confirm a personalised order: approve the image first, {datCocPhanTram}% deposit, {suaHinhLan} free rounds of changes, and when you can still cancel."
+    },
+    "muc": [
+      {
+        "de": "When an order is confirmed",
+        "doan": [
+          "An order is confirmed once three things are done: you approved the image, we gave you the price and delivery date, and you paid the deposit. Until then you can change or drop it at any time."
+        ]
+      },
+      {
+        "de": "Prices",
+        "doan": [
+          "Prices on the site are for one item and do not include delivery. If a price starts with “from”, it depends on size or difficulty, and we tell you the final figure before you pay a deposit."
+        ],
+        "y": [
+          "We charge nothing beyond the agreed price and the delivery fee we told you.",
+          "If you need an invoice, ask before the deposit so we can tell you whether we can issue one."
+        ]
+      },
+      {
+        "de": "Deposit",
+        "doan": [
+          "Personalised items need a {datCocPhanTram}% deposit before printing. The rest is paid the way we agreed when the order was confirmed."
+        ]
+      },
+      {
+        "de": "Changes and cancellations",
+        "y": [
+          "The approval image can be changed {suaHinhLan} times at no extra cost.",
+          "If you cancel before the machine starts, we return the deposit.",
+          "Once the machine has started we cannot cancel, because the item already carries your name."
+        ]
+      }
+    ]
+  },
+  "giao-hang": {
+    "ten": "Delivery",
+    "tieuDe": "Delivery",
+    "moDau": "We ship anywhere in Vietnam by courier. Before it goes out, you get a photo of your finished item.",
+    "seo": {
+      "tieuDe": "Delivery policy, anywhere in Vietnam",
+      "moTa": "Personalised items delivered across Vietnam, {giaoHangNgay} after they are finished. You know the fee before you pay and see a photo before we ship."
+    },
+    "muc": [
+      {
+        "de": "How long it takes",
+        "doan": [
+          "Each item shows how long it takes to make, counted from when you approve the image and pay the deposit. Once it ships, it usually arrives in {giaoHangNgay}. Remote areas and the days before a holiday can take longer."
+        ],
+        "dan": {
+          "ten": "Lead time for each item"
+        }
+      },
+      {
+        "de": "Delivery fee",
+        "doan": [
+          "The fee depends on where it goes and the size of the box. We give you the exact amount before you pay."
+        ]
+      },
+      {
+        "de": "When it arrives",
+        "y": [
+          "If the box is crushed or wet, take a photo before you open it.",
+          "Film a short clip while opening it. If something is broken, it makes things easier for both of us.",
+          "If nobody is home, tell us so we can arrange another day. Do not let the parcel sit in the sun."
+        ]
+      },
+      {
+        "de": "Orders with a deadline",
+        "doan": [
+          "If the gift is for a certain day, tell us that date in your first message. If we cannot make it we say so right away, instead of taking the order and missing it."
+        ]
+      }
+    ]
+  },
+  "doi-tra": {
+    "ten": "Returns and reprints",
+    "tieuDe": "Returns and reprints",
+    "moDau": "If the fault is ours or the courier's, we cover it. An item made exactly as you approved cannot be returned for a change of mind.",
+    "seo": {
+      "tieuDe": "Returns and reprints policy",
+      "moTa": "Broken, misspelled or wrong colour compared with the image you approved: tell us within {baoLoiNgay} days and we reprint or refund, and pay the shipping."
+    },
+    "muc": [
+      {
+        "de": "We reprint or refund when",
+        "y": [
+          "The item is broken, cracked or missing a part when you receive it.",
+          "The text, accents, colour or size differ from the image you approved.",
+          "The real item looks clearly different from the photo we sent before shipping."
+        ]
+      },
+      {
+        "de": "How to report a problem",
+        "doan": [
+          "Message us within {baoLoiNgay} days of delivery with photos of the problem and your reference code. You choose a reprint or a refund. We pay the shipping both ways."
+        ]
+      },
+      {
+        "de": "We cannot take it back when",
+        "y": [
+          "You change your mind after the machine has started.",
+          "The mistake was already in the image you approved. Please check every accent before you say yes.",
+          "It warped or melted in a hot car, near a stove or in strong sun."
+        ]
+      },
+      {
+        "de": "What is normal for a 3D print",
+        "doan": [
+          "Fine layer lines, small dots where a layer starts and a slight colour difference between two spools of plastic are part of this way of making things. They do not count as faults."
+        ]
+      }
+    ]
+  },
+  "du-lieu": {
+    "ten": "Your data",
+    "tieuDe": "Your data",
+    "moDau": "This site has no accounts and does not ask for a phone number. The name you type stays on your device until you send it to us yourself.",
+    "seo": {
+      "tieuDe": "How we use the names and photos you send",
+      "moTa": "This site does not store names on a server and needs no account. Names and photos you send in the chat are used only to make your item. We ask before posting."
+    },
+    "muc": [
+      {
+        "de": "On this site",
+        "y": [
+          "The names you type and the list you save are kept in the browser on your device. Clear your browser data and they are gone.",
+          "A preview link contains your text and choices. Anyone with the link can see it, so send it only to people you want to show it to.",
+          "The site has no advertising tools and does not follow you to other sites."
+        ]
+      },
+      {
+        "de": "In the chat",
+        "doan": [
+          "We use the name, photos and address you send on Zalo, Messenger, Instagram or Telegram to make and deliver your item. The courier gets your address and phone number. Nobody else does."
+        ]
+      },
+      {
+        "de": "Photos of finished items",
+        "doan": [
+          "The item carries your real name, so we ask before posting a photo of it online. If you say no, we do not post it."
+        ]
+      },
+      {
+        "de": "Deleting it",
+        "doan": [
+          "Message us and we delete the photos and files you sent. We may need to keep the delivery details of a finished order for a while to settle questions with the courier."
+        ]
+      }
+    ]
+  }
+}

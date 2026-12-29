@@ -1,0 +1,81 @@
+import type { DipDayDu, MonDayDu } from "@/domain/mon";
+import type { NgonNgu } from "@/domain/ngon-ngu";
+import { NutNhan } from "@/features/nhan-tin";
+import { thuongHieu } from "@/shared/config/brand";
+import { chuTheo } from "@/shared/config/chu-theo";
+import { lienHe } from "@/shared/config/lien-he";
+import { chuTrangTin, TRANG_MENU } from "@/shared/config/trang-thong-tin";
+import { Logo } from "@/shared/ui/logo";
+import { LienKet } from "@/shared/ui/lien-ket";
+import { NutNgonNgu } from "./nut-ngon-ngu";
+
+const LK = "inline-flex min-h-11 items-center py-1.5 leading-snug text-phu hover:text-chu hover:underline lg:min-h-9";
+
+const DE = "mb-2 font-b text-base font-semibold tracking-normal text-chu";
+
+/** Chân trang chỉ dẫn tới vài món đầu, còn lại xem ở trang tất cả món. */
+const SO_MON = 7;
+
+type Muc = { ten: string; href: string };
+type Trang = { slug: string; ten: string };
+
+function Cot({ de, ds }: { de: string; ds: Muc[] }) {
+  return (
+    <div>
+      <h2 className={DE}>{de}</h2>
+      <ul>
+        {ds.map((m) => (
+          <li key={m.href}>
+            <LienKet href={m.href} className={LK}>
+              {m.ten}
+            </LienKet>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+type Props = { nn: NgonNgu; mon: MonDayDu[]; dip: DipDayDu[]; chinhSach: Trang[] };
+
+export function ChanTrang({ nn, mon, dip, chinhSach }: Props) {
+  const chu = chuTheo(nn);
+  const toi = (duong: string, ds: Trang[]) => ds.map((x) => ({ ten: x.ten, href: `${duong}/${x.slug}` }));
+  return (
+    <footer className="bg-mon bien pt-16 pb-28 text-chu lg:pt-24 lg:pb-8">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr_1fr]">
+        <div className="col-span-2 lg:col-span-1">
+          <h2 className={DE}>{thuongHieu.ten}</h2>
+          <p className="max-w-[40ch] text-phu">{chu.chan.gioiThieu}</p>
+        </div>
+        <Cot de={chu.chan.mon} ds={[...toi("/mon", mon.slice(0, SO_MON)), { ten: chu.chung.tatCaMon, href: "/mon" }]} />
+        <Cot de={chu.chan.dip} ds={toi("/chu-de", dip)} />
+        <Cot
+          de={chu.chan.datHang}
+          ds={[
+            ...TRANG_MENU.map((t) => ({ ten: chuTrangTin(t, nn).ten, href: `/${t}` })),
+            ...toi("/chinh-sach", chinhSach),
+          ]}
+        />
+        <div>
+          <h2 className={DE}>{chu.chan.nhan}</h2>
+          <ul>
+            {Object.values(lienHe).map((k) => (
+              <li key={k.ten}>
+                <NutNhan className={LK}>{k.ten}</NutNhan>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <Logo ban="chinh" className="mt-14 h-auto w-44" />
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-x-10 border-t border-ke pt-5 text-[.9rem] text-phu">
+        {mon.some((m) => m.demo) && <p>{chu.chung.banXemThu}</p>}
+        <LienKet href="/nguon-mau" className="inline-flex min-h-11 items-center underline underline-offset-4">
+          {chuTrangTin("nguon-mau", nn).ten}
+        </LienKet>
+        <NutNgonNgu className="inline-flex min-h-11 items-center underline underline-offset-4" />
+      </div>
+    </footer>
+  );
+}

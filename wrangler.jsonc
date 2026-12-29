@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Tên Worker không mang tên thương hiệu, vì tên còn có thể đổi.
+  "name": "rieng-3d",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-10",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  // Địa chỉ xem thử https://rieng-3d.<tên tài khoản>.workers.dev, đã chặn Google.
+  // Đổi thành false khi web chạy trên tên miền thật.
+  "workers_dev": true,
+  "preview_urls": false,
+  // Phải có khối này thì Cloudflare mới dựng thử được nhánh chưa gộp. Để trống vì bản thử không cần gì riêng.
+  "previews": {},
+  // SITE_URL và DEPLOY_ENV đọc lúc build, đặt trong .env, không đặt ở đây.
+}

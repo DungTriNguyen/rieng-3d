@@ -1,0 +1,11 @@
+# Tệp tĩnh đi thẳng từ Cloudflare, không qua next.config.ts nên phải ghi riêng ở đây.
+/_next/static/*
+  Cache-Control: public,max-age=31536000,immutable
+/anh/*
+  Cache-Control: public,max-age=31536000,immutable
+  X-Content-Type-Options: nosniff
+/og/*
+  Cache-Control: public,max-age=86400
+# Trang đã có noindex từ next.config.ts, dòng này chặn cả ảnh ở địa chỉ xem thử.
+https://:worker.:taikhoan.workers.dev/*
+  X-Robots-Tag: noindex

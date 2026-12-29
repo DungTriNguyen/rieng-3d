@@ -1,0 +1,82 @@
+{
+  "Đặt một món có làm không?": {
+    "hoi": "Can I order just one piece?",
+    "dap": "Yes. We print one item at a time, so there is no minimum order."
+  },
+  "Từ lúc nhắn tới lúc nhận mất bao lâu?": {
+    "hoi": "How long from message to delivery?",
+    "dap": "Each item shows how many days it takes to make. Add {giaoHangNgay} for delivery, depending on where you live."
+  },
+  "Tên có dấu tiếng Việt in được không?": {
+    "hoi": "Can you print Vietnamese accents?",
+    "dap": "Yes. Before printing we send an approval image so you can check every accent. The machine only starts once you agree."
+  },
+  "Tên dài quá thì sao?": {
+    "hoi": "What if the name is too long?",
+    "dap": "The name box measures the real width of your text on each item. For a long name the site switches to a more compact style. If it still does not fit, it tells you right away so you can shorten it or pick a larger item."
+  },
+  "Nhìn gần có thấy vân lớp không?": {
+    "hoi": "Can I see the print layers up close?",
+    "dap": "Yes. The machine lays down layers about 0.2 mm thick, so up close you will see fine horizontal lines."
+  },
+  "Để ngoài nắng hay trong xe hơi được không?": {
+    "hoi": "Can I leave it in the sun or in a car?",
+    "dap": "PLA items belong indoors. PLA starts to soften at around 60°C, and a closed car at midday can get close to that. For outdoor use, ask us to switch to PETG."
+  },
+  "Shop có in nhân vật hoạt hình hay logo không?": {
+    "hoi": "Do you print cartoon characters or logos?",
+    "dap": "We do not print other people's characters or logos without permission. Send us your own drawing or your own logo and we can do it."
+  },
+  "Đặt trên web có phải trả tiền ngay không?": {
+    "hoi": "Do I pay on the website?",
+    "dap": "No. The website only shows you a preview and writes the message for you. Payment is arranged in the chat, after you have seen the approval image."
+  },
+  "Có phải đặt cọc không?": {
+    "hoi": "Is there a deposit?",
+    "dap": "Personalised items need a {datCocPhanTram}% deposit before printing, because once a name is on it we cannot sell it to anyone else."
+  },
+  "Đặt nhiều cái cho cả lớp, cả công ty thì sao?": {
+    "hoi": "Can I order for a whole class or company?",
+    "dap": "Send us the list of names in the chat, one name per line with all accents. We quote the price and the finish date for the whole batch before you pay a deposit."
+  },
+  "Mẫu trên web do ai vẽ?": {
+    "hoi": "Who designed the items on this site?",
+    "dap": "We do. If you found a model online, send the original link and we check whether its licence allows selling prints before we accept."
+  },
+  "In được chữ Hán hay biểu tượng không?": {
+    "hoi": "Can you print symbols or Chinese characters?",
+    "dap": "The preview on this site only takes letters, numbers and a few punctuation marks. For Chinese characters, a heart or your logo, message us. We draw it separately and send an image for you to approve."
+  },
+  "Hình duyệt sửa được mấy lần?": {
+    "hoi": "How many times can I change the approval image?",
+    "dap": "We make {suaHinhLan} rounds of changes at no extra cost. It is quickest to send all your changes in one message."
+  },
+  "Món thật có giống khung xem thử không?": {
+    "hoi": "Will the real item look like the preview?",
+    "dap": "The preview is for checking letters, accents and the rough colour. For the shape, look at the approval image we send. A screen cannot fully show the plastic colour and layer lines, so we always send a photo of the real item before delivery."
+  },
+  "Lau chùi thế nào?": {
+    "hoi": "How do I clean it?",
+    "dap": "Wipe with a soft damp cloth and let it dry. Avoid strong alcohol and hot water, which can dull or warp the plastic."
+  },
+  "Có đựng đồ ăn được không?": {
+    "hoi": "Can it hold food?",
+    "dap": "We do not recommend it for food, because the gaps between layers are hard to clean."
+  },
+  "Rơi có vỡ không?": {
+    "hoi": "Will it break if I drop it?",
+    "dap": "A fall from a table onto tiles can chip a corner or crack it along a layer. For items that get knocked about, such as keychains, we use PETG, which is tougher than PLA."
+  },
+  "Món bị gãy hay sai chữ thì làm sao?": {
+    "hoi": "What if it arrives broken or misspelled?",
+    "dap": "Send us a photo within {baoLoiNgay} days of delivery. If the fault is ours or the courier's, we remake the item or refund you, and we pay the shipping."
+  },
+  "Đổi ý sau khi in xong có trả lại được không?": {
+    "hoi": "Can I return it if I change my mind?",
+    "dap": "Not once it carries a name. That is why we always send an approval image first, and only print after you agree."
+  },
+  "Tên và ảnh mình gửi có bị đăng lên mạng không?": {
+    "hoi": "Will you post my name or photos online?",
+    "dap": "No. We only use them to make your item. If we want to share a photo of it, we ask you first."
+  }
+}

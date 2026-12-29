@@ -1,0 +1,31 @@
+/* Màu của Riêng. Mặc định nền sáng. Giao diện tối: <html data-giao-dien="toi">. Khách chọn màu chỉ đổi --mau và --tren-mau. */
+:root {
+  --mau: #ff9416;
+  --tren-mau: #1d1c1b;
+  --nen: #ecebe8;
+  --o: #f8f7f5;
+  --o-mon: #e1dfdb;
+  --chu: #1d1c1b;
+  --phu: #5c5955;
+  --loi: #b3261e;
+  --ke: #cbc8c2;
+  --ke-dam: #84807b;
+  --nhan: var(--mau);
+  --tren-nhan: var(--tren-mau);
+  --vien-focus: #1d1c1b;
+  --hop: #f8f7f5;
+  --man: rgba(20,19,18,.62);
+}
+
+:root[data-giao-dien="toi"] {
+  --nen: #232221;
+  --o: #2f2e2c;
+  --o-mon: #2f2e2c;
+  --chu: #f1f0ee;
+  --phu: #b5b1aa;
+  --loi: #ff9d94;
+  --ke: #45433f;
+  --ke-dam: #7d7972;
+  --hop: #2f2e2c;
+  --vien-focus: #fff;
+}

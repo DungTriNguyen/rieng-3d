@@ -1,0 +1,187 @@
+{
+  "id": "rieng",
+  "status": "reserved",
+  "name": "Riêng",
+  "tagline": "Cả dãy giống nhau. Căn này của bạn.",
+  "positioning": "Ảnh trắng đen, một màu của khách",
+  "meaning": "Riêng là của một người, không phải của số đông. Dấu mũ trên chữ ê kéo dài thành mái nhà, dấu chấm của chữ i dựng thành ống khói.",
+  "symbol": "Căn nhà có chữ e nằm trong: ô cửa sổ và khe cửa chính là hai khoảng trống của chữ. Màu nhà đổi theo màu khách chọn.",
+  "colors": [
+    {
+      "name": "Xám giấy",
+      "use": "Nền trang",
+      "hex": "#ecebe8",
+      "text": "#1d1c1b"
+    },
+    {
+      "name": "Than",
+      "use": "Chữ, nền ảnh",
+      "hex": "#1d1c1b",
+      "text": "#f1f0ee"
+    },
+    {
+      "name": "Cam",
+      "use": "Màu mặc định của shop",
+      "hex": "#ff9416",
+      "text": "#1d1c1b"
+    },
+    {
+      "name": "Màu khách chọn",
+      "use": "Thay chỗ màu cam trên cả web",
+      "hex": null,
+      "text": "#1d1c1b",
+      "options": [
+        "#ff9416",
+        "#e5322d",
+        "#2fae66",
+        "#ffffff",
+        "#3d3b39"
+      ]
+    }
+  ],
+  "defaultTheme": "sang",
+  "themes": {
+    "sang": {
+      "label": "Sáng",
+      "scheme": "light",
+      "tokens": {
+        "mau": "#ff9416",
+        "tren-mau": "#1d1c1b",
+        "nen": "#ecebe8",
+        "o": "#f8f7f5",
+        "o-mon": "#e1dfdb",
+        "chu": "#1d1c1b",
+        "phu": "#5c5955",
+        "ke": "#cbc8c2",
+        "ke-dam": "#84807b",
+        "nhan": "var(--mau)",
+        "tren-nhan": "var(--tren-mau)",
+        "vien-focus": "#1d1c1b",
+        "hop": "#f8f7f5",
+        "man": "rgba(20,19,18,.62)",
+        "f-d": "Archivo,\"Arial Black\",sans-serif",
+        "f-b": "Archivo,\"Segoe UI\",sans-serif",
+        "wd": "800",
+        "bo-nut": "10px",
+        "bo-o": "10px",
+        "bo-hop": "16px",
+        "le": "clamp(18px,4vw,64px)",
+        "loi": "#b3261e"
+      }
+    },
+    "toi": {
+      "label": "Tối",
+      "scheme": "dark",
+      "tokens": {
+        "nen": "#232221",
+        "o": "#2f2e2c",
+        "o-mon": "#2f2e2c",
+        "chu": "#f1f0ee",
+        "phu": "#b5b1aa",
+        "ke": "#45433f",
+        "ke-dam": "#7d7972",
+        "hop": "#2f2e2c",
+        "vien-focus": "#fff",
+        "loi": "#ff9d94"
+      }
+    }
+  },
+  "fonts": {
+    "display": {
+      "family": "Archivo",
+      "weight": 800,
+      "file": [
+        "archivo.woff2"
+      ]
+    },
+    "body": {
+      "family": "Archivo",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "file": [
+        "archivo.woff2"
+      ]
+    },
+    "license": "SIL Open Font License 1.1",
+    "engraving": {
+      "note": "Số tạm, CHƯA in thử. In chữ Archivo rồi đo lại trước khi nhận đơn thật.",
+      "large": {
+        "weight": 800,
+        "addStrokeEm": 0,
+        "minCapHeightMm": 9
+      },
+      "small": {
+        "weight": 700,
+        "addStrokeEm": 0,
+        "minCapHeightMm": 6
+      }
+    }
+  },
+  "logo": {
+    "main": {
+      "minWidthPx": 100,
+      "minWidthMm": 26,
+      "file": "logo/svg/logo-rieng-<nen>.svg"
+    },
+    "small": {
+      "minWidthPx": 56,
+      "minWidthMm": 15,
+      "file": "logo/svg/logo-rieng-ban-nho-<nen>.svg"
+    },
+    "paths": "logo/duong-net.json"
+  },
+  "logoBackgrounds": {
+    "nen-toi": {
+      "text": "#ffffff",
+      "accent": "#ff9416",
+      "sample": "#1d1c1b"
+    },
+    "nen-sang": {
+      "text": "#1d1c1b",
+      "accent": "#ff9416",
+      "sample": "#ecebe8"
+    },
+    "nen-cam": {
+      "text": "#1d1c1b",
+      "accent": "#1d1c1b",
+      "sample": "#ff9416"
+    }
+  },
+  "voice": {
+    "rules": [
+      "Nói thẳng, câu ngắn.",
+      "Luôn nói về một người, không nói về số đông.",
+      "Con số và giới hạn thì nói trước, đừng đợi khách hỏi."
+    ],
+    "examples": {
+      "Đầu trang": "Cả dãy giống nhau. Căn này của bạn.",
+      "Tả món": "Mỗi món in một lần cho một người. Chọn màu nào, shop in màu đó.",
+      "Dặn khách": "Có số đo thì gửi số đo. Chưa có thì chụp món đồ cạnh một cây thước là được.",
+      "Nút bấm": "Đặt chữ này"
+    },
+    "avoid": [
+      "độc nhất vô nhị",
+      "đậm cá tính",
+      "trải nghiệm khác biệt"
+    ]
+  },
+  "photography": "Chụp ảnh màu bình thường trên nền xám trơn, sáng đều. Mỗi màu nhựa in và chụp một ảnh riêng, đặt máy cố định để các ảnh khớp nhau. Ý cả dãy xám, một căn có màu thì chụp dãy nhà in bằng nhựa xám nhạt.",
+  "packaging": [
+    "Hộp giấy theo màu khách chọn, hoặc hộp trắng dán tem màu đó.",
+    "Mặt bên in căn nhà, nắp in tên khách.",
+    "Thẻ ghi lại màu nhựa và cỡ, để khách đặt thêm cho khớp."
+  ],
+  "nameCheck": {
+    "checkedOn": "2026-12-29",
+    "domainsTaken": [
+      "rieng.vn",
+      "rieng.com"
+    ],
+    "domainsFree": [],
+    "trademark": "Nhãn \"Riêng\" đã được đăng ký cho đồ ăn, đồ uống và quán (nhóm 30, 32, 43), hiệu lực đến 04/03/2032. Chưa thấy ở nhóm đồ trang trí."
+  }
+}

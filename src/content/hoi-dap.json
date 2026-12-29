@@ -1,0 +1,109 @@
+[
+  {
+    "hoi": "Đặt một món có làm không?",
+    "dap": "Có. Shop in từng món một nên không có số lượng tối thiểu.",
+    "nhom": "dat-hang",
+    "trangChu": true
+  },
+  {
+    "hoi": "Từ lúc nhắn tới lúc nhận mất bao lâu?",
+    "dap": "Mỗi món ghi sẵn số ngày làm. Cộng thêm {giaoHangNgay} giao hàng tùy nơi bạn ở.",
+    "nhom": "dat-hang",
+    "trangChu": true
+  },
+  {
+    "hoi": "Tên có dấu tiếng Việt in được không?",
+    "dap": "Được. Trước khi in, shop gửi hình duyệt để bạn soát lại từng dấu. Bạn đồng ý rồi máy mới chạy.",
+    "nhom": "chu-khac",
+    "trangChu": true
+  },
+  {
+    "hoi": "Tên dài quá thì sao?",
+    "dap": "Khung gõ tên đo bề rộng thật của chữ trên từng món. Tên dài thì web tự đổi sang kiểu chữ gọn hơn, dài quá nữa thì báo ngay để bạn rút ngắn hoặc chọn món lớn hơn.",
+    "nhom": "chu-khac",
+    "trangChu": true
+  },
+  {
+    "hoi": "Nhìn gần có thấy vân lớp không?",
+    "dap": "Có. Máy đắp từng lớp mỏng chừng 0,2 mm nên nhìn gần sẽ thấy vân mảnh chạy ngang.",
+    "nhom": "nhua",
+    "trangChu": true
+  },
+  {
+    "hoi": "Để ngoài nắng hay trong xe hơi được không?",
+    "dap": "Món bằng nhựa PLA nên để trong nhà. PLA bắt đầu mềm ở khoảng 60°C, xe đóng kín giữa trưa có thể nóng gần tới đó. Món cần để ngoài trời thì nhắn shop đổi sang PETG.",
+    "nhom": "nhua",
+    "trangChu": true
+  },
+  {
+    "hoi": "Shop có in nhân vật hoạt hình hay logo không?",
+    "dap": "Shop không in nhân vật hay logo của người khác khi chưa được phép. Bạn gửi hình tự vẽ hoặc logo của chính bạn thì làm được.",
+    "nhom": "chu-khac",
+    "trangChu": true
+  },
+  {
+    "hoi": "Đặt trên web có phải trả tiền ngay không?",
+    "dap": "Không. Web chỉ giúp bạn xem thử và soạn lời nhắn. Tiền bạc bàn trong khung chat, sau khi bạn đã thấy hình duyệt.",
+    "nhom": "dat-hang"
+  },
+  {
+    "hoi": "Có phải đặt cọc không?",
+    "dap": "Món có tên riêng thì cọc {datCocPhanTram}% trước khi in, vì đã mang tên bạn thì không bán cho ai khác được.",
+    "nhom": "dat-hang"
+  },
+  {
+    "hoi": "Đặt nhiều cái cho cả lớp, cả công ty thì sao?",
+    "dap": "Bạn gửi shop danh sách tên trong khung chat, mỗi dòng một tên có đủ dấu. Shop báo giá và ngày xong cho cả đợt trước khi bạn cọc.",
+    "nhom": "dat-hang"
+  },
+  {
+    "hoi": "Mẫu trên web do ai vẽ?",
+    "dap": "Shop tự vẽ. Mẫu bạn tải trên mạng thì gửi kèm link gốc, shop xem giấy phép có cho in bán không rồi mới nhận.",
+    "nhom": "dat-hang"
+  },
+  {
+    "hoi": "In được chữ Hán hay biểu tượng không?",
+    "dap": "Khung xem thử trên web chỉ nhận chữ cái, số và vài dấu câu. Chữ Hán, hình trái tim hay logo của bạn thì nhắn shop, shop vẽ riêng rồi gửi hình cho bạn duyệt.",
+    "nhom": "chu-khac"
+  },
+  {
+    "hoi": "Hình duyệt sửa được mấy lần?",
+    "dap": "Sửa {suaHinhLan} lần không tính thêm tiền. Nên gom hết chỗ cần sửa vào một lần nhắn cho nhanh.",
+    "nhom": "chu-khac"
+  },
+  {
+    "hoi": "Món thật có giống khung xem thử không?",
+    "dap": "Khung xem thử chỉ để soát chữ, dấu và màu gần đúng. Hình dáng món thì xem hình duyệt shop gửi. Màu nhựa và vân lớp in thì ảnh trên màn hình không tả hết được, nên shop luôn chụp món thật gửi bạn trước khi giao.",
+    "nhom": "chu-khac"
+  },
+  {
+    "hoi": "Lau chùi thế nào?",
+    "dap": "Lau bằng khăn mềm hơi ẩm rồi để khô. Đừng dùng cồn mạnh hay nước nóng, mặt nhựa sẽ mờ hoặc cong.",
+    "nhom": "nhua"
+  },
+  {
+    "hoi": "Có đựng đồ ăn được không?",
+    "dap": "Không nên đựng đồ ăn, vì khe giữa các lớp in khó rửa sạch.",
+    "nhom": "nhua"
+  },
+  {
+    "hoi": "Rơi có vỡ không?",
+    "dap": "Rơi từ mặt bàn xuống nền gạch có thể mẻ góc hoặc nứt theo lớp in. Món hay va đập như móc khóa thì shop dùng PETG, dẻo hơn PLA.",
+    "nhom": "nhua"
+  },
+  {
+    "hoi": "Món bị gãy hay sai chữ thì làm sao?",
+    "dap": "Bạn chụp ảnh gửi shop trong {baoLoiNgay} ngày từ lúc nhận. Lỗi do shop hoặc do vận chuyển thì shop làm lại hoặc hoàn tiền, và trả phí gửi.",
+    "nhom": "giao-doi"
+  },
+  {
+    "hoi": "Đổi ý sau khi in xong có trả lại được không?",
+    "dap": "Món có tên riêng thì không. Vì vậy shop luôn gửi hình duyệt trước, bạn đồng ý rồi máy mới chạy.",
+    "nhom": "giao-doi"
+  },
+  {
+    "hoi": "Tên và ảnh mình gửi có bị đăng lên mạng không?",
+    "dap": "Không. Shop chỉ dùng để làm món của bạn. Muốn đăng ảnh món đã làm thì shop hỏi bạn trước.",
+    "nhom": "giao-doi"
+  }
+]
