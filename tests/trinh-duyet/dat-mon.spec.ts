@@ -36,6 +36,29 @@ test("mẫu chữ không tràn khung: tên ngắn, tên dài, chữ hoa rộng",
   }
 });
 
+test("bấm gửi khi phông chưa tải xong thì đợi đo xong, tên quá dài không lọt", async ({ page }) => {
+  let tha!: () => void;
+  const cho = new Promise<void>((xong) => (tha = xong));
+  await page.route(/\.woff2/, async (r) => {
+    await cho;
+    await r.continue();
+  });
+  await page.goto("/mon/chu-cai-dau", { waitUntil: "domcontentloaded" });
+  const o = page.getByLabel("Một chữ cái hoặc số");
+  // Mẫu chữ đổi theo là lúc trang đã chạy, bấm trước đó thì chưa có gì để kiểm.
+  await expect(async () => {
+    await o.fill("");
+    await o.fill("Minh Anh");
+    await expect(page.locator(".ten-mau")).toHaveText("Minh Anh", { timeout: 300 });
+  }).toPass();
+  await expect(page.getByRole("button", { name: "Lưu vào danh sách" })).toBeDisabled();
+  await page.getByRole("button", { name: "Nhắn shop đặt món này" }).click();
+  tha();
+  await expect(o).toHaveAttribute("aria-invalid", "true");
+  await expect(o).toBeFocused();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("chọn kiểu, số lượng thì giá và mã đổi, lời nhắn ghi đủ", async ({ page }) => {
   await page.goto("/mon/can-nha-nho", { waitUntil: "networkidle" });
   await page.getByLabel("Tên hoặc số nhà").fill("Minh Khôi");

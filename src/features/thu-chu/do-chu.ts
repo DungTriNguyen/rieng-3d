@@ -14,17 +14,21 @@ export function phongCanvas(phong: PhongKhac, co: number): string {
   return `${phongKhac[phong].rong} ${phongKhac[phong].dam} ${co}px ${hoPhong(phong)}`;
 }
 
+/** Mạng treo thì chờ tối đa chừng này rồi đo bằng phông thay thế, để nút gửi không bị kẹt mãi. */
+const CHO_PHONG_MS = 4000;
+
 /**
  * Đợi phông tải xong rồi mới đo, không thì canvas dùng phông thay thế.
  * Chỉ gọi tên phông đầu: phông thay thế của Next.js trỏ tới phông có sẵn trên máy, máy không có (Android)
  * thì cả lượt tải bị báo lỗi. Mạng hỏng thì vẫn đo bằng phông thay thế.
  */
 export function doiPhong(): Promise<unknown> {
-  return Promise.allSettled(
+  const tai = Promise.allSettled(
     (["lon", "nho"] as const).map((p) =>
       document.fonts.load(`${phongKhac[p].rong} ${phongKhac[p].dam} 80px ${hoPhong(p).split(",")[0]}`, "Ắn"),
     ),
   );
+  return Promise.race([tai, new Promise((xong) => setTimeout(xong, CHO_PHONG_MS))]);
 }
 
 export function doChu(chu: string, phong: PhongKhac): DoChu {

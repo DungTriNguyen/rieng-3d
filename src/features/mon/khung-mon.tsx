@@ -9,7 +9,7 @@ import { duongTheo } from "@/domain/ngon-ngu";
 import { soanTinDat, soanTinHoi } from "@/domain/tin-nhan";
 import { NutLuu } from "@/features/danh-sach";
 import { moNhanTin } from "@/features/nhan-tin";
-import { TenMau, useVuaMon } from "@/features/thu-chu";
+import { TenMau, useVuaMon, xetTruocKhiGui } from "@/features/thu-chu";
 import { canhKhiGo } from "@/shared/lib/canh-khi-go";
 import { useChu, useNn } from "@/shared/lib/ngon-ngu";
 import { ChonMau } from "@/shared/ui/chon-mau";
@@ -51,10 +51,10 @@ export function KhungMon({ mon, dau, anh, than }: Props) {
     return () => io.disconnect();
   }, []);
 
-  const gui = (e?: FormEvent) => {
+  const gui = async (e?: FormEvent) => {
     e?.preventDefault();
     if (sapCo) return moNhanTin(soanTinHoi(mon, nn));
-    if (kq.loi) return o.current?.focus();
+    if (await xetTruocKhiGui(chon.chu, mon.khac)) return o.current?.focus();
     moNhanTin(soanTinDat(mon, mau.ten, chon, location.origin + duongTheo(nn, linkXem(mon.slug, chon)), nn));
   };
 
@@ -149,7 +149,7 @@ export function KhungMon({ mon, dau, anh, than }: Props) {
               {loi.mon.maDoiTa}
             </p>
           )}
-          {!sapCo && <NutLuu muc={{ slug: mon.slug, chon }} khoa={Boolean(kq.loi)} />}
+          {!sapCo && <NutLuu muc={{ slug: mon.slug, chon }} khoa={kq.dangDo || Boolean(kq.loi)} />}
         </form>
         <div className="khung-mon-than">{than}</div>
       </div>
