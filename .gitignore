@@ -1,0 +1,11 @@
+# Tài liệu nội bộ, chỉ để trên máy dung. Repo này công khai.
+/ban-giao-rieng/
+/bo-ban-giao-rieng.zip
+/noi-bo/
+
+node_modules/
+.next/
+.open-next/
+.wrangler/
+.env*
+!.env.example
