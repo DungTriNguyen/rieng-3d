@@ -1,0 +1,166 @@
+[
+  {
+    "slug": "dat-hang",
+    "ten": "Đặt hàng và thanh toán",
+    "tieuDe": "Đặt hàng và thanh toán",
+    "moDau": "Web này không thu tiền. Bạn chốt món, giá và ngày giao với shop trong khung chat, rồi mới chuyển khoản.",
+    "seo": {
+      "tieuDe": "Chính sách đặt hàng và thanh toán",
+      "moTa": "Cách chốt đơn món in theo tên: duyệt hình trước, đặt cọc {datCocPhanTram}% cho món có tên, sửa hình {suaHinhLan} lần không tính thêm tiền, hủy đơn khi nào được."
+    },
+    "capNhat": "2026-12-29",
+    "muc": [
+      {
+        "de": "Khi nào thì tính là đã đặt",
+        "doan": [
+          "Đơn được chốt khi đủ ba việc: bạn đã duyệt hình, shop đã báo giá và ngày giao, và bạn đã đặt cọc. Trước đó bạn đổi hay thôi lúc nào cũng được."
+        ]
+      },
+      {
+        "de": "Giá",
+        "doan": [
+          "Giá trên web là giá một món, chưa gồm phí giao hàng. Món ghi chữ “từ” thì giá đổi theo cỡ hoặc độ khó, shop báo con số cuối trước khi bạn cọc."
+        ],
+        "y": [
+          "Shop không thu thêm khoản nào ngoài giá đã chốt và phí giao đã báo.",
+          "Bạn cần hóa đơn thì nói trước khi cọc để shop báo có xuất được không."
+        ]
+      },
+      {
+        "de": "Đặt cọc",
+        "doan": [
+          "Món có tên riêng cọc {datCocPhanTram}% trước khi in. Phần còn lại trả theo cách hai bên thống nhất lúc chốt đơn."
+        ]
+      },
+      {
+        "de": "Sửa hình và hủy đơn",
+        "y": [
+          "Hình duyệt sửa {suaHinhLan} lần không tính thêm tiền.",
+          "Máy chưa chạy mà bạn hủy thì shop trả lại tiền cọc.",
+          "Máy đã chạy thì không hủy được, vì món đã mang tên của bạn."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "giao-hang",
+    "ten": "Giao hàng",
+    "tieuDe": "Giao hàng",
+    "moDau": "Shop gửi hàng toàn quốc qua đơn vị vận chuyển. Trước khi gửi, bạn được xem ảnh món thật của mình.",
+    "seo": {
+      "tieuDe": "Chính sách giao hàng toàn quốc",
+      "moTa": "Giao món in theo tên toàn quốc, {giaoHangNgay} sau khi làm xong. Phí giao báo trước khi bạn chuyển tiền, món được chụp ảnh gửi xem trước khi gửi đi."
+    },
+    "capNhat": "2026-12-29",
+    "muc": [
+      {
+        "de": "Bao lâu thì tới",
+        "doan": [
+          "Thời gian làm ghi ở từng món, tính từ lúc bạn duyệt hình và đặt cọc. Làm xong shop gửi đi, thường {giaoHangNgay} là tới. Vùng xa và mấy ngày sát lễ có thể lâu hơn."
+        ],
+        "dan": {
+          "ten": "Số ngày làm từng món",
+          "duong": "/cach-dat"
+        }
+      },
+      {
+        "de": "Phí giao",
+        "doan": ["Phí tính theo nơi nhận và cỡ hộp. Shop báo con số cụ thể trước khi bạn chuyển tiền."]
+      },
+      {
+        "de": "Lúc nhận hàng",
+        "y": [
+          "Hộp móp hay ướt thì chụp ảnh trước khi mở.",
+          "Quay một đoạn ngắn lúc mở hộp, có gì hỏng thì hai bên dễ đối chiếu.",
+          "Người nhận đi vắng thì báo shop để hẹn lại, đừng để hàng ngoài nắng."
+        ]
+      },
+      {
+        "de": "Món có hạn",
+        "doan": [
+          "Quà cho một ngày cụ thể thì nhắn ngày cần có ngay từ đầu. Không kịp thì shop nói luôn, không nhận rồi để lỡ."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "doi-tra",
+    "ten": "Đổi trả và làm lại",
+    "tieuDe": "Đổi trả và làm lại",
+    "moDau": "Lỗi do shop hoặc do vận chuyển thì shop chịu. Món làm đúng bản bạn duyệt thì không đổi vì đổi ý.",
+    "seo": {
+      "tieuDe": "Chính sách đổi trả và làm lại",
+      "moTa": "Món gãy, sai chữ, sai màu so với hình đã duyệt: báo trong {baoLoiNgay} ngày, shop làm lại hoặc hoàn tiền và trả phí gửi. Món có tên không đổi vì đổi ý."
+    },
+    "capNhat": "2026-12-29",
+    "muc": [
+      {
+        "de": "Shop làm lại hoặc hoàn tiền khi",
+        "y": [
+          "Món gãy, nứt hoặc thiếu phần lúc bạn nhận.",
+          "Sai chữ, sai dấu, sai màu hoặc sai cỡ so với hình bạn đã duyệt.",
+          "Món thật khác hẳn ảnh shop đã gửi trước khi giao."
+        ]
+      },
+      {
+        "de": "Cách báo lỗi",
+        "doan": [
+          "Nhắn shop trong {baoLoiNgay} ngày từ lúc nhận, kèm ảnh chỗ lỗi và mã đối chiếu. Bạn chọn làm lại hoặc hoàn tiền. Phí gửi qua gửi lại do shop trả."
+        ]
+      },
+      {
+        "de": "Không đổi được khi",
+        "y": [
+          "Bạn đổi ý sau khi máy đã chạy.",
+          "Chữ sai giống như trên hình bạn đã duyệt. Vì vậy soát kỹ từng dấu trước khi đồng ý.",
+          "Món cong, chảy vì để trong xe nóng, gần bếp hoặc dưới nắng gắt."
+        ]
+      },
+      {
+        "de": "Những điều bình thường của món in 3D",
+        "doan": [
+          "Vân lớp mảnh, chấm nhỏ nơi lớp in bắt đầu, màu chênh nhẹ giữa hai cuộn nhựa là chuyện thường của cách làm này, không tính là lỗi."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "du-lieu",
+    "ten": "Dữ liệu của bạn",
+    "tieuDe": "Dữ liệu của bạn",
+    "moDau": "Web không có tài khoản, không hỏi số điện thoại. Tên bạn gõ nằm trong máy của bạn cho tới khi bạn tự gửi cho shop.",
+    "seo": {
+      "tieuDe": "Tên và ảnh bạn gửi được dùng ra sao",
+      "moTa": "Web không lưu tên khách lên máy chủ và không cần tài khoản. Tên, ảnh bạn gửi qua khung chat chỉ dùng để làm món, muốn đăng ảnh thì shop hỏi trước."
+    },
+    "capNhat": "2026-12-29",
+    "muc": [
+      {
+        "de": "Trên web",
+        "y": [
+          "Tên bạn gõ và danh sách món đã lưu nằm trong bộ nhớ trình duyệt trên máy bạn. Xóa dữ liệu trình duyệt là mất.",
+          "Link xem thử có chứa tên và lựa chọn của bạn. Ai có link thì xem được, nên chỉ gửi cho người bạn muốn.",
+          "Web không gắn công cụ quảng cáo và không theo dõi bạn sang trang khác."
+        ]
+      },
+      {
+        "de": "Trong khung chat",
+        "doan": [
+          "Tên, ảnh, địa chỉ nhận hàng bạn gửi qua Zalo, Messenger, Instagram hay Telegram thì shop dùng để làm và giao món. Địa chỉ và số điện thoại được đưa cho bên giao hàng, ngoài ra không đưa cho ai."
+        ]
+      },
+      {
+        "de": "Ảnh món đã làm",
+        "doan": [
+          "Món có tên thật của bạn, nên shop hỏi trước khi đăng ảnh lên mạng. Bạn không đồng ý thì shop không đăng."
+        ]
+      },
+      {
+        "de": "Muốn xóa",
+        "doan": [
+          "Nhắn shop, shop xóa ảnh và tệp bạn đã gửi. Thông tin giao hàng của đơn đã xong có thể phải giữ lại một thời gian để đối chiếu với bên vận chuyển."
+        ]
+      }
+    ]
+  }
+]

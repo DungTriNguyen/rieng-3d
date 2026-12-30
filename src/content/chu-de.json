@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "ban-lam-viec",
+    "ten": "Bàn làm việc",
+    "tieuDe": "Đồ in 3D để bàn làm việc",
+    "cauTa": "Nhỏ, đứng vững, nhìn là biết bàn của ai.",
+    "moDau": [
+      "Tên đứng, chữ cái đầu, căn nhà nhỏ. Món nào cũng làm theo tên bạn gửi và màu bạn chọn.",
+      "Bàn trong phòng máy lạnh thì nhựa PLA dùng bền. Bàn sát cửa kính, nắng rọi thẳng buổi chiều thì nhắn shop đổi sang PETG."
+    ],
+    "goiY": [
+      {
+        "de": "Tên dài thì chọn món nào",
+        "ta": "Tên đứng dài tối đa 20 cm, đủ cho tên lót và tên gọi. Cả họ và tên thì nên tách hai dòng, hoặc chỉ để chữ cái đầu."
+      },
+      {
+        "de": "Đặt cho cả phòng",
+        "ta": "Gửi shop danh sách tên trong khung chat, mỗi dòng một tên và một màu. Shop gửi lại một hình chung cho cả phòng soát."
+      }
+    ],
+    "seo": {
+      "tieuDe": "Đồ in 3D để bàn làm việc theo tên",
+      "moTa": "Tên đứng, chữ cái đầu và căn nhà nhỏ in 3D cho bàn làm việc. Làm theo tên bạn gửi, 5 màu nhựa, xem hình trước khi in, đặt từ một món."
+    },
+    "capNhat": "2026-12-29",
+    "anhBia": {
+      "tep": "can-nha-nho-1",
+      "ta": "Căn nhà nhỏ in 3D màu cam, mái dốc có ống khói, đứng trên nền sáng",
+      "loai": "tam"
+    },
+    "thuTu": 1,
+    "monDau": ["ten-dung", "chu-cai-dau", "can-nha-nho"]
+  }
+]

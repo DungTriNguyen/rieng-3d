@@ -1,0 +1,150 @@
+import type { ChuTrang } from "./chu-trang";
+
+/** Bản tiếng Anh của chu-trang.ts. */
+export const chuTrangEn: ChuTrang = {
+  trangChu: {
+    moTa: "Custom 3D printing for one person at a time: standing names, keychains, letters, little houses. Type a name, pick a colour, approve the drawing first.",
+  },
+  tatCaMon: {
+    tieuDe: "3D printed items with your name",
+    moTa: "Standing names, name keychains, desk letters and little houses. Each has a price, size, lead time, five plastic colours and a lettering preview.",
+  },
+  xem: {
+    moTa: (ten) =>
+      `Preview of the ${ten.toLowerCase()} with the name, style and colour already chosen. The link opens this exact version, with a reference code.`,
+  },
+  cachDat: {
+    tieuDe: "How to order",
+    moDau:
+      "Tell us three things: which item, what text, and when you need it. The machine starts only after you have seen the image and agreed.",
+    buocDe: "The steps",
+    buoc: (coc, sua, giao) => [
+      {
+        de: "Pick an item, type the text",
+        ta: "Open an item, type a name, choose a colour. The preview changes as you type and warns you if the text is too long.",
+      },
+      {
+        de: "Send us the message",
+        ta: "The site writes a message with all your choices and a reference code. Send it on the chat app you use.",
+      },
+      {
+        de: "Check the approval image",
+        ta: `We send an image, the price and the delivery date. Check every accent. ${sua} rounds of changes are free.`,
+      },
+      {
+        de: "Pay the deposit",
+        ta: `Personalised items need a ${coc}% deposit. The machine starts once we receive it.`,
+      },
+      {
+        de: "See a photo of the real item",
+        ta: "When it is done we photograph your item and send you the picture. If something looks off, tell us then.",
+      },
+      {
+        de: "Receive it",
+        ta: `We ship it, usually ${giao} to arrive. You already know the delivery fee from when you ordered.`,
+      },
+    ],
+    ngayDe: "How long each item takes",
+    ngayTa: (giao) => `Counted from when you approve the image. Add ${giao} for delivery.`,
+    ngayCot: ["Item", "Made in", "Price"],
+    hanDe: "Order cutoffs by occasion",
+    hanTa:
+      "Close to a holiday the printers are full and couriers are overloaded, so we stop taking orders a few days early. Gifts without a date can be ordered any time.",
+    guiDe: "What to send so we can answer right away",
+    gui: [
+      "The item name or a preview link from this site.",
+      "The text to print, with all accents and the right capitals.",
+      "The quantity. For several names, one name per line.",
+      "The date you need it, and the city or province it goes to.",
+    ],
+    themDe: "Read before you pay a deposit",
+    nut: "See the items",
+  },
+  hoiDap: {
+    tieuDe: "Questions and answers",
+    moDau: "What people usually ask before ordering. If your question is not here, message us.",
+    nhom: {
+      "dat-hang": "Ordering",
+      "chu-khac": "Text and shapes",
+      nhua: "Plastic and care",
+      "giao-doi": "Delivery and returns",
+    },
+    xemThem: "See all questions",
+  },
+  lienHe: {
+    tieuDe: "Message us",
+    moDau:
+      "We take orders and answer in the chat, so the approval image, the price and the delivery date stay on record for both of us.",
+    kenhDe: "Pick the app you use",
+    kenhTa: "Tap one and a message box opens. Write what you need, then send it.",
+    viecDe: "What is it about",
+    viec: {
+      hoi: "Ask about an item",
+      rieng: "Order something custom",
+      nhieu: "Order several of the same item",
+      loi: "Report a problem",
+    },
+  },
+  lamRieng: {
+    tieuDe: "Custom 3D printing",
+    moDau:
+      "If the item you need is not on the site, send us a photo, a sketch or measurements. We take simple parts such as drawer dividers, stands and replacement caps. We quote the modelling fee first and start only after you agree.",
+    formDe: "Tell us about it",
+    nhanDe: "What you can send",
+    nhan: [
+      {
+        de: "Photos",
+        ta: "Take one at the height of the object and one from above. Put a ruler or a phone next to it so we can judge the size.",
+      },
+      { de: "A hand sketch", ta: "Pen on paper is fine. Write down the length and height you want." },
+      {
+        de: "A 3D file",
+        ta: "STL, 3MF or STEP. If you downloaded it, send the original link too so we can check that the licence allows selling prints.",
+      },
+      { de: "Your logo", ta: "SVG or PDF is sharpest. A PNG with a transparent background also works." },
+    ],
+    giaDe: "How we price it",
+    gia: [
+      "It depends on modelling work, size, amount of plastic and machine hours. For several identical pieces, the modelling is charged once.",
+      "You get a quote before we start. If it does not suit you, just say no.",
+    ],
+    khongDe: "What we do not make",
+    khong: [
+      "Other people's characters, logos or designs without permission.",
+      "Weapons, weapon parts and anything likely to injure someone.",
+      "Food containers and toys for small children.",
+      "Parts under heavy load or heat, such as vehicle parts and pot stands.",
+    ],
+    sanDe: "We may already have it",
+  },
+  chinhSach: {
+    nhap: "Draft. We may still change these terms before we open.",
+    khac: "Other policies",
+  },
+  ngay: {
+    capNhat: (ngay) => `Updated ${ngay}`,
+  },
+  nguonMau: {
+    tieuDe: "Design and photo credits",
+    moDau:
+      "We design the items on this site ourselves. The photos are illustrations by other people, and we will replace them with photos of our own prints.",
+    mauDe: "Licensed designs",
+    mauTa: "Tap a design name to open the designer's original page.",
+    doiDe: "What we change",
+    doi: [
+      "We add the text you order.",
+      "We scale the item up or down or change the colour to match your order.",
+      "If the original is under CC BY-SA, our edited file is under that same licence.",
+      "None of the designers here endorse or are connected with us.",
+    ],
+    anhDe: "Photos",
+    anhTa: "Photos come from Unsplash, under the Unsplash License. Tap one to open the original.",
+    chuaRo: "photographer not identified yet",
+    tacGiaDe: "Did you take one of these?",
+    tacGiaTa: "If you want your credit changed or your photo taken down, message us and we will do it.",
+  },
+  danhSach: {
+    moTa: "Items you saved on this device, with the text, colour and quantity. Send the whole list to us in one message, no account needed.",
+    ta: "Saved on this device, no account needed. Send the whole list to us in one message.",
+  },
+};

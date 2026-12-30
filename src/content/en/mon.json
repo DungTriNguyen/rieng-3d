@@ -1,0 +1,118 @@
+{
+  "can-nha-nho": {
+    "ten": "Little house",
+    "cauTa": "Pitched roof, a chimney, a door. The name or house number sits on the front.",
+    "moTa": [
+      "One solid piece, 6 cm tall, small enough for a desk edge or a bookshelf. It works alone, or as a row with one house for each person.",
+      "The front is narrow, so short text looks best: a first name, a house number, the year you moved in. If it is too long, the site tells you as you type."
+    ],
+    "deLamGi": "For a desk, a bookshelf or the hallway. Good for someone who has just moved.",
+    "cachLam": "Printed upright from floor to roof, so it needs no supports. Up close you can see the layer lines on the walls and roof.",
+    "luuY": [
+      "Keep indoors, away from direct sun and closed cars",
+      "It has layer lines, it is not glossy like a moulded item",
+      "The roof edge and chimney are small and can chip on tiles"
+    ],
+    "seo": {
+      "tieuDe": "Little 3D printed house with a name or number",
+      "moTa": "A 6 cm 3D printed house with a name or house number on the front. Five plastic colours, you approve a drawing before we print, one piece is fine."
+    },
+    "kichThuoc": "6 cm tall, front 5 cm wide",
+    "nhua": "Matte PLA",
+    "khac": {
+      "nhan": "Name or house number"
+    },
+    "anh": [
+      {
+        "ta": "Small orange 3D printed house with a pitched roof and chimney on a light background"
+      }
+    ]
+  },
+  "ten-dung": {
+    "ten": "Standing name",
+    "cauTa": "Nothing is engraved. Your name is the object, standing on its own base.",
+    "moTa": [
+      "Each letter is a thick block joined to the base, so nothing comes loose or tips over. Vietnamese accents are blocks too, linked to the letters so they do not snap.",
+      "A longer name makes a longer piece, and the price follows the length. Above 200 mm we suggest splitting it over two lines."
+    ],
+    "deLamGi": "A desk, a reception counter, a shelf in your room. For a group, everyone gets the same style in their own colour.",
+    "cachLam": "Letters and base are printed in one go. We draw each name separately, adjust how the accents join, and send you a drawing to check first.",
+    "luuY": [
+      "Names with many accents get slightly thicker accents for strength",
+      "Keep indoors, away from direct sun",
+      "Lift it by the base, not by an accent"
+    ],
+    "seo": {
+      "tieuDe": "Standing desk name, 3D printed to order",
+      "moTa": "Your name as solid letters on a joined base, with every Vietnamese accent. Type it, pick a plastic colour, check the drawing before we print."
+    },
+    "kichThuoc": "5 cm tall, length follows the name, up to 20 cm",
+    "nhua": "Matte PLA",
+    "khac": {
+      "nhan": "Name to print"
+    },
+    "anh": [
+      {
+        "ta": "Brown cube with a deep L and S on two sides, standing in for 3D printed letters"
+      }
+    ]
+  },
+  "moc-khoa-ten": {
+    "ten": "Name keychain",
+    "cauTa": "Your name in one piece, with a hole for the ring. Everyone knows whose keys these are.",
+    "moTa": [
+      "The letters sit on a thin outline that holds them together, so none of them comes off. Up to 7 cm long, it fits in a pocket.",
+      "For a class or a team, send us the list with one name per line. We quote the whole batch."
+    ],
+    "deLamGi": "House keys, bike keys, a backpack zip. Good when everyone in a group gets one.",
+    "cachLam": "Printed flat so the face stays smooth, in PETG because it bends and takes knocks better than PLA. The metal ring goes on after printing.",
+    "luuY": [
+      "Over 12 letters the strokes get thin, a first name works better",
+      "It will scratch a little over time, like any plastic keychain",
+      "Small parts, not for children under 3"
+    ],
+    "seo": {
+      "tieuDe": "3D printed name keychain, made to order",
+      "moTa": "A keychain in the shape of your name, all accents included, up to 7 cm with a metal ring. Five PETG colours, order one or enough for a group."
+    },
+    "kichThuoc": "Up to 7 cm long, 4 mm thick",
+    "nhua": "PETG",
+    "khac": {
+      "nhan": "Name on the keychain"
+    },
+    "anh": [
+      {
+        "ta": "Bunch of keys with a black fob on a light grey background, illustration"
+      }
+    ]
+  },
+  "chu-cai-dau": {
+    "ten": "Desk initial",
+    "cauTa": "One letter, 8 cm tall, standing by itself. Enough to say whose desk it is.",
+    "moTa": [
+      "A single letter or number, 2.5 cm thick, so it stands without a base. Vietnamese letters such as D with a stroke, O or U with a hook work too.",
+      "Keep one on its own or line up a few as initials. Each letter can have its own colour, and you order them one at a time."
+    ],
+    "deLamGi": "A desk, a bookshelf, or holding up a few thin notebooks.",
+    "cachLam": "Printed lying down so the front stays flat, with a hollow frame inside to keep it light. We sand the edges by hand.",
+    "luuY": [
+      "One letter or number per item",
+      "V, Y and P have a small foot, so we add a thin base",
+      "Keep indoors, away from direct sun"
+    ],
+    "seo": {
+      "tieuDe": "3D printed desk letter, 8 cm tall",
+      "moTa": "Your initial 3D printed 8 cm tall and 2.5 cm thick, standing on your desk. Letters with Vietnamese accents and numbers, five colours, order one."
+    },
+    "kichThuoc": "8 cm tall, 2.5 cm thick",
+    "nhua": "Matte PLA",
+    "khac": {
+      "nhan": "One letter or number"
+    },
+    "anh": [
+      {
+        "ta": "White block letter A standing on a light grey background, illustration"
+      }
+    ]
+  }
+}

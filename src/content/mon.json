@@ -1,0 +1,209 @@
+[
+  {
+    "slug": "can-nha-nho",
+    "ma": "P6-01",
+    "ten": "Căn nhà nhỏ",
+    "cauTa": "Mái dốc, có ống khói, có cửa. Tên hoặc số nhà nằm ở mặt trước.",
+    "moTa": [
+      "Căn nhà liền một khối, cao 6 cm, đặt vừa mép bàn hay kệ sách. Một căn đứng riêng cũng được, mỗi người một căn rồi xếp thành dãy cũng được.",
+      "Mặt trước hẹp nên chữ ngắn đẹp hơn: một tên gọi, số nhà, năm dọn về. Chữ dài quá thì web báo ngay lúc bạn gõ."
+    ],
+    "deLamGi": "Để bàn làm việc, kệ sách, cửa ra vào. Hợp cho người vừa dọn về nhà mới.",
+    "cachLam": "In đứng từ nền lên mái nên không cần chống đỡ. Nhìn gần thấy vân lớp chạy ngang trên tường và mái.",
+    "luuY": [
+      "Để trong nhà, tránh nắng rọi thẳng và xe đóng kín",
+      "Có vân lớp, không bóng như đồ đúc",
+      "Mép mái và ống khói nhỏ, rơi xuống gạch có thể mẻ"
+    ],
+    "seo": {
+      "tieuDe": "Căn nhà nhỏ in 3D theo tên hoặc số nhà",
+      "moTa": "Căn nhà nhỏ in 3D cao 6 cm, có tên hoặc số nhà ở mặt trước. Chọn một trong 5 màu nhựa, xem hình rồi mới in, đặt từ một căn."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["ban-lam-viec"],
+    "trangThai": "nhan-dat",
+    "gia": 120000,
+    "kieu": [
+      {
+        "id": "chim"
+      },
+      {
+        "id": "noi",
+        "cong": 20000
+      }
+    ],
+    "mau": ["cam", "do", "xanh-la", "trang", "den"],
+    "kichThuoc": "Cao 6 cm, mặt trước rộng 5 cm",
+    "nhua": "PLA mờ",
+    "soNgay": [1, 2],
+    "khac": {
+      "nhan": "Tên hoặc số nhà",
+      "goiY": "Nhà 28",
+      "rongMm": 42,
+      "caoMm": 10,
+      "phong": ["lon", "nho"]
+    },
+    "anh": [
+      {
+        "tep": "can-nha-nho-1",
+        "ta": "Căn nhà nhỏ in 3D màu cam, mái dốc có ống khói, đứng trên nền sáng",
+        "loai": "tam"
+      }
+    ],
+    "quyenThietKe": "tu-ve",
+    "demo": true
+  },
+  {
+    "slug": "ten-dung",
+    "ma": "P6-02",
+    "ten": "Tên đứng",
+    "cauTa": "Không khắc lên món nào cả. Tên bạn chính là món đồ, đứng thẳng trên một cái đế.",
+    "moTa": [
+      "Từng chữ cái dựng thành khối dày, dính liền với đế nên không rời ra và không đổ. Dấu tiếng Việt cũng là khối, nối vào thân chữ để khỏi gãy.",
+      "Tên càng dài thì món càng dài, giá tính theo chiều dài. Tên trên 200 mm thì shop gợi ý tách làm hai dòng."
+    ],
+    "deLamGi": "Bàn làm việc, quầy tiếp khách, kệ trong phòng. Cả nhóm mỗi người một tên thì cùng kiểu, khác màu.",
+    "cachLam": "Chữ và đế in liền một lượt. Shop vẽ riêng từng tên, chỉnh chỗ nối của dấu, gửi hình cho bạn soát rồi mới in.",
+    "luuY": [
+      "Tên có nhiều dấu thì dấu phải dày lên một chút cho chắc",
+      "Để trong nhà, tránh nắng rọi thẳng",
+      "Cầm ở đế, đừng nhấc ở dấu"
+    ],
+    "seo": {
+      "tieuDe": "Tên đứng để bàn in 3D theo yêu cầu",
+      "moTa": "Tên của bạn dựng thành khối, đứng trên đế liền, có đủ dấu tiếng Việt. Gõ tên xem kiểu chữ, chọn màu nhựa, soát hình trước khi in."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["ban-lam-viec"],
+    "trangThai": "nhan-dat",
+    "gia": 190000,
+    "giaTu": true,
+    "kieu": [
+      {
+        "id": "dung-khoi"
+      }
+    ],
+    "mau": ["cam", "do", "xanh-la", "trang", "den"],
+    "kichThuoc": "Cao 5 cm, dài theo tên, tối đa 20 cm",
+    "nhua": "PLA mờ",
+    "soNgay": [2, 4],
+    "khac": {
+      "nhan": "Tên cần dựng",
+      "goiY": "Minh Anh",
+      "rongMm": 200,
+      "caoMm": 45,
+      "hoaToiThieuMm": 20,
+      "phong": ["lon"]
+    },
+    "anh": [
+      {
+        "tep": "ten-dung-1",
+        "ta": "Khối vuông màu nâu có chữ L và S khắc sâu ở hai mặt, ảnh minh họa cho chữ in 3D",
+        "loai": "tam"
+      }
+    ],
+    "quyenThietKe": "tu-ve",
+    "demo": true
+  },
+  {
+    "slug": "moc-khoa-ten",
+    "ma": "P6-03",
+    "ten": "Móc khóa tên",
+    "cauTa": "Tên in liền thành một miếng, có lỗ xỏ khoen. Nhìn là biết chìa của ai.",
+    "moTa": [
+      "Các chữ cái nằm trên một viền mỏng bao quanh nên không chữ nào rời ra. Dài tối đa 7 cm, bỏ vừa túi quần.",
+      "Đặt cho cả lớp hay cả đội thì gửi danh sách, mỗi dòng một tên. Shop báo giá cho cả đợt."
+    ],
+    "deLamGi": "Chìa khóa nhà, chìa khóa xe, khóa kéo ba lô. Hợp khi cả nhóm mỗi người một cái.",
+    "cachLam": "In nằm cho mặt chữ phẳng, dùng nhựa PETG vì dẻo và chịu va hơn PLA. Khoen kim loại lắp sau khi in.",
+    "luuY": [
+      "Tên quá 12 chữ cái thì nét nhỏ, nên dùng tên gọi",
+      "Trầy nhẹ theo thời gian như mọi móc khóa nhựa",
+      "Có chi tiết nhỏ, không dành cho trẻ dưới 3 tuổi"
+    ],
+    "seo": {
+      "tieuDe": "Móc khóa tên in 3D theo yêu cầu",
+      "moTa": "Móc khóa in 3D đúng tên bạn, đủ dấu, dài tối đa 7 cm, có khoen kim loại. 5 màu nhựa PETG, đặt từ một cái hoặc cho cả nhóm."
+    },
+    "capNhat": "2026-12-29",
+    "dip": [],
+    "trangThai": "nhan-dat",
+    "gia": 55000,
+    "kieu": [
+      {
+        "id": "dung-khoi"
+      }
+    ],
+    "mau": ["cam", "do", "xanh-la", "trang", "den"],
+    "kichThuoc": "Dài tối đa 7 cm, dày 4 mm",
+    "nhua": "PETG",
+    "soNgay": [1, 3],
+    "khac": {
+      "nhan": "Tên trên móc khóa",
+      "goiY": "Khôi",
+      "rongMm": 66,
+      "caoMm": 16,
+      "phong": ["lon", "nho"]
+    },
+    "anh": [
+      {
+        "tep": "moc-khoa-ten-1",
+        "ta": "Chùm chìa khóa có móc đen nằm trên nền xám sáng, ảnh minh họa",
+        "loai": "tam"
+      }
+    ],
+    "quyenThietKe": "tu-ve",
+    "demo": true
+  },
+  {
+    "slug": "chu-cai-dau",
+    "ma": "P6-04",
+    "ten": "Chữ cái đầu để bàn",
+    "cauTa": "Một chữ cái, cao 8 cm, tự đứng được. Đủ để biết bàn này của ai.",
+    "moTa": [
+      "Chỉ một chữ cái hoặc một con số, dày 2,5 cm nên đứng vững mà không cần đế. Chữ có dấu như Đ, Ô, Ư cũng làm được.",
+      "Món này để một mình, hoặc xếp vài chữ thành tên viết tắt. Mỗi chữ có thể một màu, bạn đặt từng chữ một."
+    ],
+    "deLamGi": "Bàn làm việc, kệ sách, chặn vài cuốn vở mỏng cho khỏi đổ.",
+    "cachLam": "In nằm để mặt trước phẳng, bên trong là khung rỗng cho nhẹ. Cạnh được chà tay cho hết gờ.",
+    "luuY": [
+      "Chỉ một chữ hoặc một số cho mỗi món",
+      "Chữ V, Y, P chân nhỏ nên shop thêm đế mỏng",
+      "Để trong nhà, tránh nắng rọi thẳng"
+    ],
+    "seo": {
+      "tieuDe": "Chữ cái để bàn in 3D, cao 8 cm",
+      "moTa": "Chữ cái đầu tên bạn in 3D, cao 8 cm, dày 2,5 cm, tự đứng trên bàn. Có Đ, Ô, Ư và chữ số, 5 màu nhựa, đặt từ một chữ."
+    },
+    "capNhat": "2026-12-29",
+    "dip": ["ban-lam-viec"],
+    "trangThai": "nhan-dat",
+    "gia": 150000,
+    "kieu": [
+      {
+        "id": "dung-khoi"
+      }
+    ],
+    "mau": ["cam", "do", "xanh-la", "trang", "den"],
+    "kichThuoc": "Cao 8 cm, dày 2,5 cm",
+    "nhua": "PLA mờ",
+    "soNgay": [2, 3],
+    "khac": {
+      "nhan": "Một chữ cái hoặc số",
+      "goiY": "A",
+      "rongMm": 90,
+      "caoMm": 80,
+      "hoaToiThieuMm": 42,
+      "phong": ["lon"]
+    },
+    "anh": [
+      {
+        "tep": "chu-cai-dau-1",
+        "ta": "Chữ A khối màu trắng đứng trên nền xám sáng, ảnh minh họa",
+        "loai": "tam"
+      }
+    ],
+    "quyenThietKe": "tu-ve",
+    "demo": true
+  }
+]

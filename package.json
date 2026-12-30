@@ -1,0 +1,55 @@
+{
+  "name": "rieng-3d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "anh": "tsx scripts/anh.ts && tsx scripts/anh-chia-se.ts",
+    "prebuild:next": "tsx scripts/anh-chia-se.ts",
+    "build:next": "next build",
+    "build": "opennextjs-cloudflare build",
+    "preview": "npm run build && opennextjs-cloudflare preview",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "kiem-seo": "tsx scripts/kiem-seo.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@opennextjs/cloudflare": "1.21.2",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/turbopack": "4.3.5",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "eslint-plugin-boundaries": "7.4.5",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "sharp": "0.35.6",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  }
+}

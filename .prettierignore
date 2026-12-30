@@ -1,0 +1,11 @@
+.next
+.open-next
+.wrangler
+node_modules
+public
+brand
+docs
+package-lock.json
+assets-src
+*.md
+src/content/anh.json

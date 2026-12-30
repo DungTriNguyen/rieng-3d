@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cam",
+    "ten": "Cam",
+    "hex": "#ff9416",
+    "hexChu": "#1d1c1b"
+  },
+  {
+    "id": "do",
+    "ten": "Đỏ",
+    "hex": "#e5322d",
+    "hexChu": "#ffffff"
+  },
+  {
+    "id": "xanh-la",
+    "ten": "Xanh lá",
+    "hex": "#2fae66",
+    "hexChu": "#1d1c1b"
+  },
+  {
+    "id": "trang",
+    "ten": "Trắng",
+    "hex": "#ffffff",
+    "hexChu": "#1d1c1b"
+  },
+  {
+    "id": "den",
+    "ten": "Đen",
+    "hex": "#3d3b39",
+    "hexChu": "#ffffff"
+  }
+]

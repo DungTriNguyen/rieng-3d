@@ -1,0 +1,73 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+import { RONG, TRANG } from "./trang";
+
+for (const rong of RONG) {
+  test.describe(`${rong} px`, () => {
+    test.use({
+      viewport: { width: rong, height: rong < 768 ? 800 : 900 },
+      isMobile: rong < 1024,
+      hasTouch: rong < 1024,
+    });
+
+    for (const duong of TRANG) {
+      test(`${duong} không tràn ngang, không lỗi`, async ({ page }) => {
+        const loi: string[] = [];
+        page.on("pageerror", (e) => loi.push(String(e)));
+        page.on("console", (m) => m.type() === "error" && !m.text().includes("404") && loi.push(m.text()));
+        await page.goto(duong, { waitUntil: "networkidle" });
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
+        ).toBe(0);
+        await expect(page.locator("h1")).toHaveCount(1);
+        expect(loi).toEqual([]);
+
+        if (rong >= 1024) return;
+        // Vùng bấm từ 44 px, trừ link nằm trong câu. Ô nhập từ 16 px để iPhone không tự phóng to.
+        const nho = await page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>("button, a, input:not([type=radio]), select, textarea, summary")]
+            .filter((e) => e.checkVisibility() && !e.closest("p") && !e.matches("a[href='#noi-dung']"))
+            .map((e) => ({
+              e: e.textContent?.trim().slice(0, 40) || e.tagName,
+              cao: Math.round(e.getBoundingClientRect().height),
+            }))
+            .filter((x) => x.cao < 44),
+        );
+        expect(nho).toEqual([]);
+        const chuNho = await page.evaluate(() =>
+          [...document.querySelectorAll("input:not([type=radio]), select, textarea")]
+            .map((e) => parseFloat(getComputedStyle(e).fontSize))
+            .filter((co) => co < 16),
+        );
+        expect(chuNho).toEqual([]);
+      });
+    }
+  });
+}
+
+for (const [rong, giaoDien] of [
+  [390, "toi"],
+  [1440, "toi"],
+  [390, "sang"],
+  [1440, "sang"],
+] as const) {
+  for (const duong of TRANG) {
+    test(`tiếp cận ${rong} px, giao diện ${giaoDien} ${duong}`, async ({ page }) => {
+      await page.setViewportSize({ width: rong, height: 900 });
+      await page.addInitScript((gd) => localStorage.setItem("p6-giao-dien", gd), giaoDien);
+      await page.goto(duong, { waitUntil: "networkidle" });
+      const kq = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa", "best-practice"])
+        .analyze();
+      expect(
+        kq.violations.map(
+          (v) =>
+            `${v.id}: ${v.nodes
+              .slice(0, 3)
+              .map((n) => n.target.join(" "))
+              .join(" | ")}`,
+        ),
+      ).toEqual([]);
+    });
+  }
+}

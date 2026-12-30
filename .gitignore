@@ -9,3 +9,19 @@ node_modules/
 .wrangler/
 .env*
 !.env.example
+
+# Máy tạo ra khi chạy và build
+dist/
+__pycache__/
+*.log
+.DS_Store
+Thumbs.db
+/nhan-dien/
+/assets-src/
+next-env.d.ts
+*.tsbuildinfo
+.dev.vars*
+/test-results/
+/playwright-report/
+/coverage/
+/public/og/

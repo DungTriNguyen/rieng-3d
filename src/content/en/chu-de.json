@@ -1,0 +1,28 @@
+{
+  "ban-lam-viec": {
+    "ten": "Desk",
+    "tieuDe": "3D printed items for your desk",
+    "cauTa": "Small, steady, and clear about whose desk it is.",
+    "moDau": [
+      "A standing name, an initial, a little house. Each one is made with the name you send and the colour you pick.",
+      "In an air-conditioned room PLA lasts well. If your desk sits by a window with strong afternoon sun, ask us to switch to PETG."
+    ],
+    "goiY": [
+      {
+        "de": "Which item for a long name",
+        "ta": "The standing name goes up to 20 cm, enough for two short names. For a full name, split it over two lines or use an initial."
+      },
+      {
+        "de": "Ordering for the whole office",
+        "ta": "Send us the list in the chat, one name and one colour per line. We send back one drawing for everyone to check."
+      }
+    ],
+    "seo": {
+      "tieuDe": "3D printed desk items with your name",
+      "moTa": "Standing names, initials and little houses, 3D printed for your desk. Made with the name you send, five colours, a drawing to approve first."
+    },
+    "anhBia": {
+      "ta": "Small orange 3D printed house with a pitched roof and chimney on a light background"
+    }
+  }
+}

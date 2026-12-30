@@ -161,3 +161,8 @@ Bước 6 chạy song song với code, nên làm sớm: nó cho biết một mó
 ## Chưa làm ở bản đầu
 
 Trang quản trị, giỏ hàng, thanh toán, đánh giá, khách tự tải tệp lên web, chữ xoay 3D, trang Tết.
+
+## Nhật ký
+
+- **29/12/2026:** dung duyệt kế hoạch và 8 đề xuất. Kế hoạch này là bản duy nhất, sửa thẳng vào đây.
+- **30/12/2026, bước 1:** dựng khung web. Khác với kế hoạch một chỗ: ảnh tạm mới có màu cam cho căn nhà, các món khác giữ màu gốc của ảnh, bản nhuộm đủ 5 màu làm ở bước 2. Cỡ chữ nhỏ nhất in được là số tạm, chờ in thử.

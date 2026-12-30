@@ -1,0 +1,78 @@
+# rieng-3d
+
+Website đồ in 3D theo yêu cầu, làm cho từng người. Khách gõ tên, chọn một màu nhựa rồi nhắn tin cho shop để chốt. Web trưng bày, không giỏ hàng, không thanh toán. Thương hiệu: **Riêng**, tên còn có thể đổi.
+
+**Trạng thái:** kế hoạch duyệt ngày 29/12/2026, đang ở bước 1, khung web. Đã có trang chủ tạm, 4 món, trang món với ô gõ tên, link xem thử, danh sách đã lưu, làm riêng, cách đặt, hỏi đáp, liên hệ, chính sách, tiếng Việt và tiếng Anh, giao diện sáng và tối. **Giá, kích thước, số ngày làm và ảnh đều là mẫu**, web chặn Google cho tới khi có hàng thật.
+
+Khung chép từ repo personal-3d tại commit `30fe0b7`, từ đó đi riêng.
+
+**Techstack:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, chạy trên Cloudflare Workers qua OpenNext.
+
+## Chạy trên máy
+
+Cần Node.js 22 trở lên.
+
+```bash
+npm install
+cp .env.example .env
+npm run dev          # http://localhost:3000
+```
+
+| Lệnh | Việc |
+|---|---|
+| `npm run dev` | Mở web để sửa, sửa là thấy ngay |
+| `npm run preview` | Build rồi chạy trên trình giả lập Cloudflare, http://localhost:8787 |
+| `npm run typecheck`, `npm run lint`, `npm test` | Kiểm kiểu, kiểm quy tắc code, kiểm luật và dữ liệu |
+| `npm run kiem-seo` | Đi hết các trang của bản preview đang chạy, kiểm luật SEO |
+| `npm run e2e` | Kiểm bằng trình duyệt thật ở sáu cỡ màn hình, kiểm tiếp cận |
+| `npm run anh` | Thu nhỏ ảnh trong `assets-src/`, tạo ảnh chia sẻ |
+
+## Đưa lên Cloudflare
+
+**Chưa nối với Cloudflare.** Sau khi nối, Cloudflare tự build mỗi khi `main` có code mới. Hai biến dưới đây đặt ở Worker, **Settings → Build → Build variables and secrets**. Mục Variables and Secrets thường chỉ có tác dụng lúc web chạy, build không đọc được.
+
+| Biến | Lúc xem thử | Khi mở web thật |
+|---|---|---|
+| `SITE_URL` | `https://rieng-3d.<tên tài khoản>.workers.dev` | `https://` cộng tên miền thật |
+| `DEPLOY_ENV` | `preview`, chặn Google | `production` |
+
+Hai biến được ghi cứng vào trang lúc build, nên đổi xong phải build lại. Để `SITE_URL` là `localhost` thì web vẫn mở được, nhưng gửi link qua Zalo hay Facebook sẽ không có ảnh.
+
+Nhánh chưa gộp cũng được Cloudflare dựng thử, với bộ biến riêng. Thiếu biến thì bản thử tự dùng giá trị tạm và chặn Google. Riêng `main` thiếu biến thì build dừng.
+
+Địa chỉ `workers.dev` bật hay tắt theo `workers_dev` trong `wrangler.jsonc`. Bật tay trên Cloudflare thì lần đưa lên sau sẽ quay về giá trị trong tệp này.
+
+## Thêm hoặc sửa món
+
+Không phải sửa code, chỉ sửa dữ liệu trong `src/content/`. Ghi thiếu hoặc ghi sai thì build dừng và báo đúng chỗ.
+
+1. Đặt ảnh vào `assets-src/`, tên không dấu, ví dụ `can-nha-nho-2.jpg`, rồi chạy `npm run anh`.
+2. Chép một món trong `mon.json`, sửa lại. `dip` ghi món thuộc những nhóm nào, để trống cũng được.
+3. Món thật thì `demo: false`, ghi `ngayInThu`, ảnh ghi `loai: "that"`. Món mẫu để `demo: true`, Google sẽ không thấy.
+4. Ghi phần chữ tiếng Anh của món vào `src/content/en/mon.json`, cùng `slug`. Giá, ảnh, số ngày không ghi lại. Thiếu câu thì build dừng và chỉ chỗ.
+5. Thêm nhóm hoặc dịp mới: thêm một mục trong `chu-de.json` và gắn ít nhất ba món. Ít hơn ba món thì tự ẩn.
+6. Đổi địa chỉ một trang đã lên mạng: ghi địa chỉ cũ vào `slugCu`, web tự chuyển hướng.
+
+## Sửa chính sách, hỏi đáp
+
+Cũng nằm trong `src/content/`, không phải sửa code.
+
+1. Con số chung (cọc, số ngày báo lỗi, số lần sửa hình, số ngày giao) ghi một lần ở `dieu-khoan.json`. Các trang tự lấy theo.
+2. Lời từng trang chính sách ở `chinh-sach.json`, câu hỏi ở `hoi-dap.json`.
+3. **Chốt chính sách xong thì đổi `demo` trong `dieu-khoan.json` thành `false`.** Trước đó các trang có cam kết ghi "Bản nháp" và không lên Google. Đổi xong vẫn cần ít nhất một món thật thì Google mới thấy các trang này.
+4. Sửa tệp nào thì sửa tệp cùng tên trong `src/content/en/`. Số đoạn, số ý hai bên phải bằng nhau.
+
+Link Zalo, Messenger, Instagram, Telegram ghi ở `src/shared/config/lien-he.ts`. Câu chữ trên web ghi ở `chu-giao-dien.ts` (nút, nhãn) và `chu-trang.ts` (từng trang) trong cùng thư mục.
+
+## Tài liệu
+
+| Cần gì | Mở |
+|---|---|
+| Kế hoạch website, bản duy nhất | `docs/ke-hoach.md` |
+| Vì sao chọn công nghệ và cách làm này | `docs/adr/` |
+| Quy tắc khi sửa repo | `AGENTS.md` |
+| Ảnh lấy ở đâu | `docs/nguon-anh.md` |
+| Cách dùng logo, màu, chữ, lời lẽ | `brand/README.md` |
+| Màu, chữ, cỡ logo viết sẵn cho code | `brand/brand.json`, `brand/mau.css` |
+
+Phông Archivo dùng giấy phép SIL OFL 1.1, xem `brand/chu/OFL-archivo.txt`.
