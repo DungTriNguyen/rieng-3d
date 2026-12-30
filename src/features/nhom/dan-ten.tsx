@@ -22,6 +22,8 @@ export function DanTen({ khac, ds, viDu }: Props) {
   const t = useChu().nhom;
   const maMau = useMau();
   const mau = ds.find((m) => m.id === maMau) ?? ds[0]!;
+  // Chưa dán gì thì mỗi tên một màu, bắt đầu từ màu khách đang chọn, để thấy là chọn được màu từng người.
+  const bat = ds.indexOf(mau);
   const { tho } = useNhom();
   const { ten, du } = useMemo(() => tachDanhSach(tho), [tho]);
   const hien = ten.length ? ten : viDu;
@@ -35,10 +37,18 @@ export function DanTen({ khac, ds, viDu }: Props) {
         </LienKet>
       </OTen>
       <figure className="min-w-0">
-        <ul className="flex max-h-[26rem] flex-wrap content-start gap-2.5 overflow-y-auto lg:gap-3" tabIndex={0}>
+        <ul
+          className="moc-lon flex max-h-[26rem] flex-wrap content-start gap-2.5 overflow-y-auto lg:gap-3"
+          tabIndex={0}
+        >
           {hien.map((x, i) => (
             <li key={`${i}-${x}`} className="max-w-full">
-              <MocPhang chu={x} mau={mau} phong={kq?.[i]?.phong ?? "lon"} loi={Boolean(kq?.[i]?.loi)} />
+              <MocPhang
+                chu={x}
+                mau={ten.length ? mau : ds[(bat + i) % ds.length]!}
+                phong={kq?.[i]?.phong ?? "lon"}
+                loi={Boolean(kq?.[i]?.loi)}
+              />
             </li>
           ))}
         </ul>

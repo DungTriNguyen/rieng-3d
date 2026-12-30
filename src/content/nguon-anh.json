@@ -1,9 +1,30 @@
 [
   {
-    "anh": "Căn nhà nhỏ, dãy nhà ở đầu trang chủ",
+    "anh": "Căn nhà nhỏ, căn nhà ở phần Một cái cũng làm",
     "nguoiChup": "Jakub Żerdzicki",
     "link": "https://images.unsplash.com/photo-1743486869909-e3f40168f67d",
-    "doi": "Đã đổi nền và màu, ghép thành dãy"
+    "doi": "Đã làm sáng, đổi nền và màu"
+  },
+  {
+    "anh": "Các dãy nhà ở đầu trang chủ",
+    "nguoiChup": "Jakub Żerdzicki",
+    "link": "https://images.unsplash.com/photo-1743486914164-4d73f854bab6",
+    "doi": "Đã làm sáng, đổi màu một căn"
+  },
+  {
+    "anh": "Bàn tay nâng căn nhà, ở kệ món trang chủ",
+    "link": "https://images.unsplash.com/photo-1732717566587-f5a155bd8dea",
+    "doi": "Đã chuyển trắng đen, đổi màu căn nhà"
+  },
+  {
+    "anh": "Căn nhà nhìn gần, ở phần vân lớp in",
+    "link": "https://images.unsplash.com/photo-1737529978075-6418a83ef9e2",
+    "doi": "Đã làm sáng, đổi màu một căn"
+  },
+  {
+    "anh": "Cuộn nhựa trên máy in, ở phần chọn màu",
+    "link": "https://images.unsplash.com/photo-1739169169463-450148af26ce",
+    "doi": "Đã làm sáng, đổi màu cuộn nhựa"
   },
   {
     "anh": "Khối chữ, ở món Tên đứng",
@@ -14,7 +35,7 @@
     "anh": "Chùm chìa khóa, ở món Móc khóa tên",
     "nguoiChup": "Nicolae Valera",
     "link": "https://images.unsplash.com/photo-1604445415362-2a9840bd5ff6",
-    "doi": "Đã cắt khung, đổi màu miếng nhựa"
+    "doi": "Đã cắt khung, chuyển trắng đen, đổi màu miếng nhựa"
   },
   {
     "anh": "Chữ A, ở món Chữ cái đầu để bàn",
@@ -22,7 +43,7 @@
     "doi": "Đã đổi nền và màu"
   },
   {
-    "anh": "Hai cuộn nhựa cam và xanh lá",
+    "anh": "Hai cuộn nhựa cam và xanh lá, trên ảnh chia sẻ của vài trang",
     "nguoiChup": "Jakub Żerdzicki",
     "link": "https://images.unsplash.com/photo-1742971239045-afabc9f7d744"
   }

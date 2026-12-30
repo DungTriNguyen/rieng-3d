@@ -3,7 +3,11 @@ import { expect, test, type Page } from "@playwright/test";
 test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
 const THANH = "Tên và màu của bạn";
-const mauNut = (page: Page) => page.locator("header .nut-son").evaluate((e) => getComputedStyle(e).backgroundColor);
+const mauNut = (page: Page) =>
+  page
+    .locator(".dau-trang .nut-son")
+    .first()
+    .evaluate((e) => getComputedStyle(e).backgroundColor);
 const anhHien = (page: Page, goc: string) =>
   page
     .locator(`${goc} img`)
@@ -91,7 +95,11 @@ test("ảnh màn đầu trên điện thoại dưới 300 KB", async ({ page }) 
 test("đổi qua từng màu: chữ trên nút đọc được, nút trắng có viền", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   const thanh = page.getByRole("region", { name: THANH });
-  const vien = () => page.locator("header .nut-son").evaluate((e) => getComputedStyle(e).borderTopColor);
+  const vien = () =>
+    page
+      .locator(".dau-trang .nut-son")
+      .first()
+      .evaluate((e) => getComputedStyle(e).borderTopColor);
   await thanh.getByRole("radio", { name: "Trắng" }).check();
   await expect.poll(vien).toBe("rgb(29, 28, 27)");
   await thanh.getByRole("radio", { name: "Xanh lá" }).check();

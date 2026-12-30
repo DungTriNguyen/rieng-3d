@@ -6,6 +6,8 @@ import { useChu } from "@/shared/lib/ngon-ngu";
 import { BieuTuong } from "@/shared/ui/bieu-tuong";
 import { Logo } from "@/shared/ui/logo";
 import { LienKet } from "@/shared/ui/lien-ket";
+import { NutNhan } from "@/features/nhan-tin";
+import { NutGiaoDien } from "./nut-giao-dien";
 import { NutNgonNgu } from "./nut-ngon-ngu";
 
 export type Muc = { ten: string; href: string };
@@ -31,7 +33,7 @@ export function ThucDon({ mon, trang }: { mon: Muc[]; trang: Muc[] }) {
         className="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto overscroll-contain bg-nen text-chu"
       >
         <div className="flex h-(--cao-dau) items-center justify-between bien">
-          <Logo className="h-7 w-auto" />
+          <Logo className="h-9 w-auto" />
           <button type="button" className="nut-tron -mr-2.5" aria-label={chu.chung.dong} onClick={dong}>
             <BieuTuong ten="x" className="size-7" />
           </button>
@@ -53,7 +55,6 @@ export function ThucDon({ mon, trang }: { mon: Muc[]; trang: Muc[] }) {
           onClick={dong}
           className="mx-(--le) flex min-h-14 items-center border-b border-ke text-[1.15rem] font-semibold"
         />
-        <NutNgonNgu className="mx-(--le) flex min-h-14 items-center border-b border-ke text-[1.15rem] font-semibold" />
         <ul aria-label={chu.chung.giupDo} className="grid grid-cols-2 gap-x-6 bien py-6">
           {trang.map((m) => (
             <li key={m.href}>
@@ -63,6 +64,13 @@ export function ThucDon({ mon, trang }: { mon: Muc[]; trang: Muc[] }) {
             </li>
           ))}
         </ul>
+        <div className="grid gap-3 bien pb-10">
+          <NutNhan className="nut nut-son w-full">{chu.chung.nhanShop}</NutNhan>
+          <div className="grid grid-cols-2 gap-3">
+            <NutNgonNgu className="nut nut-vien" />
+            <NutGiaoDien className="nut nut-vien" />
+          </div>
+        </div>
       </dialog>
     </>
   );

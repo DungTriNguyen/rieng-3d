@@ -18,8 +18,14 @@ export function TenMauKhach({ khac, ds }: { khac: VungCuaMon & { goiY: string };
   const kq = useVuaMon(hien, khac);
   return (
     <figure>
-      <TenMau chu={hien} mau={ds.find((m) => m.id === mau) ?? ds[0]!} phong={kq.phong} rongEm={kq.rongEm} />
-      <figcaption className="mt-2 min-h-[3em] text-[.95rem] text-phu">
+      <TenMau
+        chu={hien}
+        mau={ds.find((m) => m.id === mau) ?? ds[0]!}
+        phong={kq.phong}
+        rongEm={kq.rongEm}
+        className="ten-mau-lon"
+      />
+      <figcaption className="mt-3 min-h-[3em] text-[.95rem] text-phu sm:min-h-0">
         <span role="status">
           {loi.hinhSoat} {baoLoiChu(kq, loi) || (ten && !kq.dangDo && loi.conCho)}
         </span>

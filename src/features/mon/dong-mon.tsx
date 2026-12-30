@@ -21,7 +21,7 @@ export function DongMon({ ds, nn }: { ds: MonDayDu[]; nn: NgonNgu }) {
     <ul>
       {ds.map((m) => (
         <li key={m.slug} className="border-t border-ke last:border-b">
-          <LienKet href={`/mon/${m.slug}`} className="the-mon grid-cols-[124px_1fr] items-center gap-x-5 py-4">
+          <LienKet href={`/mon/${m.slug}`} className="grid grid-cols-[124px_1fr] items-center gap-x-5 py-4">
             <AnhNho mon={m} nn={nn} />
             <span className="grid gap-1">
               <b className="chu-de-muc text-[1.1rem] leading-tight">{m.ten}</b>
