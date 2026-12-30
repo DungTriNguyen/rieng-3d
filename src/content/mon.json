@@ -52,6 +52,7 @@
       }
     ],
     "quyenThietKe": "tu-ve",
+    "datNhom": true,
     "demo": true
   },
   {
@@ -114,7 +115,7 @@
     "cauTa": "Tên in liền thành một miếng, có lỗ xỏ khoen. Nhìn là biết chìa của ai.",
     "moTa": [
       "Các chữ cái nằm trên một viền mỏng bao quanh nên không chữ nào rời ra. Dài tối đa 7 cm, bỏ vừa túi quần.",
-      "Đặt cho cả lớp hay cả đội thì gửi danh sách, mỗi dòng một tên. Shop báo giá cho cả đợt."
+      "Đặt cho cả đội hay cả quán thì dán danh sách ở trang đặt nhóm, mỗi dòng một tên. Shop báo giá cho cả đợt."
     ],
     "deLamGi": "Chìa khóa nhà, chìa khóa xe, khóa kéo ba lô. Hợp khi cả nhóm mỗi người một cái.",
     "cachLam": "In nằm cho mặt chữ phẳng, dùng nhựa PETG vì dẻo và chịu va hơn PLA. Khoen kim loại lắp sau khi in.",
@@ -156,6 +157,7 @@
       }
     ],
     "quyenThietKe": "tu-ve",
+    "datNhom": true,
     "demo": true
   },
   {
@@ -208,6 +210,7 @@
       }
     ],
     "quyenThietKe": "tu-ve",
+    "datNhom": true,
     "demo": true
   }
 ]

@@ -124,6 +124,34 @@ export const chuTrangEn: ChuTrang = {
     ],
     hoiDe: "Questions about the plastic",
   },
+  datNhom: {
+    tieuDe: "Custom keychains for the whole group",
+    moDau:
+      "One name each, accents included, for a team, a café or a company. Paste the list from Excel or a chat, check every one, and message us once.",
+    giaDe: "Prices and lead times",
+    giaTa: "Prices are for a single piece. For a group we quote the price and finish date from the list you send.",
+    cot: ["Item", "Single price", "One piece takes"],
+    buocDe: "From your list to the whole group",
+    buoc: (coc, sua) => [
+      "Paste the names, pick colours, send us the message.",
+      `We quote the price and finish date and send an approval image of the full list. Check every name, ${sua} rounds of changes are free.`,
+      `You pay a ${coc}% deposit and the machine starts.`,
+      "We photograph the whole batch for you before delivery.",
+    ],
+    soatDe: "Check the list before you send it",
+    soat: [
+      "A short first name prints larger and clearer than a full name.",
+      "Type every accent and capital letter. We print exactly what you send.",
+      "If two people share a name, add an initial, for example An T. and An N.",
+      "Keychains have small parts and are not for young children.",
+    ],
+    rieng: "Your group's names",
+    riengTa:
+      "The names stay in the browser tab you have open. The site does not send them to a server or put them in a link. We only see them when you send the message in the chat.",
+    hoiDe: "Need more than a name?",
+    hoiTa: "For a team logo or your own shape, tell us on the custom orders page.",
+    hoiNut: "Keychains with your own shape",
+  },
   lienHe: {
     tieuDe: "Message us",
     moDau:
@@ -134,7 +162,7 @@ export const chuTrangEn: ChuTrang = {
     viec: {
       hoi: "Ask about an item",
       rieng: "Order something custom",
-      nhieu: "Order several of the same item",
+      nhieu: "Order for a group",
       loi: "Report a problem",
     },
   },

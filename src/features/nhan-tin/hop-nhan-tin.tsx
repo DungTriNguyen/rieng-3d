@@ -9,10 +9,14 @@ import { khoNhan } from "./kho";
 
 const COLINK = DS_KENH.some((k) => lienHe[k].link);
 
+/** Danh sách nhóm có thể dài hàng nghìn ký tự, nhét vào link thì kênh chat từ chối. Dài quá thì chép rồi dán. */
+const LINK_DAI_NHAT = 2000;
+const dienSan = (k: Kenh, loi: string) => lienHe[k].nhanSan && encodeURIComponent(loi).length <= LINK_DAI_NHAT;
+
 function linkKenh(k: Kenh, loi: string): string {
-  const { link, nhanSan } = lienHe[k];
+  const { link } = lienHe[k];
   if (!link) return "";
-  return nhanSan ? `${link}${link.includes("?") ? "&" : "?"}text=${encodeURIComponent(loi)}` : link;
+  return dienSan(k, loi) ? `${link}${link.includes("?") ? "&" : "?"}text=${encodeURIComponent(loi)}` : link;
 }
 
 /** Hộp soạn lời nhắn, đặt một lần ở khung chung của web. */
@@ -45,7 +49,7 @@ function NoiDung({ loiDau, dong }: { loiDau: string; dong: () => void }) {
 
   const chepLoi = async (kenh?: Kenh) => {
     if (await chep(loi)) {
-      datBaoTin(kenh && !lienHe[kenh].nhanSan ? chu.nhanTin.daChepDan(lienHe[kenh].ten) : chu.nhanTin.daChep);
+      datBaoTin(kenh && !dienSan(kenh, loi) ? chu.nhanTin.daChepDan(lienHe[kenh].ten) : chu.nhanTin.daChep);
     } else {
       o.current?.focus();
       o.current?.select();

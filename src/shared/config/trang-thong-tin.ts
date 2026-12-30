@@ -26,6 +26,16 @@ export const trangThongTin = {
     anhChiaSe: "lam-rieng",
     capNhat: "2026-12-29",
   },
+  "dat-nhom": {
+    ten: "Đặt nhóm",
+    camKet: true,
+    seo: {
+      tieuDe: "Móc khóa theo yêu cầu, đặt cho nhóm",
+      moTa: "Làm móc khóa theo yêu cầu cho cả nhóm, mỗi người một tên đủ dấu. Dán danh sách từ Excel hay Zalo, chọn màu từng người, xem trước rồi nhắn shop.",
+    },
+    anhChiaSe: "mon-moc-khoa-ten",
+    capNhat: "2026-12-30",
+  },
   "mau-nhua": {
     ten: "Màu nhựa",
     camKet: false,
@@ -83,6 +93,13 @@ const tiengAnh: ChuTrangTin = {
     seo: {
       tieuDe: "Custom 3D printing in Vietnam",
       moTa: "Custom 3D printing from a photo, a sketch, measurements or an STL file. Modelling fee quoted first, a drawing to approve before printing, one piece is fine.",
+    },
+  },
+  "dat-nhom": {
+    ten: "Group orders",
+    seo: {
+      tieuDe: "Custom keychains for groups",
+      moTa: "Custom name keychains for a whole group, accents included. Paste the list from Excel or a chat, pick a colour for each person, check it and message us.",
     },
   },
   "mau-nhua": {

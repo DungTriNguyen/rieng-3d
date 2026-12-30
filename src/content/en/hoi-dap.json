@@ -35,9 +35,9 @@
     "hoi": "Is there a deposit?",
     "dap": "Personalised items need a {datCocPhanTram}% deposit before printing, because once a name is on it we cannot sell it to anyone else."
   },
-  "Đặt nhiều cái cho cả lớp, cả công ty thì sao?": {
-    "hoi": "Can I order for a whole class or company?",
-    "dap": "Send us the list of names in the chat, one name per line with all accents. We quote the price and the finish date for the whole batch before you pay a deposit."
+  "Đặt nhiều cái cho cả đội, cả công ty thì sao?": {
+    "hoi": "Can I order for a whole team or company?",
+    "dap": "Paste the names on the group order page and the site writes a message with every name and colour. We quote the price and the finish date for the whole batch before you pay a deposit."
   },
   "Mẫu trên web do ai vẽ?": {
     "hoi": "Who designed the items on this site?",

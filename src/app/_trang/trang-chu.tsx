@@ -8,6 +8,7 @@ import { DanTen } from "@/features/nhom";
 import { ChonMauWeb, TenKhach, TenMauKhach, ThanhTen } from "@/features/thu-chu";
 import { chuTheo, chuTrangTheo } from "@/shared/config/chu-theo";
 import { thuongHieu } from "@/shared/config/brand";
+import { TEN_VI_DU } from "@/shared/config/ten-vi-du";
 import { JsonLd } from "@/shared/lib/json-ld";
 import { pageMetadata, shopLd, webLd } from "@/shared/lib/seo";
 import { Anh, boAnh } from "@/shared/ui/anh";
@@ -26,12 +27,6 @@ export async function seo(nn: NgonNgu) {
     nguyenTieuDe: true,
   });
 }
-
-/** Tên đặt ra để khách thấy trước dãy móc khóa, không phải tên khách thật. */
-const TEN_VI_DU = {
-  vi: ["Bảo An", "Khôi", "Đặng Vy", "Quỳnh", "Tú", "Hải Yến"],
-  en: ["Anna", "Leo", "Maya", "Sam", "Zoe", "Oliver"],
-};
 
 const DOAN = "bien pb-[clamp(64px,10vw,140px)]";
 
@@ -78,7 +73,7 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
       <section className="mb-[clamp(64px,10vw,140px)] bg-o bien py-[clamp(48px,7vw,96px)]">
         <h2>{t.nhomDe}</h2>
         <p className="mt-3 mb-7 max-w-[56ch] text-[1.1rem] text-phu lg:mb-10">{t.nhomTa}</p>
-        <DanTen mon={{ ten: moc.ten, ma: moc.ma, gia: moc.gia, khac: moc.khac }} ds={dsMau} viDu={TEN_VI_DU[nn]} />
+        <DanTen khac={moc.khac} ds={dsMau} viDu={TEN_VI_DU[nn]} />
       </section>
 
       <section className={`${DOAN} grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-[5vw]`}>
