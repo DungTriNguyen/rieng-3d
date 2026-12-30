@@ -91,3 +91,22 @@ for (const duong of ["/", "/lam-rieng", "/dat-nhom", "/cach-dat", "/mon/moc-khoa
     await page.waitForTimeout(400);
     expect(await page.evaluate(() => (window as unknown as { nhay: number }).nhay)).toBeLessThan(0.1);
   });
+
+test("đầu trang chủ trong suốt trên ảnh, cuộn xuống thì có nền, trang khác luôn có nền", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const nen = () => page.locator(".dau-trang").evaluate((e) => getComputedStyle(e).backgroundColor);
+  await page.goto("/", { waitUntil: "networkidle" });
+  expect(await nen()).toBe("rgba(0, 0, 0, 0)");
+  expect((await page.locator(".day-nha").boundingBox())!.y).toBe(0);
+  await page.mouse.wheel(0, 700);
+  await expect.poll(nen).toBe("rgb(236, 235, 232)");
+  await page.goto("/lam-rieng");
+  expect(await nen()).toBe("rgb(236, 235, 232)");
+  await expect(page.locator("header nav a[aria-current=page]")).toHaveText("Làm riêng");
+});
+
+test("số món đã lưu hiện trên hình danh sách ở đầu trang", async ({ page }) => {
+  await page.goto("/mon/can-nha-nho", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Lưu vào danh sách" }).click();
+  await expect(page.locator("header").getByRole("link", { name: "Danh sách (1)" })).toBeVisible();
+});

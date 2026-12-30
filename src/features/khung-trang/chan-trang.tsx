@@ -7,9 +7,12 @@ import { lienHe } from "@/shared/config/lien-he";
 import { chuTrangTin, TRANG_MENU } from "@/shared/config/trang-thong-tin";
 import { Logo } from "@/shared/ui/logo";
 import { LienKet } from "@/shared/ui/lien-ket";
+import { NutGiaoDien } from "./nut-giao-dien";
 import { NutNgonNgu } from "./nut-ngon-ngu";
 
 const LK = "inline-flex min-h-11 items-center py-1.5 leading-snug text-phu hover:text-chu hover:underline lg:min-h-9";
+
+const DUOI = "inline-flex min-h-11 items-center hover:underline hover:underline-offset-4";
 
 const DE = "mb-2 font-b text-base font-semibold tracking-normal text-chu";
 
@@ -43,20 +46,16 @@ export function ChanTrang({ nn, mon, dip, chinhSach }: Props) {
   const toi = (duong: string, ds: Trang[]) => ds.map((x) => ({ ten: x.ten, href: `${duong}/${x.slug}` }));
   return (
     <footer className="bg-mon bien pt-16 pb-28 text-chu lg:pt-24 lg:pb-8">
-      <div className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr_1fr]">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-[2fr_1fr_1fr_1fr]">
         <div className="col-span-2 lg:col-span-1">
           <h2 className={DE}>{thuongHieu.ten}</h2>
           <p className="max-w-[40ch] text-phu">{chu.chan.gioiThieu}</p>
         </div>
-        <Cot de={chu.chan.mon} ds={[...toi("/mon", mon.slice(0, SO_MON)), { ten: chu.chung.tatCaMon, href: "/mon" }]} />
-        <Cot de={chu.chan.dip} ds={toi("/chu-de", dip)} />
         <Cot
-          de={chu.chan.datHang}
-          ds={[
-            ...TRANG_MENU.map((t) => ({ ten: chuTrangTin(t, nn).ten, href: `/${t}` })),
-            ...toi("/chinh-sach", chinhSach),
-          ]}
+          de={chu.chan.mon}
+          ds={[...toi("/mon", mon.slice(0, SO_MON)), ...toi("/chu-de", dip), { ten: chu.chung.tatCaMon, href: "/mon" }]}
         />
+        <Cot de={chu.chan.datHang} ds={TRANG_MENU.map((t) => ({ ten: chuTrangTin(t, nn).ten, href: `/${t}` }))} />
         <div>
           <h2 className={DE}>{chu.chan.nhan}</h2>
           <ul>
@@ -68,13 +67,24 @@ export function ChanTrang({ nn, mon, dip, chinhSach }: Props) {
           </ul>
         </div>
       </div>
-      <Logo ban="chinh" className="mt-14 h-auto w-44" />
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-x-10 border-t border-ke pt-5 text-[.9rem] text-phu">
-        {mon.some((m) => m.demo) && <p>{chu.chung.banXemThu}</p>}
-        <LienKet href="/nguon-mau" className="inline-flex min-h-11 items-center underline underline-offset-4">
-          {chuTrangTin("nguon-mau", nn).ten}
-        </LienKet>
-        <NutNgonNgu className="inline-flex min-h-11 items-center underline underline-offset-4" />
+      <Logo ban="chinh" className="mt-[clamp(48px,6vw,90px)] h-auto w-full" />
+      <div className="mt-7 grid gap-x-10 gap-y-3 border-t border-ke-dam pt-4 text-[.95rem] text-phu lg:grid-cols-[1fr_auto] lg:items-center">
+        <ul className="flex flex-wrap gap-x-6">
+          {[...toi("/chinh-sach", chinhSach), { ten: chuTrangTin("nguon-mau", nn).ten, href: "/nguon-mau" }].map(
+            (m) => (
+              <li key={m.href}>
+                <LienKet href={m.href} className={DUOI}>
+                  {m.ten}
+                </LienKet>
+              </li>
+            ),
+          )}
+        </ul>
+        <div className="flex items-center gap-4">
+          <NutNgonNgu className={`${DUOI} font-semibold text-chu`} />
+          <NutGiaoDien className="nut-tron text-chu" />
+        </div>
+        {mon.some((m) => m.demo) && <p className="lg:col-span-2">{chu.chung.banXemThu}</p>}
       </div>
     </footer>
   );

@@ -10,6 +10,7 @@
 - Không dùng nhân vật, logo, ảnh của người khác khi chưa có quyền. Ảnh món là ảnh chụp thật, nền sáng. Không dùng chữ 3D dựng máy làm ảnh sản phẩm. Ảnh mượn phải ghi "Ảnh minh họa" và có tên trong `docs/nguon-anh.md`.
 - Tên thương hiệu còn có thể đổi: chỉ viết ở `brand/brand.json` và `src/shared/config/brand.ts`. Mã sản phẩm, repo và Worker không mang tên thương hiệu.
 - Màu, phông chữ, nét logo lấy từ `brand/`. Không viết mã màu cứng trong giao diện. Màu khách chọn chỉ dùng làm mảng màu (`--mau`, `--tren-mau`), không dùng làm màu chữ hay viền vì trắng và cam không đủ rõ.
+- **Bố cục theo bộ nhận diện của Riêng, không chép bố cục web Khắc.** Code dùng chung được, còn đầu trang, chân trang, kệ món, thứ tự và hình dáng các phần phải là của Riêng: menu ở giữa, ảnh dãy nhà tràn màn hình, ảnh trắng đen chỉ món của khách có màu, ô món ghép sát nhau, khối màu của khách, logo lớn ở chân trang.
 - Repo chỉ chứa bộ nhận diện đang dùng. Bộ khác để ngoài repo.
 - **Techstack đã chốt:** Next.js 16 và OpenNext trên Cloudflare Workers, làm tương tự Time Machine. Next.js 16 khác các bản cũ, đọc tài liệu trong `node_modules/next/dist/docs/` trước khi viết code. Ba lỗi đã gặp ghi ở ADR-001.
 - **Mobile first.** Viết giao diện cho 360 px trước rồi mở rộng. Ô nhập từ 16 px, vùng bấm từ 44 px, không có thao tác chỉ dùng được bằng rê chuột.

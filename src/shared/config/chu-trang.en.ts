@@ -8,7 +8,10 @@ export const chuTrangEn: ChuTrang = {
     canNayTruoc: "This one belongs to ",
     ban: "you",
     nhaCua: "Home of ",
-    anhDay: "Row of small light grey 3D printed houses on a light background, one in the middle in {mau}",
+    anhDay: "Rows of small grey 3D printed houses on a light background, a single one in {mau}",
+    anhTay: "A hand holding a small 3D printed house in {mau}",
+    anhMot: "A small house in {mau} standing in front of grey ones",
+    anhGan: "Close-up of a 3D printed house in {mau}, print layers visible on the wall and roof",
     ta: "Custom 3D printing, one item at a time. Type a name and pick a colour in the bar below. That is how your item will arrive.",
     keDe: "The whole shelf in your colour",
     keTa: "Change the colour in the bar below and every item follows. Colours in the photos are previews.",
@@ -23,7 +26,17 @@ export const chuTrangEn: ChuTrang = {
     mauTa:
       "Each item is printed in one colour. Tap one to see the whole site in it. The plastic can look slightly different from your screen.",
     mauNut: "See the plastics",
-    mauAnh: "Two spools of plastic side by side, orange and green",
+    mauAnh: "Spool of plastic in {mau} mounted on a 3D printer",
+    motDe: "One piece is fine",
+    mot: "A mould only pays off after a few hundred pieces. 3D printing needs no mould, so we take orders from a single piece.",
+    motY: [
+      ["You approve the drawing", "We send a drawing of your item. You check every accent before the printer starts."],
+      ["Our mistake, our cost", "Wrong text or colour compared with the approved drawing: we remake it or refund you."],
+      ["Groups work too", "Ten people means ten pieces with ten names. They do not have to match."],
+    ],
+    ganDe: "Up close, you will see layers",
+    ganTa:
+      "The printer stacks thin layers of plastic, so the sides show fine lines like wood grain. They are the mark of 3D printing, not scratches.",
     riengDe: "Need something nobody sells?",
     riengTa:
       "A tray that fits your drawer, a stand, a replacement for a lost cap. Send a photo or measurements. We quote the modelling fee first and start only after you agree.",

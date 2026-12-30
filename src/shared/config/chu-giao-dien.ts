@@ -12,7 +12,7 @@ export const chuVi = {
     dong: "Đóng",
     moMenu: "Mở thực đơn",
     doiGiaoDien: { sang: "Đổi sang giao diện sáng", toi: "Đổi sang giao diện tối" },
-    doiNgonNgu: { nhan: "Ngôn ngữ", ten: "English", gon: "EN", ta: "Read this page in English" },
+    doiNgonNgu: { nhan: "Ngôn ngữ", ten: "English" },
     menu: "Thực đơn",
     giupDo: "Đặt hàng",
     dieuHuong: "Chính",

@@ -1,3 +1,4 @@
+export { BangMau } from "./bang-mau";
 export { ChonMauWeb } from "./chon-mau-web";
 export type { VungCuaMon } from "./do-chu";
 export { baoLoiChu, phanTramThua, useVuaMon, useXetNhieu, xetTruocKhiGui, type KetQuaChu } from "./dung-vua";

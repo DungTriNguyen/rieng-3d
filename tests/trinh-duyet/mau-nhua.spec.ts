@@ -12,7 +12,12 @@ test("trang màu nhựa: đủ 5 ảnh đúng màu, bấm màu nào cả web the
   await expect(the.getByText("Ảnh minh họa")).toHaveCount(5);
   await page.getByRole("radio", { name: "Đỏ" }).check();
   await expect
-    .poll(() => page.locator("header .nut-son").evaluate((e) => getComputedStyle(e).backgroundColor))
+    .poll(() =>
+      page
+        .locator(".dau-trang .nut-son")
+        .first()
+        .evaluate((e) => getComputedStyle(e).backgroundColor),
+    )
     .toBe("rgb(229, 50, 45)");
   await page.locator("main").getByRole("link", { name: "Móc khóa tên" }).click();
   await expect(page.getByRole("radio", { name: "Đỏ" })).toBeChecked();

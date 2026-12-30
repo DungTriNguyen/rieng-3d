@@ -69,7 +69,7 @@ export async function KhungWeb({ nn, Nguon, khongThay, children }: Props) {
           <a href="#noi-dung" className="nut nut-son absolute top-3 left-3 z-50 -translate-y-24 focus:translate-y-0">
             {chuTheo(nn).chung.boQua}
           </a>
-          <DauTrang nn={nn} dip={dip} banMau={mon.some((m) => m.demo)} />
+          <DauTrang nn={nn} dip={dip} />
           <main id="noi-dung" tabIndex={-1}>
             {children}
           </main>

@@ -14,13 +14,13 @@ test("mặc định là tiếng Việt, kể cả khi máy dùng tiếng Anh", a
 test("đổi sang tiếng Anh rồi đổi lại vẫn ở đúng món, giữ phần sau dấu hỏi", async ({ page }) => {
   await page.setViewportSize(maytinh);
   await page.goto("/mon/can-nha-nho?ten=B%E1%BA%A3o%20Ch%C3%A2u", { waitUntil: "networkidle" });
-  await page.locator("header").getByRole("link", { name: "Read this page in English" }).click();
+  await page.locator("footer").getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/\/en\/mon\/can-nha-nho\?ten=/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Little house");
   await expect(page.getByLabel("Name or house number")).toHaveValue("Bảo Châu");
 
-  await page.locator("header").getByRole("link", { name: "Đọc trang này bằng tiếng Việt" }).click();
+  await page.locator("footer").getByRole("link", { name: "Tiếng Việt" }).click();
   await expect(page).toHaveURL(/:\d+\/mon\/can-nha-nho\?ten=/);
   await expect(page.getByLabel("Tên hoặc số nhà")).toHaveValue("Bảo Châu");
 });
@@ -83,8 +83,5 @@ test("địa chỉ sai thì báo bằng cả hai thứ tiếng, nút đổi ngô
   await expect(page.locator("main")).toContainText("Không có trang này");
   await expect(page.locator("main")).toContainText("Page not found");
   await expect(page.locator("main").getByRole("link", { name: "All items" })).toHaveAttribute("href", "/en/mon");
-  await expect(page.locator("header").getByRole("link", { name: "Read this page in English" })).toHaveAttribute(
-    "href",
-    "/en",
-  );
+  await expect(page.locator("footer").getByRole("link", { name: "English" })).toHaveAttribute("href", "/en");
 });
