@@ -20,11 +20,12 @@ export function linkXem(slug: string, chon: LuaChon): string {
 export function docThamSo(
   tim: string,
   mon: { kieu: { id: KieuKhac }[]; mau: { id: string }[] },
-): { chon: LuaChon; coTen: boolean } {
+): { chon: LuaChon; coTen: boolean; coMau: boolean } {
   const p = new URLSearchParams(tim);
   const ten = chuanHoa((p.get("ten") ?? "").slice(0, DAI_TOI_DA * 2)).slice(0, DAI_TOI_DA);
   return {
     coTen: p.has("ten"),
+    coMau: mon.mau.some((m) => m.id === p.get("mau")),
     chon: {
       chu: ten,
       kieu: mon.kieu.find((k) => k.id === p.get("kieu"))?.id ?? mon.kieu[0]!.id,

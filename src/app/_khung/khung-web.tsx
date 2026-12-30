@@ -9,6 +9,7 @@ import { ChanTrang, DauTrang } from "@/features/khung-trang";
 import { HopNhanTin, ThanhDay } from "@/features/nhan-tin";
 import { mauTrinhDuyet, thuongHieu } from "@/shared/config/brand";
 import { chuTheo } from "@/shared/config/chu-theo";
+import { cssMau, maDatMau } from "@/shared/lib/css-mau";
 import { MA_DAT_GIAO_DIEN } from "@/shared/lib/giao-dien";
 import { diaChi } from "@/shared/lib/seo";
 import "../globals.css";
@@ -49,11 +50,13 @@ type Props = {
 /** Khung html chung cho cả hai ngôn ngữ và trang 404. */
 export async function KhungWeb({ nn, Nguon, khongThay, children }: Props) {
   const kho = getKho(nn);
+  const mau = kho.dsMau();
   const [mon, dip, chinhSach] = await Promise.all([kho.dsMon(), kho.dsDip(), kho.dsChinhSach()]);
   return (
     <html lang={nn} className={phong.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: MA_DAT_GIAO_DIEN }} />
+        <script dangerouslySetInnerHTML={{ __html: MA_DAT_GIAO_DIEN + ";" + maDatMau(mau.map((m) => m.id)) }} />
+        <style dangerouslySetInnerHTML={{ __html: cssMau(mau) }} />
       </head>
       <body>
         <Nguon khongThay={khongThay}>

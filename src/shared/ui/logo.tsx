@@ -14,7 +14,7 @@ export function Logo({ ban = "nho", className = "" }: Props) {
   return (
     <svg viewBox={viewBox} width={rong} height={cao} role="img" aria-label={thuongHieu.ten} className={className}>
       <path d={chu} fill="currentColor" />
-      <path d={mai} fill="var(--mau)" />
+      <path d={mai} fill="var(--mau)" stroke="var(--vien-mau)" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }

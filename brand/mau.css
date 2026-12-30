@@ -1,7 +1,15 @@
 /* Màu của Riêng. Mặc định nền sáng. Giao diện tối: <html data-giao-dien="toi">. Khách chọn màu chỉ đổi --mau và --tren-mau. */
+/* Màu của shop. Web chép màu khách chọn đè lên bằng <html data-mau> (src/shared/lib/css-mau.ts). */
 :root {
   --mau: #ff9416;
   --tren-mau: #1d1c1b;
+  /* Viền cho nút khi màu khách chọn gần trùng nền, ví dụ nhựa trắng trên nền sáng */
+  --vien-mau: transparent;
+}
+
+/* .luon-sang: mảng nằm trên ảnh nền sáng, giữ màu sáng ở cả giao diện tối */
+:root,
+.luon-sang {
   --nen: #ecebe8;
   --o: #f8f7f5;
   --o-mon: #e1dfdb;

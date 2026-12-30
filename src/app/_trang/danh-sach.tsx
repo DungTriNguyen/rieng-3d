@@ -38,7 +38,7 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
           giaTu: m.giaTu,
           kieu: m.kieu,
           mau: m.mau.map(({ id, ten }) => ({ id, ten })),
-          anh: <AnhNho mon={m} nn={nn} />,
+          anh: Object.fromEntries(m.mau.map((x) => [x.id, <AnhNho key={x.id} mon={m} nn={nn} mau={x.id} />])),
         }))}
       />
     </div>

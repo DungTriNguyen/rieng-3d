@@ -1,0 +1,64 @@
+import { describe, expect, it } from "vitest";
+import { canVien, mauGanNhat } from "@/domain/mau";
+import { NHOM_TOI_DA, soanTinNhom, tachDanhSach, tenTrung } from "@/domain/nhom";
+import mau from "@/content/mau-nhua.json";
+import brand from "../../brand/brand.json";
+
+const ten = (s: string) => tachDanhSach(s).ten;
+const theo = (id: string) => mau.find((m) => m.id === id)!;
+
+describe("tách danh sách tên", () => {
+  it("bốn dòng từng làm hỏng web mẫu: bỏ số, giữ đủ tên", () => {
+    expect(ten("1. An\n2. Nguyễn Phượng Anh\n3. An\n4. Bình 😀")).toEqual(["An", "Nguyễn Phượng Anh", "An", "Bình 😀"]);
+  });
+  it("các kiểu đánh số hay gặp", () => {
+    for (const s of ["1. An\n2. Bình", "1) An\n2) Bình", "1.An\r\n2.Bình", "1 - An\n2 - Bình", "- An\n• Bình"])
+      expect(ten(s), s).toEqual(["An", "Bình"]);
+  });
+  it("dán từ Excel: cột số thứ tự bỏ, cột họ và tên ghép lại chứ không mất", () => {
+    expect(ten("1\tNguyễn\tAn\n2\tTrần\tBình\n3\tLê\tChi")).toEqual(["Nguyễn An", "Trần Bình", "Lê Chi"]);
+    expect(ten("  An  \n\n\n Bình\t")).toEqual(["An", "Bình"]);
+  });
+  it("một dòng cách nhau bằng dấu phẩy", () => {
+    expect(ten("An, Bình; Chi,")).toEqual(["An", "Bình", "Chi"]);
+  });
+  it("số là một phần của tên thì giữ", () => {
+    expect(ten("28\n10A1\n7.5")).toEqual(["28", "10A1", "7.5"]);
+    expect(ten("12 Lan\n30 Huệ")).toEqual(["12 Lan", "30 Huệ"]);
+  });
+  it("tên dài không bị cắt, quá số lượng thì đếm phần dư", () => {
+    const dai = "Nguyễn Hoàng Phương Uyên Thảo Nguyên Trần Lê Bảo Ngọc";
+    expect(ten(dai)).toEqual([dai]);
+    const nhieu = tachDanhSach(Array.from({ length: NHOM_TOI_DA + 3 }, (_, i) => `Bạn số ${i}`).join("\n"));
+    expect([nhieu.ten.length, nhieu.du]).toEqual([NHOM_TOI_DA, 3]);
+  });
+  it("báo tên trùng, không phân biệt hoa thường, khác dấu là khác tên", () => {
+    expect(tenTrung(["An", "Bình", "AN", "Ân"])).toEqual([{ ten: "An", so: 2 }]);
+  });
+  it("lời nhắn ghi đủ từng tên, màu và tổng theo giá lẻ", () => {
+    const tin = soanTinNhom(
+      { ten: "Móc khóa tên", ma: "P6-03", gia: 55000 },
+      ["An", "An", "Nguyễn Phượng"],
+      "Cam",
+      "vi",
+    );
+    expect(tin).toContain("3 cái:\n1. An\n2. An\n3. Nguyễn Phượng\n");
+    expect(tin).toContain("Màu chung: Cam");
+    expect(tin).toContain("165.000đ");
+  });
+});
+
+describe("màu khách chọn", () => {
+  it("nút trùng màu nền thì có viền: trắng ở giao diện sáng, đen ở giao diện tối", () => {
+    const loc = (nen: string) => mau.filter((m) => canVien(m.hex, nen)).map((m) => m.id);
+    expect(loc(brand.themes.sang.tokens.nen)).toEqual(["trang"]);
+    expect(loc(brand.themes.toi.tokens.nen)).toEqual(["den"]);
+  });
+  it("món không có màu khách muốn thì mời màu gần nhất", () => {
+    const con = [theo("do"), theo("trang"), theo("den")];
+    expect(mauGanNhat(theo("do"), con).id).toBe("do");
+    expect(mauGanNhat(theo("cam"), con).id).toBe("do");
+    expect(mauGanNhat({ id: "xam", hex: "#4a4a4a" }, con).id).toBe("den");
+    expect(mauGanNhat({ id: "kem", hex: "#f4efe0" }, con).id).toBe("trang");
+  });
+});

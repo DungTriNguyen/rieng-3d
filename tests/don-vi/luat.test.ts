@@ -115,7 +115,7 @@ describe("lịch theo giờ Việt Nam", () => {
 
 describe("link thiết kế và lời nhắn", () => {
   it("ghi rồi đọc lại ra đúng lựa chọn", () => {
-    expect(docThamSo(`?${thamSo(chon)}`, mon)).toEqual({ coTen: true, chon });
+    expect(docThamSo(`?${thamSo(chon)}`, mon)).toEqual({ coTen: true, coMau: true, chon });
   });
   it("bỏ giá trị lạ trên link", () => {
     const { chon: c } = docThamSo(`?ten=${"a".repeat(500)}&kieu=la&mau=<script>&sl=-9`, mon);

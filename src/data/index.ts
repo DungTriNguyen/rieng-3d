@@ -11,10 +11,12 @@ import {
   type AnhMon,
   type Dip,
   type DipDayDu,
+  type MauNhua,
   type Mon,
   type MonDayDu,
   type NguonAnh,
 } from "@/domain/mon";
+import { mauGanNhat } from "@/domain/mau";
 import { xepDip } from "@/domain/lich";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import chinhSach from "@/content/chinh-sach.json";
@@ -44,7 +46,10 @@ export interface Kho {
   dsDip(luc?: number): Promise<DipDayDu[]>;
   dip(slug: string): Promise<DipDayDu | null>;
   monCuaDip(slug: string): Promise<MonDayDu[]>;
-  anh(a: AnhMon): AnhDayDu;
+  /** mau: các màu của món. Bỏ trống là mọi màu nhựa đang có. */
+  anh(a: AnhMon, mau?: MauNhua[]): AnhDayDu;
+  /** Mọi màu nhựa, màu đầu là màu của shop. */
+  dsMau(): MauNhua[];
   hoiDap(): Promise<HoiDap[]>;
   dieuKhoan(): Promise<DieuKhoan>;
   dsChinhSach(): Promise<ChinhSachDayDu[]>;
@@ -112,22 +117,30 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     coSeo.map((x) => x.seo.moTa),
   );
 
-  const anh = (a: AnhMon): AnhDayDu => {
-    const t = anhGoc[a.tep];
-    if (!t) throw new Error(`Thiếu ảnh ${a.tep}: đặt ảnh gốc vào assets-src/ rồi chạy npm run anh`);
-    return { ...a, ...t };
+  const dsMau = [...mau.values()];
+  const motAnh = ({ ta, loai, viTri }: AnhMon, tep: string, tenMau = "") => {
+    const t = anhGoc[tep];
+    if (!t) throw new Error(`Thiếu ảnh ${tep}: đặt ảnh gốc vào assets-src/ rồi chạy npm run anh`);
+    return { tep, ta: ta.replace("{mau}", tenMau.toLowerCase()), loai, viTri, ...t };
+  };
+  const anh = (a: AnhMon, cacMau: MauNhua[] = dsMau): AnhDayDu => {
+    if (!a.theoMau) return motAnh(a, a.tep);
+    const theoMau = cacMau.map((m) => ({
+      ...motAnh(a, `${a.tep}-${m.id}`, m.ten),
+      mau: m.id,
+      cho: dsMau.filter((x) => mauGanNhat(x, cacMau).id === m.id).map((x) => x.id),
+    }));
+    const cuaShop = mauGanNhat(dsMau[0]!, cacMau);
+    return { ...motAnh(a, `${a.tep}-${cuaShop.id}`, cuaShop.ten), theoMau };
   };
   const monDayDu = dsMon.map((m): MonDayDu => {
     for (const d of m.dip) if (!dsDip.some((x) => x.slug === d)) throw new Error(`${m.slug}: không có dịp ${d}`);
-    return {
-      ...m,
-      mau: m.mau.map((id) => {
-        const x = mau.get(id);
-        if (!x) throw new Error(`${m.slug}: không có màu nhựa ${id}`);
-        return x;
-      }),
-      anh: m.anh.map(anh),
-    };
+    const mauMon = m.mau.map((id) => {
+      const x = mau.get(id);
+      if (!x) throw new Error(`${m.slug}: không có màu nhựa ${id}`);
+      return x;
+    });
+    return { ...m, mau: mauMon, anh: m.anh.map((a) => anh(a, mauMon)) };
   });
   const timMon = (noi: string, slug: string): MonDayDu => {
     const m = monDayDu.find((x) => x.slug === slug);
@@ -170,6 +183,7 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
       return monDayDu.filter((m) => m.dip.includes(slug)).sort((a, b) => hang(a) - hang(b));
     },
     anh,
+    dsMau: () => dsMau,
     hoiDap: async () => hoi,
     dieuKhoan: async () => khoan,
     dsChinhSach: async () => chinhSachDayDu,

@@ -5,11 +5,12 @@ import { DAI_TOI_DA } from "@/domain/chu-khac";
 import { dinhDangTien, ghiGia, kepSoLuong, tamTinh } from "@/domain/gia";
 import { linkXem } from "@/domain/lien-ket";
 import { maDoiChieu } from "@/domain/ma-doi-chieu";
+import type { MauNhua } from "@/domain/mon";
 import { duongTheo } from "@/domain/ngon-ngu";
 import { soanTinDat, soanTinHoi } from "@/domain/tin-nhan";
 import { NutLuu } from "@/features/danh-sach";
 import { moNhanTin } from "@/features/nhan-tin";
-import { TenMau, useVuaMon, xetTruocKhiGui } from "@/features/thu-chu";
+import { phanTramThua, TenMau, useVuaMon, xetTruocKhiGui } from "@/features/thu-chu";
 import { canhKhiGo } from "@/shared/lib/canh-khi-go";
 import { useChu, useNn } from "@/shared/lib/ngon-ngu";
 import { ChonMau } from "@/shared/ui/chon-mau";
@@ -19,6 +20,8 @@ import type { MonGon } from "./mon-gon";
 
 type Props = {
   mon: MonGon;
+  /** Mọi màu nhựa của shop, để biết màu khách chọn ở trang khác là màu gì. */
+  dsMau: MauNhua[];
   /** Các phần máy chủ vẽ sẵn, đặt vào đúng chỗ trong khung. */
   dau: ReactNode;
   anh: ReactNode;
@@ -29,10 +32,10 @@ type Props = {
  * Khung chính của trang món. Mẫu chữ nằm ngay trên ô gõ tên
  * nên lúc bàn phím mở vẫn thấy chữ đổi theo. Màn rộng thì chia hai cột.
  */
-export function KhungMon({ mon, dau, anh, than }: Props) {
+export function KhungMon({ mon, dsMau, dau, anh, than }: Props) {
   const nn = useNn();
   const loi = useChu();
-  const { chon, dat } = useLuaChon(mon);
+  const { chon, dat, thieuMau } = useLuaChon(mon, dsMau);
   const kq = useVuaMon(chon.chu, mon.khac);
   const hien = chon.chu.trim() || mon.khac.goiY;
   const mauHien = useVuaMon(hien, mon.khac);
@@ -59,7 +62,11 @@ export function KhungMon({ mon, dau, anh, than }: Props) {
   };
 
   const baoLoi =
-    kq.loi?.loai === "ky-tu" ? loi.mon.kyTu(kq.loi.kyTu.join(" ")) : kq.loi?.loai === "qua-dai" ? loi.mon.quaDai : "";
+    kq.loi?.loai === "ky-tu"
+      ? loi.mon.kyTu(kq.loi.kyTu.join(" "))
+      : kq.loi?.loai === "qua-dai"
+        ? loi.mon.quaDai(phanTramThua(kq.day))
+        : "";
   const ghiChu =
     kq.phong !== mon.khac.phong[0] ? loi.mon.phongNho : chon.chu.trim() ? loi.mon.conCho : loi.mon.chuTrong;
 
@@ -118,6 +125,11 @@ export function KhungMon({ mon, dau, anh, than }: Props) {
                 {loi.mon.mau}: <span className="font-normal">{mau.ten}</span>
               </p>
               <ChonMau nhan={loi.mon.mau} ten="mau" ds={mon.mau} chon={mau.id} dat={(id) => dat({ mau: id })} />
+              {thieuMau && (
+                <p className="mt-1 text-[.95rem] text-phu">
+                  {loi.mon.thieuMau(thieuMau.ten.toLowerCase(), mau.ten.toLowerCase())}
+                </p>
+              )}
             </div>
           ) : (
             <p className="flex items-center gap-3 text-[.95rem]">

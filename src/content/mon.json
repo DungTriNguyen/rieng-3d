@@ -46,7 +46,8 @@
     "anh": [
       {
         "tep": "can-nha-nho-1",
-        "ta": "Căn nhà nhỏ in 3D màu cam, mái dốc có ống khói, đứng trên nền sáng",
+        "theoMau": true,
+        "ta": "Căn nhà nhỏ in 3D màu {mau}, mái dốc có ống khói, đứng trên nền sáng",
         "loai": "tam"
       }
     ],
@@ -98,7 +99,8 @@
     "anh": [
       {
         "tep": "ten-dung-1",
-        "ta": "Khối vuông màu nâu có chữ L và S khắc sâu ở hai mặt, ảnh minh họa cho chữ in 3D",
+        "theoMau": true,
+        "ta": "Khối vuông màu {mau} có chữ L và S khắc sâu ở hai mặt, ảnh minh họa cho chữ in 3D",
         "loai": "tam"
       }
     ],
@@ -148,7 +150,8 @@
     "anh": [
       {
         "tep": "moc-khoa-ten-1",
-        "ta": "Chùm chìa khóa có móc đen nằm trên nền xám sáng, ảnh minh họa",
+        "theoMau": true,
+        "ta": "Chùm chìa khóa có miếng nhựa màu {mau} nằm trên nền xám sáng, ảnh minh họa",
         "loai": "tam"
       }
     ],
@@ -199,7 +202,8 @@
     "anh": [
       {
         "tep": "chu-cai-dau-1",
-        "ta": "Chữ A khối màu trắng đứng trên nền xám sáng, ảnh minh họa",
+        "theoMau": true,
+        "ta": "Chữ A khối màu {mau} đứng trên nền sáng, ảnh minh họa",
         "loai": "tam"
       }
     ],

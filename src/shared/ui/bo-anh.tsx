@@ -20,9 +20,9 @@ export function BoAnh({ ds, nn }: { ds: AnhDayDu[]; nn: NgonNgu }) {
             anh={a}
             sizes={i === 0 ? "(min-width: 1024px) 56vw, 92vw" : "(min-width: 1024px) 28vw, 92vw"}
             uuTien={i === 0}
-            className="size-full object-cover"
+            className="absolute inset-0 size-full object-cover"
           />
-          <NhanAnh loai={a.loai} chu={chu} />
+          <NhanAnh anh={a} chu={chu} />
         </div>
       ))}
     </div>

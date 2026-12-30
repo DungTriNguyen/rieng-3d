@@ -6,11 +6,11 @@ import { Anh } from "@/shared/ui/anh";
 import { NhanAnh } from "@/shared/ui/nhan-anh";
 import { LienKet } from "@/shared/ui/lien-ket";
 
-export function AnhNho({ mon, nn }: { mon: MonDayDu; nn: NgonNgu }) {
+export function AnhNho({ mon, nn, mau }: { mon: MonDayDu; nn: NgonNgu; mau?: string }) {
   return (
     <span className="the-anh aspect-square w-[124px]">
-      <Anh anh={mon.anh[0]!} sizes="124px" trangTri className="absolute inset-0 size-full object-cover" />
-      <NhanAnh loai={mon.anh[0]!.loai} chu={chuTheo(nn)} />
+      <Anh anh={mon.anh[0]!} mau={mau} sizes="124px" trangTri className="absolute inset-0 size-full object-cover" />
+      <NhanAnh anh={mon.anh[0]!} gon chu={chuTheo(nn)} />
     </span>
   );
 }
