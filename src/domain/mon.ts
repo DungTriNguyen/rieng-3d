@@ -21,7 +21,10 @@ export type PhongKhac = (typeof PHONG_KHAC)[number];
  */
 export const anhSchema = z.object({
   tep: z.string().min(1),
+  /** {mau} trong lời tả được thay bằng tên màu của ảnh. */
   ta: z.string().min(12, "Lời tả ảnh quá ngắn"),
+  /** Ảnh chụp đủ từng màu nhựa, tệp tên là <tep>-<mã màu>. Web hiện ảnh đúng màu khách chọn. */
+  theoMau: z.boolean().optional(),
   loai: z.enum(["that", "xem-thu", "tac-gia", "tam"]),
   viTri: z.string().optional(),
 });
@@ -170,7 +173,12 @@ export const thongSoAnhSchema = z.object({
 export type ThongSoAnh = z.infer<typeof thongSoAnhSchema>;
 
 /** Ảnh sẵn sàng để hiện: lời tả đi kèm thông số. */
-export type AnhDayDu = Pick<AnhMon, "tep" | "ta" | "loai" | "viTri"> & ThongSoAnh;
+type AnhMotMau = Pick<AnhMon, "tep" | "ta" | "loai" | "viTri"> & ThongSoAnh;
+/**
+ * Ảnh có nhiều màu thì phần chính là ảnh màu của shop, theoMau là đủ các màu.
+ * cho: những màu khách chọn mà ảnh này đứng ra hiện, gồm cả màu món không có nhưng gần với nó nhất.
+ */
+export type AnhDayDu = AnhMotMau & { theoMau?: (AnhMotMau & { mau: string; cho: string[] })[] };
 
 export type MonDayDu = Omit<Mon, "mau" | "anh"> & { mau: MauNhua[]; anh: AnhDayDu[] };
 

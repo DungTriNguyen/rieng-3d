@@ -25,7 +25,7 @@ export function TheMon({ mon, nn, sizes = SIZES, className = "", khung = "aspect
     <LienKet href={`/mon/${mon.slug}`} className={`the-mon group ${className}`}>
       <span className={`the-anh ${khung}`}>
         <Anh anh={mon.anh[0]!} sizes={sizes} className="absolute inset-0 size-full object-cover" />
-        <NhanAnh loai={mon.anh[0]!.loai} chu={chu} />
+        <NhanAnh anh={mon.anh[0]!} the chu={chu} />
       </span>
       <span className="grid gap-x-4 gap-y-0.5 sm:grid-cols-[1fr_auto] sm:items-baseline">
         <Cap className="text-[1.02rem] leading-tight sm:text-[1.2rem]">{mon.ten}</Cap>

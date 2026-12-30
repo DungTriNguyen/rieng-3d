@@ -1,22 +1,25 @@
 [
   {
-    "anh": "Căn nhà nhỏ",
+    "anh": "Căn nhà nhỏ, dãy nhà ở đầu trang chủ",
     "nguoiChup": "Jakub Żerdzicki",
     "link": "https://images.unsplash.com/photo-1743486869909-e3f40168f67d",
-    "doi": "Đã đổi nền và màu"
+    "doi": "Đã đổi nền và màu, ghép thành dãy"
   },
   {
     "anh": "Khối chữ, ở món Tên đứng",
-    "link": "https://images.unsplash.com/photo-1749675336897-976d979d461b"
+    "link": "https://images.unsplash.com/photo-1749675336897-976d979d461b",
+    "doi": "Đã đổi nền và màu"
   },
   {
     "anh": "Chùm chìa khóa, ở món Móc khóa tên",
     "nguoiChup": "Nicolae Valera",
-    "link": "https://images.unsplash.com/photo-1604445415362-2a9840bd5ff6"
+    "link": "https://images.unsplash.com/photo-1604445415362-2a9840bd5ff6",
+    "doi": "Đã cắt khung, đổi màu miếng nhựa"
   },
   {
     "anh": "Chữ A, ở món Chữ cái đầu để bàn",
-    "link": "https://images.unsplash.com/photo-1645833752297-bdd63db489f9"
+    "link": "https://images.unsplash.com/photo-1645833752297-bdd63db489f9",
+    "doi": "Đã đổi nền và màu"
   },
   {
     "anh": "Hai cuộn nhựa cam và xanh lá",

@@ -166,3 +166,4 @@ Trang quản trị, giỏ hàng, thanh toán, đánh giá, khách tự tải t�
 
 - **29/12/2026:** dung duyệt kế hoạch và 8 đề xuất. Kế hoạch này là bản duy nhất, sửa thẳng vào đây.
 - **30/12/2026, bước 1:** dựng khung web. Khác với kế hoạch một chỗ: ảnh tạm mới có màu cam cho căn nhà, các món khác giữ màu gốc của ảnh, bản nhuộm đủ 5 màu làm ở bước 2. Cỡ chữ nhỏ nhất in được là số tạm, chờ in thử.
+- **30/12/2026, bước 2:** thanh tên và màu, trang chủ thật, ảnh tạm đủ 5 màu cho cả 4 món và dãy nhà. Đầu trang dùng bản nền sáng, bản nền tối của web mẫu chỉ để so, không đưa vào repo. Trang chủ dài 7,4 màn hình điện thoại. Phần “Mỗi người một tên” đã dán được danh sách, bỏ số thứ tự, báo tên trùng và tên quá dài, chọn một màu chung. Màu từng người và trang `/dat-nhom` vẫn ở bước 4.

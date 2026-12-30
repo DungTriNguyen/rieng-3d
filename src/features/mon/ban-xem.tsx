@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { ghiGia, tamTinh } from "@/domain/gia";
 import { linkXem, thamSo } from "@/domain/lien-ket";
 import { maDoiChieu } from "@/domain/ma-doi-chieu";
+import type { MauNhua } from "@/domain/mon";
 import { duongTheo } from "@/domain/ngon-ngu";
 import { soanTinDat, soanTinHoi } from "@/domain/tin-nhan";
 import { chep, moNhanTin } from "@/features/nhan-tin";
@@ -14,10 +15,10 @@ import { useLuaChon } from "./dung-chon";
 import type { MonGon } from "./mon-gon";
 
 /** Bản xem thử mở từ link: để shop đối chiếu, hoặc để khách gửi cho người khác xem. */
-export function BanXem({ mon, anh }: { mon: MonGon; anh: ReactNode }) {
+export function BanXem({ mon, dsMau, anh }: { mon: MonGon; dsMau: MauNhua[]; anh: ReactNode }) {
   const nn = useNn();
   const loi = useChu();
-  const { chon } = useLuaChon(mon);
+  const { chon } = useLuaChon(mon, dsMau);
   const hien = chon.chu.trim() || mon.khac.goiY;
   const { phong, rongEm } = useVuaMon(hien, mon.khac);
   const [baoTin, datBaoTin] = useState("");

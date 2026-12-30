@@ -1,19 +1,19 @@
 import { trangChungLenGoogle } from "@/domain/len-google";
+import type { AnhDayDu } from "@/domain/mon";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import { getKho } from "@/data";
 import { LuoiMon } from "@/features/mon";
+import { NutNhan } from "@/features/nhan-tin";
+import { DanTen } from "@/features/nhom";
+import { ChonMauWeb, TenKhach, TenMauKhach, ThanhTen } from "@/features/thu-chu";
 import { chuTheo, chuTrangTheo } from "@/shared/config/chu-theo";
 import { thuongHieu } from "@/shared/config/brand";
 import { JsonLd } from "@/shared/lib/json-ld";
 import { pageMetadata, shopLd, webLd } from "@/shared/lib/seo";
-import { Anh } from "@/shared/ui/anh";
-import { BangNhua } from "@/shared/ui/bang-nhua";
+import { Anh, boAnh } from "@/shared/ui/anh";
 import { HoiDap } from "@/shared/ui/hoi-dap";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { NhanAnh } from "@/shared/ui/nhan-anh";
-
-/** Ảnh lớn đầu trang lấy từ ảnh đầu của món này. */
-const MON_DAU_TRANG = "can-nha-nho";
 
 export async function seo(nn: NgonNgu) {
   return pageMetadata({
@@ -27,46 +27,47 @@ export async function seo(nn: NgonNgu) {
   });
 }
 
-/** Trang chủ tạm của bước dựng khung. Thanh gõ tên và chọn màu cho cả trang làm ở bước sau. */
+/** Tên đặt ra để khách thấy trước dãy móc khóa, không phải tên khách thật. */
+const TEN_VI_DU = {
+  vi: ["Bảo An", "Khôi", "Đặng Vy", "Quỳnh", "Tú", "Hải Yến"],
+  en: ["Anna", "Leo", "Maya", "Sam", "Zoe", "Oliver"],
+};
+
+const DOAN = "bien pb-[clamp(64px,10vw,140px)]";
+
 export async function Trang({ nn }: { nn: NgonNgu }) {
   const kho = getKho(nn);
   const [ds, hoi] = await Promise.all([kho.dsMon(), kho.hoiDap()]);
-  const monDau = ds.find((m) => m.slug === MON_DAU_TRANG) ?? ds[0]!;
   const chu = chuTheo(nn);
-  const t = chu.trangChu;
+  const t = chuTrangTheo(nn).trangChu;
+  const dsMau = kho.dsMau();
+  const theoSlug = (slug: string) => {
+    const m = ds.find((x) => x.slug === slug);
+    if (!m) throw new Error(`Trang chủ cần món ${slug}`);
+    return m;
+  };
+  const moc = theoSlug("moc-khoa-ten");
+  const tenDung = theoSlug("ten-dung");
+  const cuonNhua = kho.anh({ tep: "cuon-nhua", ta: t.mauAnh, loai: "tam", viTri: "60% 50%" });
 
   return (
     <>
       <JsonLd data={shopLd(nn)} />
       <JsonLd data={webLd(nn)} />
 
-      <section className="grid items-center gap-8 bien pt-6 pb-[clamp(56px,8vw,112px)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-[5vw] lg:pt-12">
-        <div>
-          <h1>{t.tieuDe}</h1>
-          <p className="mt-5 max-w-[48ch] text-[1.1rem] text-phu">{t.ta}</p>
-          <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap">
-            <LienKet href="/mon" className="nut nut-son">
-              {t.nutMon}
-            </LienKet>
-            <LienKet href="/lam-rieng" className="nut nut-vien">
-              {t.lamRiengNut}
-            </LienKet>
-          </div>
-        </div>
-        <div className="the-anh aspect-[5/4] lg:aspect-[8/9]">
-          <Anh
-            anh={monDau.anh[0]!}
-            sizes="(min-width: 1024px) 38vw, 100vw"
-            className="absolute inset-0 size-full object-cover"
-            uuTien
-          />
-          <NhanAnh loai={monDau.anh[0]!.loai} chu={chu} />
-        </div>
-      </section>
+      <DayNha
+        nn={nn}
+        doc={kho.anh({ tep: "day-nha-doc", ta: t.anhDay, loai: "tam", theoMau: true })}
+        rong={kho.anh({ tep: "day-nha-rong", ta: t.anhDay, loai: "tam", theoMau: true })}
+      />
+      <ThanhTen ds={dsMau} soMon={ds.length} />
 
-      <section className="bien pb-[clamp(64px,10vw,140px)]">
+      <section className={`${DOAN} pt-[clamp(56px,8vw,112px)]`}>
         <div className="mb-7 flex flex-wrap items-end justify-between gap-x-10 gap-y-2 lg:mb-10">
-          <h2>{t.dangNhan}</h2>
+          <div>
+            <h2>{t.keDe}</h2>
+            <p className="mt-3 text-phu">{t.keTa}</p>
+          </div>
           <LienKet href="/mon" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
             {t.xemCa(ds.length)}
           </LienKet>
@@ -74,62 +75,60 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
         <LuoiMon ds={ds} nn={nn} />
       </section>
 
-      <section className="grid gap-8 bien pb-[clamp(64px,10vw,140px)] lg:grid-cols-2 lg:items-center lg:gap-[5vw]">
-        <div className="the-anh aspect-[4/3]">
+      <section className="mb-[clamp(64px,10vw,140px)] bg-o bien py-[clamp(48px,7vw,96px)]">
+        <h2>{t.nhomDe}</h2>
+        <p className="mt-3 mb-7 max-w-[56ch] text-[1.1rem] text-phu lg:mb-10">{t.nhomTa}</p>
+        <DanTen mon={{ ten: moc.ten, ma: moc.ma, gia: moc.gia, khac: moc.khac }} ds={dsMau} viDu={TEN_VI_DU[nn]} />
+      </section>
+
+      <section className={`${DOAN} grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-[5vw]`}>
+        <div className="the-anh aspect-[5/4]">
           <Anh
-            anh={kho.anh({ tep: "cuon-nhua", ta: t.mauAnh, loai: "tam", viTri: "60% 50%" })}
-            sizes="(min-width: 1024px) 45vw, 100vw"
+            anh={tenDung.anh[0]!}
+            sizes="(min-width: 1024px) 52vw, 100vw"
             className="absolute inset-0 size-full object-cover"
           />
-          <NhanAnh loai="tam" chu={chu} />
+          <NhanAnh anh={tenDung.anh[0]!} chu={chu} />
         </div>
         <div>
-          <h2>{t.mauDe}</h2>
-          <p className="mt-4 max-w-[44ch] text-phu">{t.mauTa}</p>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
-            {monDau.mau.map((m) => (
-              <li key={m.id} className="flex items-center gap-2.5 font-semibold">
-                <i className="hat-mau" style={{ background: m.hex }} aria-hidden="true" />
-                {m.ten}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="bien pb-[clamp(64px,10vw,140px)]">
-        <h2 className="mb-8">{t.buoc}</h2>
-        <ol className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
-          {t.cacBuoc.map((b, i) => (
-            <li key={b.de} className="border-t-2 border-chu pt-4">
-              <h3>
-                {i + 1}. {b.de}
-              </h3>
-              <p className="mt-2 text-phu">{b.ta}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="bien pb-[clamp(64px,10vw,140px)]">
-        <div className="rounded-[var(--bo-hop)] bg-o px-6 py-10 lg:px-14 lg:py-16">
-          <h2 className="max-w-[20ch]">{t.lamRieng}</h2>
-          <p className="mt-4 mb-7 max-w-[52ch] text-[1.1rem] text-phu">{t.lamRiengTa}</p>
-          <LienKet href="/lam-rieng" className="nut nut-son w-full sm:w-auto">
-            {t.lamRiengNut}
+          <h2>{t.chuDe}</h2>
+          <p className="mt-4 mb-6 max-w-[48ch] text-phu">{t.chuTa}</p>
+          <TenMauKhach khac={tenDung.khac} ds={dsMau} />
+          <LienKet href="/mon/ten-dung" className="nut nut-son mt-2 w-full sm:w-auto">
+            {t.chuNut}
           </LienKet>
         </div>
       </section>
 
-      <section className="grid gap-8 bien pb-[clamp(64px,10vw,140px)] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-[5vw]">
-        <div>
-          <h2>{t.nhua}</h2>
-          <p className="mt-4 max-w-[38ch] text-phu">{t.nhuaTa}</p>
+      <section className={`${DOAN} grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-[5vw]`}>
+        <div className="max-lg:order-2">
+          <h2>{t.mauDe(dsMau.length)}</h2>
+          <p className="mt-4 mb-6 max-w-[48ch] text-phu">{t.mauTa}</p>
+          <ChonMauWeb ds={dsMau} />
         </div>
-        <BangNhua nn={nn} />
+        <div className="the-anh aspect-[3/2]">
+          <Anh
+            anh={cuonNhua}
+            sizes="(min-width: 1024px) 52vw, 100vw"
+            className="absolute inset-0 size-full object-cover"
+          />
+          <NhanAnh anh={cuonNhua} chu={chu} />
+        </div>
       </section>
 
-      <section className="grid gap-8 bien pb-[clamp(64px,10vw,140px)] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-[5vw]">
+      <section className={DOAN}>
+        <div className="border-t-2 border-chu pt-8 lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-[5vw] lg:pt-12">
+          <h2 className="max-w-[14ch]">{t.riengDe}</h2>
+          <div>
+            <p className="mt-4 mb-6 max-w-[52ch] text-[1.1rem] text-phu lg:mt-0">{t.riengTa}</p>
+            <LienKet href="/lam-rieng" className="nut nut-vien w-full sm:w-auto">
+              {t.riengNut}
+            </LienKet>
+          </div>
+        </div>
+      </section>
+
+      <section className={`${DOAN} grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-[5vw]`}>
         <div>
           <h2>{t.hoiDap}</h2>
           <LienKet
@@ -139,8 +138,55 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
             {chuTrangTheo(nn).hoiDap.xemThem}
           </LienKet>
         </div>
-        <HoiDap ds={hoi.filter((h) => h.trangChu)} />
+        <div>
+          <HoiDap ds={hoi.filter((h) => h.trangChu)} />
+          <NutNhan className="nut nut-son mt-8 w-full sm:w-auto">{chu.chung.nhanShop}</NutNhan>
+        </div>
       </section>
     </>
+  );
+}
+
+/**
+ * Đầu trang: cả dãy nhà xám, một căn mang màu và tên khách. Điện thoại dùng ảnh gần vuông nằm dưới chữ,
+ * máy tính dùng ảnh ngang nằm sau chữ. Nhãn tên bám theo căn nhà, vị trí ghi ở .day-nha trong globals.css.
+ */
+function DayNha({ nn, doc, rong }: { nn: NgonNgu; doc: AnhDayDu; rong: AnhDayDu }) {
+  const t = chuTrangTheo(nn).trangChu;
+  const ngang = (mau: string) => {
+    const a = rong.theoMau!.find((x) => x.mau === mau)!;
+    return (["avif", "webp"] as const).map((d) => (
+      <source key={d} media="(min-width: 640px)" type={`image/${d}`} srcSet={boAnh(a, d)} sizes="100vw" />
+    ));
+  };
+  return (
+    <section className="day-nha luon-sang">
+      <div className="day-nha-chu bien">
+        <h1>
+          <span className="block">{t.dayNha}</span>
+          <span className="block break-words">
+            {t.canNayTruoc}
+            <TenKhach khong={t.ban} />.
+          </span>
+        </h1>
+        <p className="mt-4 max-w-[44ch] text-[1.1rem] text-phu">{t.ta}</p>
+      </div>
+      <div className="day-nha-anh">
+        <Anh
+          anh={doc}
+          nguonMau={ngang}
+          sizes="100vw"
+          uuTien
+          className="absolute inset-0 size-full object-cover object-bottom"
+        />
+        <p className="day-nha-ten" aria-hidden="true">
+          <span>
+            {t.nhaCua}
+            <TenKhach khong={t.ban} />
+          </span>
+        </p>
+        <NhanAnh anh={doc} chu={chuTheo(nn)} />
+      </div>
+    </section>
   );
 }

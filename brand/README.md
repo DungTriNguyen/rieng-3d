@@ -34,7 +34,7 @@ Riêng là của một người, không phải của số đông. Dấu mũ trê
 | Cam | `#ff9416` | Màu mặc định của shop |
 | Màu khách chọn | theo `src/content/mau-nhua.json` | Thay chỗ màu cam trên cả web. Đang là 5 màu tạm: cam, đỏ, xanh lá, trắng, đen |
 
-Cam là màu lúc khách chưa chọn. Khách chọn màu nào thì màu đó thay chỗ cam ở nút, mái nhà, ảnh món và bao bì.
+Cam là màu lúc khách chưa chọn. Khách chọn màu nào thì màu đó thay chỗ cam ở nút, mái nhà, ảnh món và bao bì. Màu gần trùng nền (trắng trên nền sáng, đen trên nền tối) thì nút và mái nhà có thêm viền.
 
 Web có hai giao diện: sáng (mặc định) và tối (`<html data-giao-dien="toi">`). Mã màu ghi ở cả `mau.css` và `brand.json`, bài thử kiểm hai tệp khớp nhau.
 

@@ -4,6 +4,30 @@ import type { ChuTrang } from "./chu-trang";
 export const chuTrangEn: ChuTrang = {
   trangChu: {
     moTa: "Custom 3D printing for one person at a time: standing names, keychains, letters, little houses. Type a name, pick a colour, approve the drawing first.",
+    dayNha: "The whole row looks alike.",
+    canNayTruoc: "This one belongs to ",
+    ban: "you",
+    nhaCua: "Home of ",
+    anhDay: "Row of small light grey 3D printed houses on a light background, one in the middle in {mau}",
+    ta: "Custom 3D printing, one item at a time. Type a name and pick a colour in the bar below. That is how your item will arrive.",
+    keDe: "The whole shelf in your colour",
+    keTa: "Change the colour in the bar below and every item follows. Colours in the photos are previews.",
+    xemCa: (n) => `See all ${n} items`,
+    nhomDe: "One name each",
+    nhomTa: "Keychains for a team, a café or a group of friends. Paste the list and see every single one.",
+    chuDe: "Your name as a solid object",
+    chuTa:
+      "Letters and base are one piece, with accents joined to the letters so they do not snap. We draw each name by hand and you check it before we print.",
+    chuNut: "Make this name",
+    mauDe: (n) => `Pick one of ${n} plastic colours`,
+    mauTa:
+      "Each item is printed in one colour. Tap one to see the whole site in it. The plastic can look slightly different from your screen.",
+    mauAnh: "Two spools of plastic side by side, orange and green",
+    riengDe: "Need something nobody sells?",
+    riengTa:
+      "A tray that fits your drawer, a stand, a replacement for a lost cap. Send a photo or measurements. We quote the modelling fee first and start only after you agree.",
+    riengNut: "Tell us what you need",
+    hoiDap: "Before you order",
   },
   tatCaMon: {
     tieuDe: "3D printed items with your name",

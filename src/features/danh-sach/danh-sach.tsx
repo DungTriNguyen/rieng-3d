@@ -15,8 +15,8 @@ import { suaDanhSach, useDanhSach } from "./kho";
 
 type Mon = Pick<MonDayDu, "slug" | "ma" | "ten" | "gia" | "giaTu" | "kieu"> & {
   mau: { id: string; ten: string }[];
-  /** Ảnh nhỏ do máy chủ vẽ sẵn. */
-  anh: ReactNode;
+  /** Ảnh nhỏ theo từng màu, máy chủ vẽ sẵn. */
+  anh: Record<string, ReactNode>;
 };
 
 export function DanhSach({ mon }: { mon: Mon[] }) {
@@ -61,7 +61,7 @@ export function DanhSach({ mon }: { mon: Mon[] }) {
                   className="grid grid-cols-[124px_1fr] gap-x-4 gap-y-3 border-t border-ke py-5 sm:gap-x-6"
                 >
                   <LienKet href={`/mon/${x.slug}?${thamSo(chon)}`} prefetch={false} tabIndex={-1} aria-hidden="true">
-                    {x.anh}
+                    {x.anh[chon.mau]}
                   </LienKet>
                   <div className="min-w-0">
                     <h2 className="text-[1.1rem] leading-tight">{x.ten}</h2>

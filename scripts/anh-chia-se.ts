@@ -11,19 +11,20 @@ const W = 1200;
 const H = 630;
 const RA = "public/og";
 
-type Anh = { tep: string; viTri?: string };
+type Anh = { tep: string; theoMau?: boolean };
 type Bang = Record<string, { ma: string; co: number[] }>;
 const doc = async <T>(p: string) => JSON.parse(await readFile(p, "utf8")) as T;
 
 async function main() {
-  const [mon, dip, bang, brand] = await Promise.all([
+  const [mon, dip, bang, brand, mau] = await Promise.all([
     doc<{ slug: string; anh: Anh[] }[]>("src/content/mon.json"),
     doc<{ slug: string; anhBia: Anh }[]>("src/content/chu-de.json"),
     doc<Bang>("src/content/anh.json"),
     doc<{ themes: { sang: { tokens: { nen: string } } } }>("brand/brand.json"),
+    doc<{ id: string }[]>("src/content/mau-nhua.json"),
   ]);
   const viec: [string, Anh][] = [
-    ["trang-chu", { tep: "can-nha-nho-1" }],
+    ["trang-chu", { tep: "day-nha-rong", theoMau: true }],
     ["lam-rieng", { tep: "cuon-nhua" }],
     ...mon.map((m): [string, Anh] => [`mon-${m.slug}`, m.anh[0]!]),
     ...dip.map((d): [string, Anh] => [`dip-${d.slug}`, d.anhBia]),
@@ -39,15 +40,17 @@ async function main() {
 
   await Promise.all(
     viec.map(async ([ten, a]) => {
-      const t = bang[a.tep];
-      if (!t) throw new Error(`Ảnh ${a.tep} chưa có trong src/content/anh.json, chạy npm run anh`);
+      // Ảnh chia sẻ luôn dùng màu của shop, là màu đầu danh sách.
+      const tep = a.theoMau ? `${a.tep}-${mau[0]!.id}` : a.tep;
+      const t = bang[tep];
+      if (!t) throw new Error(`Ảnh ${tep} chưa có trong src/content/anh.json, chạy npm run anh`);
       const co = t.co.find((c) => c >= W - dai) ?? t.co.at(-1)!;
-      const anh = await sharp(join("public/anh", `${a.tep}.${t.ma}-${co}.webp`))
+      const anh = await sharp(join("public/anh", `${tep}.${t.ma}-${co}.webp`))
         .resize({
           width: W - dai,
           height: H,
           fit: "cover",
-          position: "centre",
+          position: ten === "trang-chu" ? "right" : "centre",
         })
         .toBuffer();
       await sharp({ create: { width: W, height: H, channels: 3, background: nen } })

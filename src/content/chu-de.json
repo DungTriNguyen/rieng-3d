@@ -25,7 +25,8 @@
     "capNhat": "2026-12-29",
     "anhBia": {
       "tep": "can-nha-nho-1",
-      "ta": "Căn nhà nhỏ in 3D màu cam, mái dốc có ống khói, đứng trên nền sáng",
+      "theoMau": true,
+      "ta": "Căn nhà nhỏ in 3D màu {mau}, mái dốc có ống khói, đứng trên nền sáng",
       "loai": "tam"
     },
     "thuTu": 1,

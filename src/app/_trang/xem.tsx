@@ -29,7 +29,7 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
   return (
     <div className="bien pt-6 pb-24 lg:pt-10">
       <h1 className="mb-6 text-[clamp(1.5rem,2.8vw,2.2rem)] lg:mb-10">{chuTheo(nn).xem.tieuDe(mon.ten)}</h1>
-      <BanXem mon={gonMon(mon)} anh={<BoAnh ds={mon.anh.slice(0, 1)} nn={nn} />} />
+      <BanXem dsMau={getKho(nn).dsMau()} mon={gonMon(mon)} anh={<BoAnh ds={mon.anh.slice(0, 1)} nn={nn} />} />
     </div>
   );
 }

@@ -7,6 +7,29 @@ import type { Rong } from "./chu-giao-dien";
 export const chuTrangVi = {
   trangChu: {
     moTa: "Đồ in 3D theo yêu cầu cho từng người: tên đứng, móc khóa tên, chữ cái, căn nhà nhỏ. Gõ tên, chọn màu nhựa, xem hình rồi mới in, đặt từ một món.",
+    dayNha: "Cả dãy giống nhau.",
+    canNayTruoc: "Căn này của ",
+    ban: "bạn",
+    nhaCua: "Nhà của ",
+    anhDay: "Dãy nhà nhỏ in 3D màu xám nhạt trên nền sáng, một căn ở giữa màu {mau}",
+    ta: "Đồ in 3D theo yêu cầu, làm từng món một. Gõ tên, chọn màu ở thanh dưới, món nhận về cũng vậy.",
+    keDe: "Cả kệ, một màu của bạn",
+    keTa: "Đổi màu ở thanh dưới, các món đổi theo. Màu trên ảnh là màu xem thử.",
+    xemCa: (n: number) => `Xem cả ${n} món`,
+    nhomDe: "Mỗi người một tên",
+    nhomTa: "Móc khóa cho đội, cho quán, cho nhóm bạn. Dán danh sách vào là thấy đủ từng cái.",
+    chuDe: "Tên bạn, in thành khối",
+    chuTa:
+      "Chữ và đế liền một khối, dấu nối vào thân chữ cho khỏi gãy. Shop vẽ riêng từng tên, gửi hình cho bạn soát rồi mới in.",
+    chuNut: "Dựng tên này",
+    mauDe: (n: number) => `Chọn một trong ${n} màu nhựa`,
+    mauTa: "Mỗi món in một màu. Bấm một màu để xem cả web theo màu đó. Màu trên màn hình chênh nhẹ so với nhựa thật.",
+    mauAnh: "Hai cuộn nhựa màu cam và xanh lá đặt cạnh nhau",
+    riengDe: "Cần thứ chưa ai bán?",
+    riengTa:
+      "Khay chia vừa ngăn kéo, giá kê, nắp thay cái đã mất. Gửi ảnh hoặc số đo, shop báo phí dựng hình trước, bạn đồng ý rồi mới làm.",
+    riengNut: "Kể món bạn cần",
+    hoiDap: "Hỏi trước khi đặt",
   },
   tatCaMon: {
     tieuDe: "Các món in 3D làm theo tên",

@@ -14,19 +14,37 @@ export async function xetTruocKhiGui(chu: string, vung: VungCuaMon): Promise<Loi
   return xetChu(chu, xemVuaMon(chu, vung).vua);
 }
 
-/** Chữ có vừa vùng khắc của món không, và phải dùng phông nào. Tính theo bề rộng thật của chữ. */
-export function useVuaMon(chu: string, vung: VungCuaMon): KetQuaChu {
-  const [coPhong, datCoPhong] = useState(false);
+/** Tên dài quá mức bao nhiêu phần trăm, làm tròn lên để không bao giờ báo 0%. */
+export const phanTramThua = (day: number): number => Math.max(1, Math.ceil((day - 1) * 100));
+
+function useCoPhong(): boolean {
+  const [co, datCo] = useState(false);
   useEffect(() => {
     let con = true;
-    void doiPhong().then(() => con && datCoPhong(true));
+    void doiPhong().then(() => con && datCo(true));
     return () => {
       con = false;
     };
   }, []);
-  return useMemo(() => {
-    if (!coPhong) return { phong: vung.phong[0]!, loi: null, dangDo: true, day: 0, rongEm: 0 };
-    const { phong, vua } = xemVuaMon(chu, vung);
-    return { phong, loi: xetChu(chu, vua), dangDo: false, day: vua.day, rongEm: doChu(chu, phong).rongEm };
-  }, [chu, vung, coPhong]);
+  return co;
+}
+
+function xetMot(chu: string, vung: VungCuaMon): KetQuaChu {
+  const { phong, vua } = xemVuaMon(chu, vung);
+  return { phong, loi: xetChu(chu, vua), dangDo: false, day: vua.day, rongEm: doChu(chu, phong).rongEm };
+}
+
+/** Chữ có vừa vùng khắc của món không, và phải dùng phông nào. Tính theo bề rộng thật của chữ. */
+export function useVuaMon(chu: string, vung: VungCuaMon): KetQuaChu {
+  const coPhong = useCoPhong();
+  return useMemo(
+    () => (coPhong ? xetMot(chu, vung) : { phong: vung.phong[0]!, loi: null, dangDo: true, day: 0, rongEm: 0 }),
+    [chu, vung, coPhong],
+  );
+}
+
+/** Như useVuaMon cho cả danh sách tên. null là phông chưa tải xong. */
+export function useXetNhieu(ds: readonly string[], vung: VungCuaMon): KetQuaChu[] | null {
+  const coPhong = useCoPhong();
+  return useMemo(() => (coPhong ? ds.map((x) => xetMot(x, vung)) : null), [ds, vung, coPhong]);
 }

@@ -7,13 +7,13 @@ import { useChu } from "@/shared/lib/ngon-ngu";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { NutNhan } from "./nut-nhan";
 
-/** Thanh đáy trên điện thoại, hiện sau khi khách cuộn qua màn đầu. Trang đã có nút chính của mình thì ẩn. */
+/** Thanh đáy trên điện thoại, hiện sau khi khách cuộn qua màn đầu. Trang đã có nút chính hoặc có thanh tên và màu thì ẩn. */
 export function ThanhDay() {
   const chu = useChu();
   const { duong } = tachNgonNgu(usePathname());
   const moc = useRef<HTMLDivElement>(null);
   const [qua, datQua] = useState(false);
-  const an = /^\/((mon|xem)\/.|(danh-sach|lam-rieng)$)/.test(duong);
+  const an = /^\/(|mon|danh-sach|lam-rieng|(mon|xem)\/.+)$/.test(duong);
 
   useEffect(() => {
     if (an || !moc.current) return;

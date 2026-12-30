@@ -54,6 +54,7 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
       <DuongDan nn={nn} buoc={buoc} className="mb-3 lg:mb-6" />
       <KhungMon
         mon={gonMon(mon)}
+        dsMau={kho.dsMau()}
         dau={
           <>
             <h1 className="text-[clamp(1.8rem,3.4vw,2.9rem)]">{mon.ten}</h1>

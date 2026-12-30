@@ -33,6 +33,7 @@ src/app → src/data → src/content/*.json
 - Link trong web dùng `LienKet`, không dùng `next/link`. Chữ ở phần chạy trên trình duyệt lấy bằng `useChu()`.
 - Trang mới lấy tiêu đề và mô tả từ `pageMetadata()`, luật lên Google ở `domain/len-google.ts`.
 - Phông Archivo là một tệp hai trục. Tiêu đề và tên khách dùng bản rộng qua lớp `chu-de-muc` hoặc thẻ `h1` tới `h3`.
+- Màu khách chọn nằm ở `<html data-mau>`, CSS sinh từ `mau-nhua.json` trong `shared/lib/css-mau.ts`. Đổi màu bằng `datMau()`, không tự đặt `--mau`. Ảnh có `theoMau` phải đủ tệp `<tên>-<mã màu>`, đặt `absolute` trong khung.
 - Không dùng CSS module, vì bộ xử lý Tailwind đang nhận mọi tệp `.css`.
 
 ## Trước khi commit
