@@ -21,10 +21,22 @@
   --font-b: var(--f-b);
 }
 
+/* Arial kéo cho rộng bằng Archivo bản rộng, đo trên sáu tiêu đề của web. Đổi phông thì đo lại. */
+@font-face {
+  font-family: "tieu-de-tam";
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold"),
+    local("Roboto-Bold"), local("Arial");
+  font-weight: 700 900;
+  size-adjust: 128.5%;
+  ascent-override: 68.3%;
+  descent-override: 16.3%;
+  line-gap-override: 0%;
+}
+
 @layer base {
   :root {
     /* Tiêu đề và tên khách: cùng phông với nội dung, bản rộng */
-    --f-d: var(--f-b);
     --le: clamp(20px, 5vw, 80px);
     --cao-dau: 56px;
     --bo: 10px;

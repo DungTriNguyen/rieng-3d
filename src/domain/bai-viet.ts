@@ -31,6 +31,9 @@ export type ChinhSach = z.infer<typeof chinhSachSchema>;
 export type MucDayDu = Omit<z.infer<typeof mucSchema>, "mon"> & { mon: MonDayDu[] };
 export type ChinhSachDayDu = Omit<ChinhSach, "muc"> & { muc: MucDayDu[] };
 
+/** 0.5 viết là 0,5 trong tiếng Việt. */
+export const soThapPhan = (x: number, nn: NgonNgu): string => (nn === "vi" ? String(x).replace(".", ",") : String(x));
+
 /** Con số chính sách chỉ nằm ở dieu-khoan.json. Trong bài viết {baoLoiNgay}, web tự điền. */
 export function dienSo(chu: string, k: DieuKhoan, nn: NgonNgu): string {
   const so: Record<string, string> = {
@@ -38,6 +41,7 @@ export function dienSo(chu: string, k: DieuKhoan, nn: NgonNgu): string {
     datCocPhanTram: String(k.datCocPhanTram),
     suaHinhLan: String(k.suaHinhLan),
     giaoHangNgay: hienSoNgay(k.giaoHangNgay, nn),
+    saiSoMm: soThapPhan(k.saiSoMm, nn),
   };
   return chu.replace(/\{(\w+)\}/g, (_, ten: string) => {
     const x = so[ten];

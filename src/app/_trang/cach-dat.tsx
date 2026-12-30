@@ -39,6 +39,24 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
           ))}
         </ol>
       </MucDoc>
+      <MucDoc de={t.motDe}>
+        <p>{t.mot}</p>
+        <ul className="flex flex-wrap gap-x-8">
+          {(
+            [
+              ["/mon", t.motLink.mon],
+              ["/dat-nhom", t.motLink.nhom],
+              ["/lam-rieng", t.motLink.rieng],
+            ] as const
+          ).map(([duong, ten]) => (
+            <li key={duong}>
+              <LienKet href={duong} className={lk}>
+                {ten}
+              </LienKet>
+            </li>
+          ))}
+        </ul>
+      </MucDoc>
       <MucDoc de={t.guiDe}>
         <YDoc ds={t.gui} />
       </MucDoc>

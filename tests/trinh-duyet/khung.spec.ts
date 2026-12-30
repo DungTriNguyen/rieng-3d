@@ -71,3 +71,23 @@ for (const [rong, giaoDien] of [
     });
   }
 }
+
+for (const duong of ["/", "/lam-rieng", "/dat-nhom", "/cach-dat", "/mon/moc-khoa-ten"])
+  test(`${duong}: phông tới trễ thì trang không nhảy quá 0,1`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.route("**/*.woff2", async (r) => {
+      await new Promise((xong) => setTimeout(xong, 1200));
+      await r.continue();
+    });
+    await page.addInitScript(() => {
+      const w = window as unknown as { nhay: number };
+      w.nhay = 0;
+      new PerformanceObserver((l) => {
+        for (const e of l.getEntries()) w.nhay += (e as unknown as { value: number }).value;
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    await page.goto(duong);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => (window as unknown as { nhay: number }).nhay)).toBeLessThan(0.1);
+  });

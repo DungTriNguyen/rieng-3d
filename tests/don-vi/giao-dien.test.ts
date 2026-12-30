@@ -24,6 +24,7 @@ describe("màu và phông", () => {
   it("biến nào dùng trong globals.css cũng có chỗ khai", () => {
     const khai = new Set([...`${css}\n${mauCss}`.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]));
     khai.add("--f-b"); // next/font đặt ở thẻ html
+    khai.add("--f-d"); // khung-web.tsx đặt ở thẻ html, kèm phông dự phòng của tiêu đề
     khai.add("--em"); // ten-mau.tsx đặt theo từng tên
     const thieu = [...css.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]!).filter((b) => !khai.has(b));
     expect([...new Set(thieu)]).toEqual([]);

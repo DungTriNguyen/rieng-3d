@@ -14,17 +14,17 @@ export const trangThongTin = {
       moTa: "Từ lúc nhắn shop tới lúc nhận món: các bước, số ngày làm từng món, giá, tiền cọc và những gì cần gửi để shop trả lời được ngay.",
     },
     anhChiaSe: "lam-rieng",
-    capNhat: "2026-12-29",
+    capNhat: "2026-12-30",
   },
   "lam-rieng": {
     ten: "Làm riêng",
-    camKet: false,
+    camKet: true,
     seo: {
       tieuDe: "In 3D theo yêu cầu, theo số đo",
       moTa: "In 3D theo yêu cầu từ ảnh, hình phác tay, số đo hoặc tệp STL. Phí dựng hình báo trước, bạn duyệt hình rồi mới in, nhận từ một cái.",
     },
     anhChiaSe: "lam-rieng",
-    capNhat: "2026-12-29",
+    capNhat: "2026-12-30",
   },
   "dat-nhom": {
     ten: "Đặt nhóm",

@@ -4,7 +4,8 @@ import { dinhDangTien, donGia, hienSoNgay, kepSoLuong, tamTinh } from "@/domain/
 import { cauLich, conBaoNhieuNgay, ngayGon, trangThaiDip, xepDip } from "@/domain/lich";
 import { docThamSo, thamSo } from "@/domain/lien-ket";
 import { maDoiChieu } from "@/domain/ma-doi-chieu";
-import { soanTinDat, soanTinRieng } from "@/domain/tin-nhan";
+import { soanTinDat } from "@/domain/tin-nhan";
+import { docSo, soanTinRieng, xetRieng, type YeuCauRieng } from "@/domain/lam-rieng";
 
 const mon = {
   ma: "P6-01",
@@ -136,25 +137,74 @@ describe("link thiết kế và lời nhắn", () => {
   });
 });
 
-describe("lời nhắn làm riêng", () => {
-  const trong = { mon: "", chu: "", co: "", soLuong: "", ngay: "", coSan: "chua-co" as const };
-  it("chỉ ghi ô khách đã điền, ngày viết kiểu Việt Nam", () => {
+describe("làm riêng theo số đo", () => {
+  const trong: YeuCauRieng = {
+    mon: "",
+    chu: "",
+    dai: "",
+    rong: "",
+    cao: "",
+    donVi: "cm",
+    noiDe: null,
+    chiuLuc: null,
+    soLuong: "",
+    ngay: "",
+    tamGia: "",
+    coSan: null,
+  };
+  it("đọc số kiểu Việt và kiểu Anh, không đoán khi gõ lẫn chữ", () => {
+    expect([docSo("12,5"), docSo(" 12.5 "), docSo("40")]).toEqual([12.5, 12.5, 40]);
+    for (const x of ["", "0", "-3", "12cm", "1.200,5", "1e3"]) expect(docSo(x)).toBeNull();
+  });
+  it("báo đúng cạnh gõ sai, bỏ trống thì không báo", () => {
+    expect(xetRieng({ ...trong, dai: "20", cao: "chừng 5" }, 250).saiCanh).toEqual(["cao"]);
+    expect(xetRieng(trong, 250)).toEqual({ saiCanh: [], tuChoi: [], luuY: [] });
+  });
+  it("tính theo đơn vị: 25 cm và 250 mm in liền được, dài hơn thì phải ghép", () => {
+    expect(xetRieng({ ...trong, dai: "25" }, 250).luuY).toEqual([]);
+    expect(xetRieng({ ...trong, dai: "25,1" }, 250).luuY).toEqual(["ghep"]);
+    expect(xetRieng({ ...trong, dai: "250", donVi: "mm" }, 250).luuY).toEqual([]);
+  });
+  it("không nhận đồ gần nóng và đồ đỡ nặng", () => {
+    expect(xetRieng({ ...trong, noiDe: "gan-nong", chiuLuc: "nang" }, 250).tuChoi).toEqual(["nong", "nang"]);
+    expect(xetRieng({ ...trong, noiDe: "ngoai-troi", chiuLuc: "nhe" }, 250)).toMatchObject({
+      tuChoi: [],
+      luuY: ["petg"],
+    });
+  });
+  it("lời nhắn chỉ ghi ô khách đã điền, giữ đúng số khách gõ", () => {
     const tin = soanTinRieng(
-      { ...trong, mon: "Kệ sách nhỏ", chu: "  Nhà  An ", ngay: "2027-03-08", coSan: "anh" },
+      {
+        ...trong,
+        mon: "Khay chia ngăn",
+        chu: "  Nhà  An ",
+        dai: "30",
+        cao: "4,5",
+        noiDe: "trong-nha",
+        ngay: "2027-03-08",
+        tamGia: "300 nghìn",
+        coSan: "anh",
+      },
       "vi",
     );
-    expect(tin).toContain("Món: Kệ sách nhỏ\nChữ cần in: Nhà An\nCần trước ngày: 8/3/2027");
-    expect(tin).not.toContain("Cỡ chừng");
-    expect(tin).toContain("gửi ảnh mẫu bên dưới");
-  });
-  it("để trống hết vẫn ra câu gửi được", () => {
-    expect(soanTinRieng(trong, "vi")).toBe(
-      "Chào shop, mình muốn làm riêng một món.\n\nMình chưa có hình, nhờ shop gợi ý.",
+    expect(tin).toBe(
+      [
+        "Chào shop, mình muốn làm riêng một món.",
+        "Món: Khay chia ngăn",
+        "Chữ cần in: Nhà An",
+        "Kích thước: dài 30 cm, cao 4,5 cm",
+        "Nơi để: trong nhà",
+        "Cần trước ngày: 8/3/2027",
+        "Tầm giá: 300 nghìn",
+        "",
+        "Mình gửi ảnh mẫu bên dưới.",
+        "Nhờ shop báo phí dựng hình và giá trước khi làm.",
+      ].join("\n"),
     );
   });
-  it("chưa chọn có sẵn gì thì không hứa gửi ảnh thay khách", () => {
-    expect(soanTinRieng({ ...trong, mon: "Kệ sách nhỏ", coSan: null }, "vi")).toBe(
-      "Chào shop, mình muốn làm riêng một món.\nMón: Kệ sách nhỏ",
+  it("để trống hết vẫn ra câu gửi được, không hứa gửi ảnh thay khách", () => {
+    expect(soanTinRieng(trong, "vi")).toBe(
+      "Chào shop, mình muốn làm riêng một món.\n\nNhờ shop báo phí dựng hình và giá trước khi làm.",
     );
   });
 });

@@ -71,6 +71,9 @@ export const chuTrangVi = {
     hanDe: "Hạn đặt theo dịp",
     hanTa:
       "Sát lễ thì máy kín và bên giao hàng quá tải, nên shop ngừng nhận trước vài ngày. Quà không theo dịp thì đặt lúc nào cũng được.",
+    motDe: "Một cái cũng làm",
+    mot: "Đúc khuôn phải làm vài trăm cái mới bõ tiền khuôn. In 3D không cần khuôn, nên shop nhận từ một cái.",
+    motLink: { mon: "Một món có tên bạn", nhom: "Cả nhóm, mỗi người một tên", rieng: "Món theo số đo của bạn" },
     guiDe: "Nhắn gì để shop trả lời được ngay",
     gui: [
       "Tên món hoặc link xem thử trên web.",
@@ -166,7 +169,7 @@ export const chuTrangVi = {
         de: "Ảnh chụp",
         ta: "Chụp ngang tầm món, thêm một tấm từ trên xuống. Để cạnh cây thước hoặc điện thoại cho shop đoán cỡ.",
       },
-      { de: "Hình phác tay", ta: "Vẽ bút bi trên giấy cũng được, ghi chiều dài, chiều cao mong muốn." },
+      { de: "Hình phác tay", ta: "Vẽ bút bi trên giấy cũng được, ghi số đo ngay cạnh từng nét." },
       {
         de: "Tệp 3D",
         ta: "STL, 3MF hoặc STEP. Tệp tải trên mạng thì gửi kèm link gốc để shop xem giấy phép có cho in bán không.",
@@ -178,12 +181,28 @@ export const chuTrangVi = {
       "Tùy công dựng hình, cỡ món, lượng nhựa và số giờ máy chạy. Đặt nhiều cái giống nhau thì công dựng hình chỉ tính một lần.",
       "Shop báo giá trước khi bắt tay làm. Bạn thấy không hợp thì thôi.",
     ],
+    soDe: "Phí dựng hình, sửa hình và sai số",
+    so: (coc: number, sua: number, saiSo: string, canh: number) => [
+      { de: "Phí dựng hình", ta: "Shop xem ảnh và số đo rồi báo phí. Bạn đồng ý thì shop mới dựng." },
+      { de: "Sửa hình", ta: `${sua} lần không tính thêm tiền. Đổi hẳn sang món khác thì tính là dựng lại.` },
+      { de: "Sai số", ta: `Món in lệch tối đa ${saiSo} mm so với hình bạn duyệt. Cần khít hơn thì nói trước.` },
+      { de: "Cỡ in liền", ta: `Mỗi cạnh tới ${canh} cm. Dài hơn thì in nhiều mảnh rồi ghép.` },
+      { de: "Đặt cọc", ta: `${coc}% sau khi duyệt hình. Nhận cọc xong máy mới chạy.` },
+    ],
+    doDe: "Đo cho khỏi sai",
+    do: [
+      "Đo bằng thước cứng hoặc thước kẹp, ghi tới từng mm. Thước dây dễ lệch vài mm.",
+      "Món lắp vào đồ có sẵn thì đo chỗ trống, đừng đo món cũ đã mòn hay cong.",
+      "Chụp ảnh có cây thước đặt sát món, máy ảnh nhìn thẳng, không nghiêng.",
+      "Số đo do bạn gửi. Đo hai lần rồi hãy gửi.",
+    ],
     khongDe: "Shop không nhận",
     khong: [
       "Nhân vật, logo, mẫu của người khác khi bạn chưa có quyền dùng.",
       "Vũ khí, bộ phận vũ khí và đồ dễ gây thương tích.",
-      "Đồ đựng thức ăn, đồ chơi cho trẻ nhỏ.",
+      "Đồ đựng thức ăn, đồ chơi và đồ dùng cho trẻ em.",
       "Đồ chịu lực lớn hoặc chịu nóng, như phụ tùng xe, đế nồi.",
+      "Đèn, ổ cắm và món có dây điện.",
     ],
     sanDe: "Có thể món đã có sẵn",
   },

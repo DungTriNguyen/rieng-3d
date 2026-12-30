@@ -31,6 +31,14 @@
         ]
       },
       {
+        "de": "Items made to your measurements",
+        "y": [
+          "We quote the modelling fee first and start only after you agree.",
+          "If you decide not to print once the model is done, you pay only the modelling fee we quoted.",
+          "If you order the same item again, there is no second modelling fee."
+        ]
+      },
+      {
         "de": "Changes and cancellations",
         "y": [
           "The approval image can be changed {suaHinhLan} times at no extra cost.",
@@ -94,7 +102,8 @@
         "y": [
           "The item is broken, cracked or missing a part when you receive it.",
           "The text, accents, colour or size differ from the image you approved.",
-          "The real item looks clearly different from the photo we sent before shipping."
+          "The real item looks clearly different from the photo we sent before shipping.",
+          "An item made to measure is more than {saiSoMm} mm off the image you approved."
         ]
       },
       {
@@ -108,6 +117,7 @@
         "y": [
           "You change your mind after the machine has started.",
           "The mistake was already in the image you approved. Please check every accent before you say yes.",
+          "It matches the approved image but does not fit because the measurements you sent were wrong.",
           "It warped or melted in a hot car, near a stove or in strong sun."
         ]
       },
@@ -131,15 +141,25 @@
       {
         "de": "On this site",
         "y": [
-          "The names you type and the list you save are kept in the browser on your device. Clear your browser data and they are gone.",
+          "The names you type, the colour you pick and the list you save are kept in the browser on your device. Clear your browser data and they are gone.",
+          "The names on the group order page stay only in the open tab. Close it and they are gone.",
           "A preview link contains your text and choices. Anyone with the link can see it, so send it only to people you want to show it to.",
-          "The site has no advertising tools and does not follow you to other sites."
+          "The site has no advertising tools and does not follow you to other sites.",
+          "Our web host receives your network address and the page you open, like any other site. We turned off logging of names that appear in links."
         ]
       },
       {
-        "de": "In the chat",
+        "de": "What we use it for",
+        "y": [
+          "The names, text, photos and measurements you send in the chat: to draw the approval image and print the item.",
+          "The recipient's name, phone number and address: to deliver it. Only the courier gets these, nobody else.",
+          "Zalo, Messenger, Instagram and Telegram keep messages under their own policies."
+        ]
+      },
+      {
+        "de": "Other people's names",
         "doan": [
-          "We use the name, photos and address you send on Zalo, Messenger, Instagram or Telegram to make and deliver your item. The courier gets your address and phone number. Nobody else does."
+          "A group order means you send the names of several people. Ask them first, and send only the text to print, without birthdays or phone numbers."
         ]
       },
       {
@@ -149,10 +169,18 @@
         ]
       },
       {
-        "de": "Deleting it",
+        "de": "How long we keep it, and your rights",
         "doan": [
-          "Message us and we delete the photos and files you sent. We may need to keep the delivery details of a finished order for a while to settle questions with the courier."
-        ]
+          "Once the order is finished and the {baoLoiNgay}-day period for reporting problems is over, we delete the photos, files and lists of names. Sales records the law requires are kept for the period it sets."
+        ],
+        "y": [
+          "You can ask what we hold, and ask to see it, correct it or delete it.",
+          "You can withdraw your consent at any time. If an order in progress then lacks information, we may have to stop it.",
+          "If you think we misused your data, message us or complain to the authorities."
+        ],
+        "dan": {
+          "ten": "Message us about your data"
+        }
       }
     ]
   }
