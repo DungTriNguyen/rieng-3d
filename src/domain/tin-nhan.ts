@@ -66,16 +66,14 @@ const CAU = {
   },
 } satisfies Record<NgonNgu, object>;
 
-/** Lời mở đầu của nút nhắn tin chung, và hai việc hay nhắn nhất, để khách khỏi nghĩ mở lời ra sao. */
-export const TIN_MO: Record<NgonNgu, { chung: string; nhieu: string; loi: string }> = {
+/** Lời mở đầu của nút nhắn tin chung, và tin báo lỗi, để khách khỏi nghĩ mở lời ra sao. */
+export const TIN_MO: Record<NgonNgu, { chung: string; loi: string }> = {
   vi: {
     chung: "Chào shop, mình muốn hỏi về ",
-    nhieu: "Chào shop, mình muốn đặt nhiều món giống nhau.\nMón: \nSố lượng: \nChữ trên từng món: \nCần trước ngày: ",
     loi: "Chào shop, món mình nhận bị lỗi.\nMã đối chiếu: \nNgày nhận: \nLỗi ở chỗ: \n\nMình gửi ảnh bên dưới.",
   },
   en: {
     chung: "Hi, I have a question about ",
-    nhieu: "Hi, I would like to order several of the same item.\nItem: \nQuantity: \nText on each one: \nNeeded by: ",
     loi: "Hi, there is a problem with the item I received.\nReference code: \nDate received: \nWhat is wrong: \n\nPhotos below.",
   },
 };

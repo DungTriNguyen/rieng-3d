@@ -98,26 +98,13 @@ test("đổi qua từng màu: chữ trên nút đọc được, nút trắng có
   await expect.poll(vien).toBe("rgba(0, 0, 0, 0)");
 });
 
-test("dán danh sách nhóm: báo trùng, báo quá dài và chưa cho gửi, sửa xong thì gửi đủ tên", async ({ page }) => {
+test("trang chủ: dán danh sách thấy từng cái, sang trang đặt nhóm vẫn còn", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  const o = page.getByLabel("Dán danh sách tên, mỗi dòng một tên");
-  await o.fill("1. An\n2. Nguyễn Hoàng Phương Uyên\n3. an\n4. Bình 😀");
-  const bao = page.locator("#nhom-bao");
-  await expect(bao).toContainText("4 tên.");
-  await expect(bao).toContainText("Có 2 bạn tên An");
-  await expect(bao).toContainText(/Nguyễn Hoàng Phương Uyên: dài quá chừng \d+%/);
-  await expect(bao).toContainText("Bình 😀: không in được 😀");
-  await expect(page.locator(".moc-phang")).toHaveText(["An", "Nguyễn Hoàng Phương Uyên", "an", "Bình 😀"]);
-  const nut = page.getByRole("button", { name: "Nhắn shop cả danh sách" });
-  await nut.click();
-  await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(o).toBeFocused();
-
-  await o.fill("1. An\n2. Uyên\n3. Bình");
-  await nut.click();
-  await expect(page.getByRole("dialog").getByRole("textbox")).toHaveValue(
-    /3 cái:\n1\. An\n2\. Uyên\n3\. Bình\n\nMàu chung: Cam\n.*165\.000đ/,
-  );
+  await page.getByLabel("Dán danh sách tên, mỗi dòng một tên").fill("1. An\n2. Bình");
+  await expect(page.locator(".moc-phang")).toHaveText(["An", "Bình"]);
+  await page.getByRole("link", { name: "Đặt cho cả nhóm" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Móc khóa theo yêu cầu");
+  await expect(page.locator(".dong-ten .moc-phang")).toHaveText(["An", "Bình"]);
 });
 
 test("tên dài không đè nhãn, không tràn ở 360 px, ô đang gõ rộng hết thanh", async ({ page }) => {

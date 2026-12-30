@@ -38,7 +38,7 @@ export function DauTrang({ nn, dip, banMau }: { nn: NgonNgu; dip: DipDayDu[]; ba
           <Logo className="h-7 w-auto lg:h-8" />
         </LienKet>
         <nav aria-label={chu.chung.dieuHuong} className="mr-auto hidden gap-[clamp(14px,1.8vw,28px)] lg:flex">
-          {[...mon.slice(0, 1 + SO_DIP), ...trang.slice(0, 2)].map((m) => (
+          {[...mon.slice(0, 1 + SO_DIP), ...trang.slice(0, 3)].map((m) => (
             <LienKet key={m.href} href={m.href} className={lk}>
               {m.ten}
             </LienKet>

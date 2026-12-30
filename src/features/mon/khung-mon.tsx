@@ -10,6 +10,7 @@ import { duongTheo } from "@/domain/ngon-ngu";
 import { soanTinDat, soanTinHoi } from "@/domain/tin-nhan";
 import { NutLuu } from "@/features/danh-sach";
 import { moNhanTin } from "@/features/nhan-tin";
+import { suaNhom } from "@/features/nhom";
 import { baoLoiChu, TenMau, useVuaMon, xetTruocKhiGui } from "@/features/thu-chu";
 import { canhKhiGo } from "@/shared/lib/canh-khi-go";
 import { useChu, useNn } from "@/shared/lib/ngon-ngu";
@@ -163,6 +164,15 @@ export function KhungMon({ mon, dsMau, dau, anh, than }: Props) {
               {loi.mon.maDoi} <b className="font-semibold tracking-wider text-chu">{maDoiChieu(mon.ma, chon)}</b>.{" "}
               {loi.mon.maDoiTa}
             </p>
+          )}
+          {!sapCo && mon.datNhom && (
+            <LienKet
+              href="/dat-nhom"
+              onClick={() => suaNhom({ mon: mon.slug, kieu: chon.kieu })}
+              className="inline-flex min-h-11 items-center justify-self-start text-[.95rem] underline underline-offset-4"
+            >
+              {loi.mon.datNhom}
+            </LienKet>
           )}
           {!sapCo && <NutLuu muc={{ slug: mon.slug, chon }} khoa={kq.dangDo || Boolean(kq.loi)} />}
         </form>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { canVien, mauGanNhat } from "@/domain/mau";
-import { NHOM_TOI_DA, soanTinNhom, tachDanhSach, tenTrung } from "@/domain/nhom";
+import { khoaTen, maNhom, NHOM_TOI_DA, soanTinNhom, tachDanhSach, tenTrung, type DonNhom } from "@/domain/nhom";
 import mau from "@/content/mau-nhua.json";
 import brand from "../../brand/brand.json";
 
@@ -46,16 +46,39 @@ describe("tách danh sách tên", () => {
   it("báo tên trùng, không phân biệt hoa thường, khác dấu là khác tên", () => {
     expect(tenTrung(["An", "Bình", "AN", "Ân"])).toEqual([{ ten: "An", so: 2 }]);
   });
-  it("lời nhắn ghi đủ từng tên, màu và tổng theo giá lẻ", () => {
-    const tin = soanTinNhom(
-      { ten: "Móc khóa tên", ma: "P6-03", gia: 55000 },
-      ["An", "An", "Nguyễn Phượng"],
-      "Cam",
-      "vi",
-    );
+  const mon = {
+    ten: "Móc khóa tên",
+    ma: "P6-03",
+    gia: 55000,
+    kieu: [
+      { id: "noi" as const, cong: 0 },
+      { id: "chim" as const, cong: 5000 },
+    ],
+  };
+  const don = (mau: string[], ngay = ""): DonNhom => ({
+    mon,
+    kieu: "chim",
+    nguoi: ["An", "An", "Nguyễn Phượng"].map((t, i) => ({ ten: t, mau: mau[i % mau.length]! })),
+    ngay,
+  });
+  it("lời nhắn một màu: đủ từng tên, kiểu, ngày và tổng theo giá lẻ", () => {
+    const tin = soanTinNhom(don(["cam"], "2027-01-20"), mau, "vi");
     expect(tin).toContain("3 cái:\n1. An\n2. An\n3. Nguyễn Phượng\n");
-    expect(tin).toContain("Màu chung: Cam");
-    expect(tin).toContain("165.000đ");
+    expect(tin).toContain("Màu chung: Cam\nKiểu: Khắc chìm\nCần trước ngày: ");
+    expect(tin).toContain("180.000đ");
+    expect(tin).toContain(`Mã đối chiếu: ${maNhom(don(["cam"]))}`);
+  });
+  it("lời nhắn nhiều màu ghi rõ ai màu nào và mỗi màu mấy cái", () => {
+    const tin = soanTinNhom(don(["cam", "do", "cam"]), mau, "vi");
+    expect(tin).toContain("1. An, cam\n2. An, đỏ\n3. Nguyễn Phượng, cam\n\nSố cái theo màu: Cam 2, Đỏ 1");
+    expect(tin).not.toContain("Cần trước");
+  });
+  it("đổi một màu là mã đối chiếu đổi", () => {
+    expect(maNhom(don(["cam"]))).not.toBe(maNhom(don(["cam", "do", "cam"])));
+  });
+  it("hai bạn trùng tên vẫn nhớ màu riêng, thêm người ở trên không làm lệch", () => {
+    expect(khoaTen(["An", "Bình", "An"])).toEqual(["An#1", "Bình#1", "An#2"]);
+    expect(khoaTen(["Chi", "An", "Bình", "An"]).slice(1)).toEqual(["An#1", "Bình#1", "An#2"]);
   });
 });
 

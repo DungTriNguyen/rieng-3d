@@ -42,9 +42,9 @@ export function Trang({ nn }: { nn: NgonNgu }) {
             </LienKet>
           </li>
           <li>
-            <NutNhan loi={TIN_MO[nn].nhieu} className={dong}>
+            <LienKet href="/dat-nhom" className={dong}>
               {t.viec.nhieu}
-            </NutNhan>
+            </LienKet>
           </li>
           <li>
             <NutNhan loi={TIN_MO[nn].loi} className={dong}>

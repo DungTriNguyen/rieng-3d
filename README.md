@@ -2,7 +2,7 @@
 
 Website đồ in 3D theo yêu cầu, làm cho từng người. Khách gõ tên, chọn một màu nhựa rồi nhắn tin cho shop để chốt. Web trưng bày, không giỏ hàng, không thanh toán. Thương hiệu: **Riêng**, tên còn có thể đổi.
 
-**Trạng thái:** kế hoạch duyệt ngày 29/12/2026, đã xong bước 3. Đã có thanh tên và màu, trang chủ, 4 món, trang món với ô gõ tên, lời nhắn soạn sẵn, link xem lại, trang màu nhựa, danh sách đã lưu, làm riêng, cách đặt, hỏi đáp, liên hệ, chính sách, tiếng Việt và tiếng Anh, giao diện sáng và tối. **Giá, kích thước, số ngày làm và ảnh đều là mẫu**, web chặn Google cho tới khi có hàng thật.
+**Trạng thái:** kế hoạch duyệt ngày 29/12/2026, đã xong bước 4. Đã có thanh tên và màu, trang chủ, 4 món, trang món với ô gõ tên, lời nhắn soạn sẵn, link xem lại, trang màu nhựa, trang đặt nhóm, danh sách đã lưu, làm riêng, cách đặt, hỏi đáp, liên hệ, chính sách, tiếng Việt và tiếng Anh, giao diện sáng và tối. **Giá, kích thước, số ngày làm và ảnh đều là mẫu**, web chặn Google cho tới khi có hàng thật.
 
 Khung chép từ repo personal-3d tại commit `30fe0b7`, từ đó đi riêng.
 

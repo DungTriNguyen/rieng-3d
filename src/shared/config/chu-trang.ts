@@ -119,13 +119,41 @@ export const chuTrangVi = {
     ],
     hoiDe: "Hỏi về nhựa",
   },
+  datNhom: {
+    tieuDe: "Móc khóa theo yêu cầu cho cả nhóm",
+    moDau:
+      "Mỗi người một tên, đủ dấu, cho đội bóng, cho quán, cho công ty. Dán danh sách từ Excel hay Zalo, xem từng cái rồi nhắn shop một lần.",
+    giaDe: "Giá và số ngày",
+    giaTa: "Giá lẻ cho một cái. Đặt cả nhóm thì shop báo giá và ngày xong theo danh sách bạn gửi.",
+    cot: ["Món", "Giá lẻ", "Làm một cái"],
+    buocDe: "Từ danh sách tới tay cả nhóm",
+    buoc: (coc: number, sua: number) => [
+      "Dán tên, chọn màu, gửi lời nhắn cho shop.",
+      `Shop báo giá, ngày xong và gửi hình duyệt của cả danh sách. Bạn soát từng tên, sửa ${sua} lần không tính thêm tiền.`,
+      `Bạn cọc ${coc}%, máy bắt đầu chạy.`,
+      "Shop chụp cả đợt gửi bạn xem trước khi giao.",
+    ],
+    soatDe: "Soát danh sách trước khi gửi",
+    soat: [
+      "Tên gọi ngắn thì chữ to và rõ hơn họ tên đầy đủ.",
+      "Gõ đủ dấu, đúng chữ hoa chữ thường. Shop in đúng như bạn gửi.",
+      "Hai bạn trùng tên thì thêm chữ cái họ, ví dụ An T. và An N.",
+      "Móc khóa có chi tiết nhỏ, không dành cho trẻ nhỏ.",
+    ],
+    rieng: "Danh sách tên của nhóm",
+    riengTa:
+      "Tên chỉ nằm trong thẻ trình duyệt bạn đang mở, web không gửi lên máy chủ và không đưa vào link. Shop chỉ nhận được khi bạn tự gửi trong khung chat.",
+    hoiDe: "Cần hình khác tên?",
+    hoiTa: "Logo của đội, hình riêng của quán thì kể cho shop ở trang làm riêng.",
+    hoiNut: "Làm móc khóa theo hình riêng",
+  },
   lienHe: {
     tieuDe: "Nhắn shop",
     moDau: "Shop nhận đơn và trả lời qua khung chat, để hình duyệt, giá và ngày giao đều còn lưu lại cho cả hai bên.",
     kenhDe: "Chọn kênh bạn quen dùng",
     kenhTa: "Bấm vào thì web mở sẵn ô soạn tin. Bạn viết xong rồi gửi.",
     viecDe: "Bạn cần việc gì",
-    viec: { hoi: "Hỏi về một món", rieng: "Làm riêng", nhieu: "Đặt nhiều món giống nhau", loi: "Báo món bị lỗi" },
+    viec: { hoi: "Hỏi về một món", rieng: "Làm riêng", nhieu: "Đặt cho cả nhóm", loi: "Báo món bị lỗi" },
   },
   lamRieng: {
     tieuDe: "In 3D theo yêu cầu",

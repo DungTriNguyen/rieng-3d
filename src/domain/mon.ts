@@ -99,6 +99,8 @@ export const monSchema = z
     quyenThietKe: z.enum(["tu-ve", "giay-phep-ban"]),
     thietKe: thietKeSchema.optional(),
     ngayInThu: ngaySchema.optional(),
+    /** Đặt được theo danh sách tên ở trang đặt nhóm. */
+    datNhom: z.boolean().default(false),
     demo: z.boolean().default(false),
   })
   .superRefine((m, ctx) => {

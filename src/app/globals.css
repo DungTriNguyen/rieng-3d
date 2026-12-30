@@ -505,6 +505,13 @@
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chu) 22%, transparent);
     content: "";
   }
+  .moc-phang[data-khong-lo="true"] {
+    padding-left: 18px;
+    border-radius: 6px;
+  }
+  .moc-phang[data-khong-lo="true"]::before {
+    content: none;
+  }
   .moc-phang > span {
     min-width: 0;
     overflow-wrap: anywhere;
@@ -512,6 +519,40 @@
   .moc-phang[data-loi="true"] {
     outline: 2.5px solid var(--loi);
     outline-offset: 2px;
+  }
+
+  /* danh sách tên ở trang đặt nhóm */
+  .ds-ten {
+    border-block: 1px solid var(--ke);
+  }
+  /* Danh sách dài mới cuộn trong khung, ngắn thì hiện hết để khỏi sót tên khi soát. */
+  .ds-ten:has(> :nth-child(13)) {
+    max-height: 36rem;
+    overflow-y: auto;
+  }
+  .dong-ten {
+    display: grid;
+    grid-template-columns: 2.2ch minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 9px 4px;
+  }
+  .dong-ten + .dong-ten {
+    border-top: 1px solid var(--ke);
+  }
+  .dong-ten .moc-phang {
+    justify-self: start;
+  }
+  .dong-ten-mau {
+    width: 118px;
+    padding-inline: 10px;
+  }
+  .dong-ten-sua {
+    display: grid;
+    grid-column: 2 / -1;
+    gap: 8px;
+    padding-bottom: 6px;
+    font-size: 0.95rem;
   }
 
   /* thẻ món */
