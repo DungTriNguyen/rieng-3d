@@ -3,7 +3,8 @@ import { soanTinDanhSach } from "@/domain/danh-sach";
 import { dinhDangTien, hienGia, hienSoNgay } from "@/domain/gia";
 import { cauLich, ngayDu, ngayGon } from "@/domain/lich";
 import { duongTheo, tachNgonNgu } from "@/domain/ngon-ngu";
-import { soanTinDat, soanTinHoi, soanTinRieng } from "@/domain/tin-nhan";
+import { soanTinDat, soanTinHoi } from "@/domain/tin-nhan";
+import { soanTinRieng, type YeuCauRieng } from "@/domain/lam-rieng";
 
 describe("địa chỉ theo ngôn ngữ", () => {
   it("tiếng Việt giữ nguyên, tiếng Anh thêm /en", () => {
@@ -62,7 +63,20 @@ describe("lời nhắn bằng tiếng Anh", () => {
     expect(soanTinHoi(mon, "en")).toContain("Jewellery box (P6-07)");
   });
   it("không còn chữ tiếng Việt nào ngoài chữ khách gõ", () => {
-    const y = { mon: "Shelf", chu: "An", co: "20 cm", soLuong: "2", ngay: "2027-03-08", coSan: "tep-3d" as const };
+    const y: YeuCauRieng = {
+      mon: "Shelf",
+      chu: "An",
+      dai: "20",
+      rong: "10",
+      cao: "5",
+      donVi: "cm",
+      noiDe: "gan-nuoc",
+      chiuLuc: "nhe",
+      soLuong: "2",
+      ngay: "2027-03-08",
+      tamGia: "300,000 VND",
+      coSan: "tep-3d",
+    };
     for (const tin of [soanTinRieng(y, "en"), soanTinDat({ ...mon }, "Black", { ...chon, chu: "" }, "x", "en")])
       expect(tin).not.toMatch(/[À-ỹĐđ]/);
     expect(soanTinRieng(y, "en")).toContain("Needed by: 8 March 2027");

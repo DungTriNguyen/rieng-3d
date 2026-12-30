@@ -75,6 +75,9 @@ export const chuTrangEn: ChuTrang = {
     hanDe: "Order cutoffs by occasion",
     hanTa:
       "Close to a holiday the printers are full and couriers are overloaded, so we stop taking orders a few days early. Gifts without a date can be ordered any time.",
+    motDe: "One piece is fine",
+    mot: "A mould only pays off after a few hundred pieces. 3D printing needs no mould, so we take orders from a single piece.",
+    motLink: { mon: "One item with your name", nhom: "A group, one name each", rieng: "An item to your measurements" },
     guiDe: "What to send so we can answer right away",
     gui: [
       "The item name or a preview link from this site.",
@@ -177,7 +180,7 @@ export const chuTrangEn: ChuTrang = {
         de: "Photos",
         ta: "Take one at the height of the object and one from above. Put a ruler or a phone next to it so we can judge the size.",
       },
-      { de: "A hand sketch", ta: "Pen on paper is fine. Write down the length and height you want." },
+      { de: "A hand sketch", ta: "Pen on paper is fine. Write each measurement next to its line." },
       {
         de: "A 3D file",
         ta: "STL, 3MF or STEP. If you downloaded it, send the original link too so we can check that the licence allows selling prints.",
@@ -189,12 +192,31 @@ export const chuTrangEn: ChuTrang = {
       "It depends on modelling work, size, amount of plastic and machine hours. For several identical pieces, the modelling is charged once.",
       "You get a quote before we start. If it does not suit you, just say no.",
     ],
+    soDe: "Modelling fee, changes and accuracy",
+    so: (coc, sua, saiSo, canh) => [
+      {
+        de: "Modelling fee",
+        ta: "We look at your photos and measurements, then quote. Modelling starts after you agree.",
+      },
+      { de: "Changes", ta: `${sua} rounds are free. Switching to a different item counts as a new model.` },
+      { de: "Accuracy", ta: `Within ${saiSo} mm of the image you approve. If it must fit tighter, tell us first.` },
+      { de: "Largest single piece", ta: `Up to ${canh} cm per side. Anything longer is printed in parts and joined.` },
+      { de: "Deposit", ta: `${coc}% once you approve the image. The machine starts after we receive it.` },
+    ],
+    doDe: "How to measure",
+    do: [
+      "Use a rigid ruler or calipers and note every millimetre. A soft tape can be a few millimetres off.",
+      "If it fits into something you own, measure the gap, not the old worn or bent part.",
+      "Take a photo with a ruler right against the object and the camera facing it straight on.",
+      "We work from the numbers you send. Measure twice before you send them.",
+    ],
     khongDe: "What we do not make",
     khong: [
       "Other people's characters, logos or designs without permission.",
       "Weapons, weapon parts and anything likely to injure someone.",
-      "Food containers and toys for small children.",
+      "Food containers, toys and other items for children.",
       "Parts under heavy load or heat, such as vehicle parts and pot stands.",
+      "Lamps, sockets and anything with wiring.",
     ],
     sanDe: "We may already have it",
   },

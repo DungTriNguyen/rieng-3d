@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import type { ComponentType, ReactNode } from "react";
+import type { ComponentType, CSSProperties, ReactNode } from "react";
 import icon192 from "@brand/logo/bieu-tuong/icon-192.png";
 import tao180 from "@brand/logo/bieu-tuong/apple-touch-icon-180.png";
 import type { NgonNgu } from "@/domain/ngon-ngu";
@@ -23,6 +23,12 @@ const phong = localFont({
   declarations: [{ prop: "font-stretch", value: "62% 125%" }],
   fallback: ["Segoe UI", "sans-serif"],
 });
+
+/**
+ * Tiêu đề dùng bản rộng, dài hơn Arial gần 30%. Trong lúc chờ phông thì dùng Arial kéo rộng (khai ở globals.css),
+ * không thì phông tới là tiêu đề xuống thêm dòng và đẩy cả trang.
+ */
+const phongDeMuc = { "--f-d": `${phong.style.fontFamily.split(",")[0]}, "tieu-de-tam", sans-serif` } as CSSProperties;
 
 /** Từng trang tự khai tiêu đề và luật lên Google qua pageMetadata, ở đây chỉ có phần dùng chung. */
 export const metadataChung: Metadata = {
@@ -53,7 +59,7 @@ export async function KhungWeb({ nn, Nguon, khongThay, children }: Props) {
   const mau = kho.dsMau();
   const [mon, dip, chinhSach] = await Promise.all([kho.dsMon(), kho.dsDip(), kho.dsChinhSach()]);
   return (
-    <html lang={nn} className={phong.variable} suppressHydrationWarning>
+    <html lang={nn} className={phong.variable} style={phongDeMuc} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MA_DAT_GIAO_DIEN + ";" + maDatMau(mau.map((m) => m.id)) }} />
         <style dangerouslySetInnerHTML={{ __html: cssMau(mau) }} />

@@ -8,7 +8,7 @@
       "tieuDe": "Chính sách đặt hàng và thanh toán",
       "moTa": "Cách chốt đơn món in theo tên: duyệt hình trước, đặt cọc {datCocPhanTram}% cho món có tên, sửa hình {suaHinhLan} lần không tính thêm tiền, hủy đơn khi nào được."
     },
-    "capNhat": "2026-12-29",
+    "capNhat": "2026-12-30",
     "muc": [
       {
         "de": "Khi nào thì tính là đã đặt",
@@ -33,6 +33,14 @@
         ]
       },
       {
+        "de": "Món làm theo số đo",
+        "y": [
+          "Shop báo phí dựng hình trước. Bạn đồng ý thì shop mới dựng.",
+          "Hình dựng xong mà bạn thôi không in thì bạn chỉ trả phí dựng đã báo.",
+          "Đặt lại đúng món đó thì không tính phí dựng lần nữa."
+        ]
+      },
+      {
         "de": "Sửa hình và hủy đơn",
         "y": [
           "Hình duyệt sửa {suaHinhLan} lần không tính thêm tiền.",
@@ -51,7 +59,7 @@
       "tieuDe": "Chính sách giao hàng toàn quốc",
       "moTa": "Giao món in theo tên toàn quốc, {giaoHangNgay} sau khi làm xong. Phí giao báo trước khi bạn chuyển tiền, món được chụp ảnh gửi xem trước khi gửi đi."
     },
-    "capNhat": "2026-12-29",
+    "capNhat": "2026-12-30",
     "muc": [
       {
         "de": "Bao lâu thì tới",
@@ -92,14 +100,15 @@
       "tieuDe": "Chính sách đổi trả và làm lại",
       "moTa": "Món gãy, sai chữ, sai màu so với hình đã duyệt: báo trong {baoLoiNgay} ngày, shop làm lại hoặc hoàn tiền và trả phí gửi. Món có tên không đổi vì đổi ý."
     },
-    "capNhat": "2026-12-29",
+    "capNhat": "2026-12-30",
     "muc": [
       {
         "de": "Shop làm lại hoặc hoàn tiền khi",
         "y": [
           "Món gãy, nứt hoặc thiếu phần lúc bạn nhận.",
           "Sai chữ, sai dấu, sai màu hoặc sai cỡ so với hình bạn đã duyệt.",
-          "Món thật khác hẳn ảnh shop đã gửi trước khi giao."
+          "Món thật khác hẳn ảnh shop đã gửi trước khi giao.",
+          "Món theo số đo lệch quá {saiSoMm} mm so với hình bạn đã duyệt."
         ]
       },
       {
@@ -113,6 +122,7 @@
         "y": [
           "Bạn đổi ý sau khi máy đã chạy.",
           "Chữ sai giống như trên hình bạn đã duyệt. Vì vậy soát kỹ từng dấu trước khi đồng ý.",
+          "Món đúng hình đã duyệt nhưng không lắp vừa vì số đo bạn gửi bị sai.",
           "Món cong, chảy vì để trong xe nóng, gần bếp hoặc dưới nắng gắt."
         ]
       },
@@ -133,20 +143,30 @@
       "tieuDe": "Tên và ảnh bạn gửi được dùng ra sao",
       "moTa": "Web không lưu tên khách lên máy chủ và không cần tài khoản. Tên, ảnh bạn gửi qua khung chat chỉ dùng để làm món, muốn đăng ảnh thì shop hỏi trước."
     },
-    "capNhat": "2026-12-29",
+    "capNhat": "2026-12-30",
     "muc": [
       {
         "de": "Trên web",
         "y": [
-          "Tên bạn gõ và danh sách món đã lưu nằm trong bộ nhớ trình duyệt trên máy bạn. Xóa dữ liệu trình duyệt là mất.",
+          "Tên bạn gõ, màu bạn chọn và danh sách món đã lưu nằm trong bộ nhớ trình duyệt trên máy bạn. Xóa dữ liệu trình duyệt là mất.",
+          "Danh sách tên ở trang đặt nhóm chỉ giữ trong thẻ đang mở, đóng thẻ là mất.",
           "Link xem thử có chứa tên và lựa chọn của bạn. Ai có link thì xem được, nên chỉ gửi cho người bạn muốn.",
-          "Web không gắn công cụ quảng cáo và không theo dõi bạn sang trang khác."
+          "Web không gắn công cụ quảng cáo và không theo dõi bạn sang trang khác.",
+          "Máy chủ đặt web nhận địa chỉ mạng và trang bạn mở, như mọi web khác. Shop đã tắt phần ghi lại tên nằm trong link."
         ]
       },
       {
-        "de": "Trong khung chat",
+        "de": "Shop dùng vào việc gì",
+        "y": [
+          "Tên, chữ, ảnh, số đo bạn gửi trong khung chat: để vẽ hình duyệt và in món.",
+          "Tên người nhận, số điện thoại, địa chỉ: để giao hàng. Shop chỉ đưa phần này cho bên giao hàng, ngoài ra không đưa cho ai.",
+          "Zalo, Messenger, Instagram, Telegram giữ tin nhắn theo chính sách riêng của họ."
+        ]
+      },
+      {
+        "de": "Tên của người khác",
         "doan": [
-          "Tên, ảnh, địa chỉ nhận hàng bạn gửi qua Zalo, Messenger, Instagram hay Telegram thì shop dùng để làm và giao món. Địa chỉ và số điện thoại được đưa cho bên giao hàng, ngoài ra không đưa cho ai."
+          "Đặt cho cả nhóm là bạn gửi tên của nhiều người. Hỏi mọi người trước khi gửi, và chỉ gửi đúng chữ cần in, đừng kèm ngày sinh hay số điện thoại."
         ]
       },
       {
@@ -156,10 +176,19 @@
         ]
       },
       {
-        "de": "Muốn xóa",
+        "de": "Giữ bao lâu, và quyền của bạn",
         "doan": [
-          "Nhắn shop, shop xóa ảnh và tệp bạn đã gửi. Thông tin giao hàng của đơn đã xong có thể phải giữ lại một thời gian để đối chiếu với bên vận chuyển."
-        ]
+          "Xong đơn và hết hạn báo lỗi {baoLoiNgay} ngày thì shop xóa ảnh, tệp và danh sách tên. Thông tin mua bán mà luật buộc giữ thì giữ đúng thời hạn luật định."
+        ],
+        "y": [
+          "Bạn được hỏi shop đang giữ gì, xin xem, xin sửa hoặc xin xóa.",
+          "Bạn rút lại đồng ý lúc nào cũng được. Đơn đang làm mà thiếu thông tin thì shop có thể phải dừng.",
+          "Thấy shop dùng sai, bạn nhắn shop hoặc khiếu nại tới cơ quan nhà nước."
+        ],
+        "dan": {
+          "ten": "Nhắn shop về dữ liệu của bạn",
+          "duong": "/lien-he"
+        }
       }
     ]
   }

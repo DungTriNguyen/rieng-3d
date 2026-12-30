@@ -1,3 +1,4 @@
+import { soThapPhan } from "@/domain/bai-viet";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import { getKho } from "@/data";
 import { FormRieng } from "@/features/lam-rieng";
@@ -12,12 +13,13 @@ const CO_SAN = ["can-nha-nho", "ten-dung", "moc-khoa-ten"];
 export const seo = (nn: NgonNgu) => seoTrang("lam-rieng", getKho(nn), nn);
 
 export async function Trang({ nn }: { nn: NgonNgu }) {
-  const mon = await getKho(nn).dsMon();
+  const kho = getKho(nn);
+  const [mon, khoan] = await Promise.all([kho.dsMon(), kho.dieuKhoan()]);
   const t = chuTrangTheo(nn).lamRieng;
   return (
     <KhungDoc nn={nn} buoc={buocTrang("lam-rieng", nn)} tieuDe={t.tieuDe} moDau={t.moDau}>
       <MucDoc de={t.formDe}>
-        <FormRieng />
+        <FormRieng canhDaiNhatMm={khoan.canhDaiNhatMm} />
       </MucDoc>
       <MucDoc de={t.nhanDe}>
         <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
@@ -27,6 +29,21 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
               <dd className="mt-1.5 text-phu">{n.ta}</dd>
             </div>
           ))}
+        </dl>
+      </MucDoc>
+      <MucDoc de={t.doDe}>
+        <YDoc ds={t.do} />
+      </MucDoc>
+      <MucDoc de={t.soDe}>
+        <dl className="so-lieu">
+          {t
+            .so(khoan.datCocPhanTram, khoan.suaHinhLan, soThapPhan(khoan.saiSoMm, nn), khoan.canhDaiNhatMm / 10)
+            .map((x) => (
+              <div key={x.de}>
+                <dt>{x.de}</dt>
+                <dd>{x.ta}</dd>
+              </div>
+            ))}
         </dl>
       </MucDoc>
       <MucDoc de={t.giaDe}>

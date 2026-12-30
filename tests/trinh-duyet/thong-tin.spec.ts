@@ -77,16 +77,42 @@ test("món shop không còn nhận thì khách dọn được khỏi danh sách"
 
 test("trang làm riêng ghép các ô thành lời nhắn", async ({ page }) => {
   await page.goto("/lam-rieng", { waitUntil: "networkidle" });
-  await page.getByLabel("Bạn cần món gì").fill("Kệ chìa khóa");
+  const gui = page.getByRole("button", { name: "Soạn lời nhắn" });
+  await page.getByLabel("Bạn cần món gì").fill("Khay chia ngăn kéo");
+  await page.getByLabel("Dài", { exact: true }).fill("30");
+  await page.getByLabel("Rộng", { exact: true }).fill("12,5");
+  await page.getByLabel("Cao", { exact: true }).fill("4cm");
+  await expect(page.locator("#bao-co")).toContainText("Cao: chỉ gõ số");
+  await expect(page.locator("#bao-co")).toContainText("dài hơn 25 cm");
+  await gui.click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByLabel("Cao", { exact: true })).toBeFocused();
+  await page.getByLabel("Cao", { exact: true }).fill("4");
+  await page.getByRole("radio", { name: "Trong nhà" }).check();
   await page.getByLabel("Cần trước ngày").fill("2027-03-08");
-  await page.getByRole("button", { name: "Soạn lời nhắn" }).click();
-  await expect(page.getByRole("dialog").getByRole("textbox")).toHaveValue(/Cần trước ngày: 8\/3\/2027$/);
-  await page.keyboard.press("Escape");
   await page.getByRole("radio", { name: "Hình phác tay" }).check();
-  await page.getByRole("button", { name: "Soạn lời nhắn" }).click();
+  await gui.click();
   await expect(page.getByRole("dialog").getByRole("textbox")).toHaveValue(
-    /Món: Kệ chìa khóa\nCần trước ngày: 8\/3\/2027\n\nMình gửi hình phác tay/,
+    /Món: Khay chia ngăn kéo\nKích thước: dài 30 cm, rộng 12,5 cm, cao 4 cm\nNơi để: trong nhà\nCần trước ngày: 8\/3\/2027\n\nMình gửi hình phác tay/,
   );
+});
+
+test("đồ gần nóng hay đỡ nặng: nói rõ không nhận, chưa cho gửi, chọn lại thì gửi được", async ({ page }) => {
+  await page.goto("/lam-rieng", { waitUntil: "networkidle" });
+  const gui = page.getByRole("button", { name: "Soạn lời nhắn" });
+  await page.getByRole("radio", { name: "Gần chỗ nóng" }).check();
+  await expect(page.locator("#bao-noi")).toContainText("không nhận");
+  await gui.click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("radio", { name: "Gần chỗ nóng" })).toBeFocused();
+  await page.getByRole("radio", { name: "Ngoài trời" }).check();
+  await expect(page.locator("#bao-noi")).toContainText("PETG");
+  await page.getByRole("radio", { name: "Đồ nặng" }).check();
+  await gui.click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("radio", { name: "Đồ nhẹ" }).check();
+  await gui.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
 });
 
 test.describe("tắt JavaScript", () => {
