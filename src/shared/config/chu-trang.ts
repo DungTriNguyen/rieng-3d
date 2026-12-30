@@ -24,6 +24,7 @@ export const chuTrangVi = {
     chuNut: "Dựng tên này",
     mauDe: (n: number) => `Chọn một trong ${n} màu nhựa`,
     mauTa: "Mỗi món in một màu. Bấm một màu để xem cả web theo màu đó. Màu trên màn hình chênh nhẹ so với nhựa thật.",
+    mauNut: "Xem từng loại nhựa",
     mauAnh: "Hai cuộn nhựa màu cam và xanh lá đặt cạnh nhau",
     riengDe: "Cần thứ chưa ai bán?",
     riengTa:
@@ -90,6 +91,33 @@ export const chuTrangVi = {
       "giao-doi": "Giao hàng, đổi trả",
     },
     xemThem: "Xem đủ các câu hỏi",
+    xemNhua: "Xem màu và loại nhựa",
+  },
+  mauNhua: {
+    tieuDe: "Nhựa PLA, PETG và các màu để chọn",
+    moDau:
+      "Mỗi món in bằng một màu nhựa, màu nằm trong nhựa chứ không sơn lên. Chọn màu ở đây thì cả web đổi theo, mở món nào cũng thấy màu đó.",
+    mauDe: (n: number) => `${n} màu nhựa`,
+    mauTa: "Ảnh minh họa, màu nhuộm trên máy để xem thử. Nhựa thật chênh nhẹ, trắng và đen dễ lệch nhất.",
+    loaiDe: "PLA hay PETG",
+    loai: [
+      "PLA là nhựa cứng, làm từ tinh bột thực vật, giữ nét chữ rõ. Đồ để bàn, để kệ hợp với nhựa này.",
+      "PETG cùng họ với nhựa làm chai nước. Dẻo hơn, chịu nóng và chịu va tốt hơn PLA nên hợp với món bỏ túi hoặc để ngoài hiên.",
+    ],
+    cot: ["Loại", "Hợp với", "Bắt đầu mềm", "Lưu ý"],
+    bang: [
+      ["PLA", "Đồ để bàn, đồ trên kệ", "khoảng 60°C", "Để trong nhà, tránh xe hơi đóng kín giữa trưa"],
+      ["PETG", "Móc khóa, đồ ngoài hiên", "khoảng 80°C", "Dẻo hơn PLA, mặt hơi bóng"],
+    ],
+    monDe: "Món nào dùng nhựa nào",
+    khac: "Món cần để chỗ khác thì nhắn shop đổi loại nhựa.",
+    vanDe: "Vân lớp in",
+    van: [
+      "Máy đắp nhựa từng lớp mỏng chồng lên nhau, nên nhìn gần có vân mảnh. Đó là dấu của đồ in 3D, không phải vết xước.",
+      "Món in đứng như căn nhà nhỏ thì vân chạy ngang thân. Món in nằm như móc khóa thì mặt chữ phẳng, vân nằm ở cạnh.",
+      "Lớp mỏng hơn thì mịn hơn nhưng in lâu hơn. Bạn cần mặt mịn thì nói trước, shop báo thêm ngày và giá.",
+    ],
+    hoiDe: "Hỏi về nhựa",
   },
   lienHe: {
     tieuDe: "Nhắn shop",

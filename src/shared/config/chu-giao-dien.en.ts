@@ -32,13 +32,6 @@ export const chuEn: Chu = {
   },
   trangChu: {
     dangNhan: "What we make",
-    nhua: "Which plastic for which item",
-    nhuaTa: "We choose the plastic by where the item will live. If you need something else, just message us.",
-    nhuaCot: ["Type", "Good for", "Softens at", "Keep in mind"],
-    nhuaBang: [
-      ["PLA", "Desk and shelf items", "about 60°C", "Keep indoors, avoid a closed car at midday"],
-      ["PETG", "Keychains, porch items", "about 80°C", "Bends more than PLA, slightly glossy"],
-    ],
   },
   thanhTen: {
     ten: "Your name and colour",
@@ -92,8 +85,10 @@ export const chuEn: Chu = {
     conCho: "The text fits",
     phongNho: "Long name, so we switched to a narrower style to keep the strokes thick enough.",
     quaDai: (pt) =>
-      `About ${pt}% too long. The strokes would be thinner than we can print. Shorten the text or pick a larger item.`,
+      `About ${pt}% too long. The strokes would be thinner than we can print. Shorten the text, pick a larger item or ask us for a custom one.`,
     hinhSoat: "Flat preview for checking the text.",
+    xemNhua: "See colours and plastics",
+    giaTuTa: "The price depends on the length of the name. We confirm it with the approval image.",
     thieuMau: (muon, gan) => `This item does not come in ${muon}. The closest colour is ${gan}.`,
     kyTu: (k) => `We cannot print ${k}. Please use letters, numbers and common punctuation.`,
     deLamGi: "What it is for",
@@ -131,6 +126,7 @@ export const chuEn: Chu = {
     moDau: (chu) => `Text: “${chu}”`,
     chuaCoTen: "This link has no name on it yet.",
     sua: "Edit",
+    suaTruoc: "Tap Edit to fix it, then you can message us.",
     chepLink: "Copy this link",
     daChepLink: "Link copied.",
   },

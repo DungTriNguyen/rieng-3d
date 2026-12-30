@@ -11,6 +11,7 @@ export const TRANG = [
   "/xem/ten-dung?ten=Nguy%E1%BB%85n%20Ho%C3%A0ng%20Ph%C6%B0%C6%A1ng%20Uy%C3%AAn",
   "/cach-dat",
   "/hoi-dap",
+  "/mau-nhua",
   "/lien-he",
   "/lam-rieng",
   "/chinh-sach/doi-tra",
@@ -24,6 +25,7 @@ export const TRANG = [
   "/en/xem/moc-khoa-ten?ten=Alexandra%20Montgomery",
   "/en/cach-dat",
   "/en/hoi-dap",
+  "/en/mau-nhua",
   "/en/lam-rieng",
   "/en/lien-he",
 ];

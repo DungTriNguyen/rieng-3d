@@ -10,11 +10,12 @@ import { duongTheo } from "@/domain/ngon-ngu";
 import { soanTinDat, soanTinHoi } from "@/domain/tin-nhan";
 import { NutLuu } from "@/features/danh-sach";
 import { moNhanTin } from "@/features/nhan-tin";
-import { phanTramThua, TenMau, useVuaMon, xetTruocKhiGui } from "@/features/thu-chu";
+import { baoLoiChu, TenMau, useVuaMon, xetTruocKhiGui } from "@/features/thu-chu";
 import { canhKhiGo } from "@/shared/lib/canh-khi-go";
 import { useChu, useNn } from "@/shared/lib/ngon-ngu";
 import { ChonMau } from "@/shared/ui/chon-mau";
 import { ChonSo } from "@/shared/ui/chon-so";
+import { LienKet } from "@/shared/ui/lien-ket";
 import { useLuaChon } from "./dung-chon";
 import type { MonGon } from "./mon-gon";
 
@@ -61,12 +62,7 @@ export function KhungMon({ mon, dsMau, dau, anh, than }: Props) {
     moNhanTin(soanTinDat(mon, mau.ten, chon, location.origin + duongTheo(nn, linkXem(mon.slug, chon)), nn));
   };
 
-  const baoLoi =
-    kq.loi?.loai === "ky-tu"
-      ? loi.mon.kyTu(kq.loi.kyTu.join(" "))
-      : kq.loi?.loai === "qua-dai"
-        ? loi.mon.quaDai(phanTramThua(kq.day))
-        : "";
+  const baoLoi = baoLoiChu(kq, loi.mon);
   const ghiChu =
     kq.phong !== mon.khac.phong[0] ? loi.mon.phongNho : chon.chu.trim() ? loi.mon.conCho : loi.mon.chuTrong;
 
@@ -137,6 +133,12 @@ export function KhungMon({ mon, dsMau, dau, anh, than }: Props) {
               {loi.mon.mau}: {mau.ten.toLowerCase()}
             </p>
           )}
+          <LienKet
+            href="/mau-nhua"
+            className="-mt-3 inline-flex min-h-11 items-center justify-self-start text-[.95rem] underline underline-offset-4"
+          >
+            {loi.mon.xemNhua}
+          </LienKet>
 
           {!sapCo && (
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -147,6 +149,7 @@ export function KhungMon({ mon, dsMau, dau, anh, than }: Props) {
               <p className="sm:ml-auto">
                 {loi.mon.tamTinh} <b className="font-semibold tabular-nums">{tong}</b>
               </p>
+              {mon.giaTu && <p className="w-full text-[.95rem] text-phu">{loi.mon.giaTuTa}</p>}
             </div>
           )}
 

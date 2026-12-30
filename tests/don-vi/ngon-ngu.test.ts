@@ -54,7 +54,7 @@ describe("lời nhắn bằng tiếng Anh", () => {
   const chon = { chu: "Nhà An", kieu: "chim" as const, mau: "den", soLuong: 2 };
   it("có món, mã, chữ, giá, và link mở đúng bản tiếng Anh", () => {
     expect(soanTinDat(mon, "Black", chon, "https://vi.du/en/xem/hop", "en")).toMatch(
-      /Jewellery box \(P6-07\)\nText to print: Nhà An\nStyle: Engraved\. Colour: Black\. Quantity: 2\nEstimate: from 480,000 VND\nReference code: \w{4}\nPreview: https:\/\/vi\.du\/en\/xem\/hop/,
+      /Jewellery box \(P6-07\)\nText to print: Nhà An\nStyle: Engraved\. Colour: Black\. Quantity: 2\nEstimate: from 480,000 VND, delivery not included\nThe price depends on the text, please confirm the final price\.\nReference code: \w{4}\nPreview: https:\/\/vi\.du\/en\/xem\/hop/,
     );
     const ds = soanTinDanhSach([{ mon, chon, mau: "Black" }], "https://vi.du", "en");
     expect(ds).toContain("https://vi.du/en/xem/hop?ten=Nh%C3%A0+An");

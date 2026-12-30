@@ -34,13 +34,6 @@ export const chuVi = {
   },
   trangChu: {
     dangNhan: "Các món",
-    nhua: "Nhựa nào cho món nào",
-    nhuaTa: "Shop chọn nhựa theo chỗ bạn để món. Cần khác đi thì cứ nhắn.",
-    nhuaCot: ["Loại", "Hợp với", "Bắt đầu mềm", "Lưu ý"],
-    nhuaBang: [
-      ["PLA", "Đồ để bàn, đồ trên kệ", "khoảng 60°C", "Để trong nhà, tránh xe hơi đóng kín giữa trưa"],
-      ["PETG", "Móc khóa, đồ ngoài hiên", "khoảng 80°C", "Dẻo hơn PLA, mặt hơi bóng"],
-    ],
   },
   thanhTen: {
     ten: "Tên và màu của bạn",
@@ -91,8 +84,11 @@ export const chuVi = {
     chuTrong: "Bạn chưa gõ tên. Vẫn nhắn được, gửi tên sau trong khung chat.",
     conCho: "Chữ vừa khung",
     phongNho: "Tên dài nên web đổi sang bản chữ hẹp hơn cho nét đủ dày.",
-    quaDai: (pt: number) => `Chữ dài quá chừng ${pt}%, nét sẽ mảnh hơn mức in được. Bạn bớt chữ hoặc chọn món lớn hơn.`,
+    quaDai: (pt: number) =>
+      `Chữ dài quá chừng ${pt}%, nét sẽ mảnh hơn mức in được. Bạn bớt chữ, chọn món lớn hơn hoặc nhắn shop làm riêng.`,
     hinhSoat: "Hình soát chữ.",
+    xemNhua: "Xem màu và loại nhựa",
+    giaTuTa: "Giá đổi theo độ dài tên. Shop báo giá chốt cùng hình duyệt.",
     thieuMau: (muon: string, gan: string) => `Món này không có màu ${muon}, màu gần nhất là ${gan}.`,
     kyTu: (k: string) => `Không in được ký tự ${k}. Bạn dùng chữ cái, số và dấu câu thường.`,
     deLamGi: "Để làm gì",
@@ -129,6 +125,7 @@ export const chuVi = {
     moDau: (chu: string) => `Chữ “${chu}”`,
     chuaCoTen: "Link này chưa có tên.",
     sua: "Sửa lại",
+    suaTruoc: "Bấm Sửa lại rồi mới gửi shop được.",
     chepLink: "Chép link này",
     daChepLink: "Đã chép link.",
   },

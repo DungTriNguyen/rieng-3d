@@ -8,7 +8,7 @@ import type { MauNhua } from "@/domain/mon";
 import { duongTheo } from "@/domain/ngon-ngu";
 import { soanTinDat, soanTinHoi } from "@/domain/tin-nhan";
 import { chep, moNhanTin } from "@/features/nhan-tin";
-import { TenMau, useVuaMon } from "@/features/thu-chu";
+import { baoLoiChu, TenMau, useVuaMon, xetTruocKhiGui } from "@/features/thu-chu";
 import { useChu, useNn } from "@/shared/lib/ngon-ngu";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { useLuaChon } from "./dung-chon";
@@ -21,6 +21,7 @@ export function BanXem({ mon, dsMau, anh }: { mon: MonGon; dsMau: MauNhua[]; anh
   const { chon } = useLuaChon(mon, dsMau);
   const hien = chon.chu.trim() || mon.khac.goiY;
   const { phong, rongEm } = useVuaMon(hien, mon.khac);
+  const baoLoi = baoLoiChu(useVuaMon(chon.chu, mon.khac), loi.mon);
   const [baoTin, datBaoTin] = useState("");
   const mau = mon.mau.find((m) => m.id === chon.mau) ?? mon.mau[0]!;
   const sapCo = mon.trangThai === "sap-co";
@@ -32,6 +33,13 @@ export function BanXem({ mon, dsMau, anh }: { mon: MonGon; dsMau: MauNhua[]; anh
     [loi.mon.maDoi, maDoiChieu(mon.ma, chon)],
   ];
 
+  // Link do người khác gửi hoặc sửa tay được, nên chữ ở đây vẫn phải xét như ở trang món.
+  const gui = async () => {
+    if (sapCo) return moNhanTin(soanTinHoi(mon, nn));
+    if (await xetTruocKhiGui(chon.chu, mon.khac)) return;
+    moNhanTin(soanTinDat(mon, mau.ten, chon, location.origin + duongTheo(nn, linkXem(mon.slug, chon)), nn));
+  };
+
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
       <div className="grid gap-3">
@@ -42,6 +50,9 @@ export function BanXem({ mon, dsMau, anh }: { mon: MonGon; dsMau: MauNhua[]; anh
         <h2 className="text-[2rem] leading-tight break-words">
           {chon.chu.trim() ? loi.xem.moDau(chon.chu.trim()) : loi.xem.chuaCoTen}
         </h2>
+        <p role="status" className={baoLoi ? "" : "sr-only"}>
+          {baoLoi && `${baoLoi} ${loi.xem.suaTruoc}`}
+        </p>
         <dl className="so-lieu">
           {dong.map(([t, d]) => (
             <div key={t}>
@@ -51,20 +62,16 @@ export function BanXem({ mon, dsMau, anh }: { mon: MonGon; dsMau: MauNhua[]; anh
           ))}
         </dl>
         <div className="grid gap-3 sm:grid-cols-2">
-          <button
-            type="button"
-            className="nut nut-son sm:col-span-2"
-            onClick={() =>
-              moNhanTin(
-                sapCo
-                  ? soanTinHoi(mon, nn)
-                  : soanTinDat(mon, mau.ten, chon, location.origin + duongTheo(nn, linkXem(mon.slug, chon)), nn),
-              )
-            }
+          {!baoLoi && (
+            <button type="button" className="nut nut-son sm:col-span-2" onClick={() => void gui()}>
+              {sapCo ? loi.mon.baoKhiCo : loi.mon.dat}
+            </button>
+          )}
+          <LienKet
+            className={`nut ${baoLoi ? "nut-son sm:col-span-2" : "nut-vien"}`}
+            href={`/mon/${mon.slug}?${thamSo(chon)}`}
+            prefetch={false}
           >
-            {sapCo ? loi.mon.baoKhiCo : loi.mon.dat}
-          </button>
-          <LienKet className="nut nut-vien" href={`/mon/${mon.slug}?${thamSo(chon)}`} prefetch={false}>
             {loi.xem.sua}
           </LienKet>
           <button

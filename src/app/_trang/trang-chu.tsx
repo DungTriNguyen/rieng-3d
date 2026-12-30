@@ -105,6 +105,12 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
           <h2>{t.mauDe(dsMau.length)}</h2>
           <p className="mt-4 mb-6 max-w-[48ch] text-phu">{t.mauTa}</p>
           <ChonMauWeb ds={dsMau} />
+          <LienKet
+            href="/mau-nhua"
+            className="flex min-h-11 w-fit items-center font-semibold underline underline-offset-4"
+          >
+            {t.mauNut}
+          </LienKet>
         </div>
         <div className="the-anh aspect-[3/2]">
           <Anh
