@@ -22,6 +22,7 @@ export const chuTrangEn: ChuTrang = {
     mauDe: (n) => `Pick one of ${n} plastic colours`,
     mauTa:
       "Each item is printed in one colour. Tap one to see the whole site in it. The plastic can look slightly different from your screen.",
+    mauNut: "See the plastics",
     mauAnh: "Two spools of plastic side by side, orange and green",
     riengDe: "Need something nobody sells?",
     riengTa:
@@ -94,6 +95,34 @@ export const chuTrangEn: ChuTrang = {
       "giao-doi": "Delivery and returns",
     },
     xemThem: "See all questions",
+    xemNhua: "See colours and plastics",
+  },
+  mauNhua: {
+    tieuDe: "PLA, PETG and the colours you can pick",
+    moDau:
+      "Each item is printed in one plastic colour. The colour is in the plastic, not painted on. Pick one here and the whole site follows, on every item you open.",
+    mauDe: (n) => `${n} plastic colours`,
+    mauTa:
+      "Illustrations, coloured on a computer as a preview. Real plastic looks slightly different, white and black most of all.",
+    loaiDe: "PLA or PETG",
+    loai: [
+      "PLA is a stiff plastic made from plant starch. It keeps lettering crisp and suits items for a desk or shelf.",
+      "PETG is related to the plastic in water bottles. It bends more and handles heat and knocks better than PLA, so it suits items for your pocket or the porch.",
+    ],
+    cot: ["Type", "Good for", "Softens at", "Keep in mind"],
+    bang: [
+      ["PLA", "Desk and shelf items", "about 60°C", "Keep indoors, avoid a closed car at midday"],
+      ["PETG", "Keychains, porch items", "about 80°C", "Bends more than PLA, slightly glossy"],
+    ],
+    monDe: "Which item uses which plastic",
+    khac: "If your item will live somewhere else, message us and we can change the plastic.",
+    vanDe: "Print layers",
+    van: [
+      "The machine lays down thin layers of plastic on top of each other, so up close you see fine lines. They are a mark of 3D printing, not scratches.",
+      "Items printed standing, like the little house, have lines running around the body. Items printed flat, like the keychain, have a flat face and lines on the edge.",
+      "Thinner layers look smoother but take longer. If you need a smooth surface, tell us first and we quote the extra days and price.",
+    ],
+    hoiDe: "Questions about the plastic",
   },
   lienHe: {
     tieuDe: "Message us",

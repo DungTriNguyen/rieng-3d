@@ -6,7 +6,8 @@
   "compatibility_date": "2026-11-10",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  "observability": { "enabled": true },
+  // Link xem lại có tên khách ở phần sau dấu ?, nên nhật ký phải bỏ phần đó và không ghi từng lượt mở.
+  "observability": { "enabled": true, "redact_query_string": true, "logs": { "invocation_logs": false } },
   // Địa chỉ xem thử https://rieng-3d.<tên tài khoản>.workers.dev, đã chặn Google.
   // Đổi thành false khi web chạy trên tên miền thật.
   "workers_dev": true,

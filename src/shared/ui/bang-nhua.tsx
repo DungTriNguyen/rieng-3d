@@ -1,9 +1,9 @@
 import type { NgonNgu } from "@/domain/ngon-ngu";
-import { chuTheo } from "@/shared/config/chu-theo";
+import { chuTrangTheo } from "@/shared/config/chu-theo";
 
 /** Bảng nhựa: màn hẹp thì mỗi loại thành một khối, màn rộng mới thành bảng. */
 export function BangNhua({ nn }: { nn: NgonNgu }) {
-  const { nhuaCot: cot, nhuaBang: bang } = chuTheo(nn).trangChu;
+  const { cot, bang } = chuTrangTheo(nn).mauNhua;
   return (
     <table className="bang-nhua w-full border-collapse">
       <thead>

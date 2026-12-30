@@ -19,6 +19,17 @@ describe("tách danh sách tên", () => {
     expect(ten("1\tNguyễn\tAn\n2\tTrần\tBình\n3\tLê\tChi")).toEqual(["Nguyễn An", "Trần Bình", "Lê Chi"]);
     expect(ten("  An  \n\n\n Bình\t")).toEqual(["An", "Bình"]);
   });
+  it("bảng Excel có dòng tiêu đề: bỏ tiêu đề và số thứ tự", () => {
+    expect(ten("STT\tHọ\tTên\n1\tNguyễn\tAn\n2\tTrần\tBình")).toEqual(["Nguyễn An", "Trần Bình"]);
+    expect(ten("STT\tHọ và tên\n1\tNguyễn An")).toEqual(["Nguyễn An"]);
+    expect(ten("STT\tTên\n2\tAn\n7\tBình")).toEqual(["An", "Bình"]);
+    expect(ten("Họ và tên\nAn\nBình")).toEqual(["An", "Bình"]);
+    expect(ten("Đội bóng\n1 An\n2 Bình")).toEqual(["Đội bóng", "An", "Bình"]);
+  });
+  it("tên giống tên cột thì không bỏ nhầm", () => {
+    expect(ten("No\nTú")).toEqual(["No", "Tú"]);
+    expect(ten("Tên")).toEqual(["Tên"]);
+  });
   it("một dòng cách nhau bằng dấu phẩy", () => {
     expect(ten("An, Bình; Chi,")).toEqual(["An", "Bình", "Chi"]);
   });

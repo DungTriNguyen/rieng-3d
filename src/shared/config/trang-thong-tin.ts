@@ -26,6 +26,16 @@ export const trangThongTin = {
     anhChiaSe: "lam-rieng",
     capNhat: "2026-12-29",
   },
+  "mau-nhua": {
+    ten: "Màu nhựa",
+    camKet: false,
+    seo: {
+      tieuDe: "Nhựa PLA, PETG và màu nhựa in 3D",
+      moTa: "Nhựa PLA và nhựa PETG khác nhau chỗ nào, loại nào hợp để bàn, loại nào hợp móc khóa. Xem 5 màu trên cùng một món và vân lớp in khi nhìn gần.",
+    },
+    anhChiaSe: "lam-rieng",
+    capNhat: "2026-12-30",
+  },
   "hoi-dap": {
     ten: "Hỏi đáp",
     camKet: true,
@@ -73,6 +83,13 @@ const tiengAnh: ChuTrangTin = {
     seo: {
       tieuDe: "Custom 3D printing in Vietnam",
       moTa: "Custom 3D printing from a photo, a sketch, measurements or an STL file. Modelling fee quoted first, a drawing to approve before printing, one piece is fine.",
+    },
+  },
+  "mau-nhua": {
+    ten: "Colours",
+    seo: {
+      tieuDe: "PLA, PETG and 3D print colours",
+      moTa: "How PLA and PETG differ, which one suits a desk and which one suits a keychain. See 5 colours on the same item and what print layers look like up close.",
     },
   },
   "hoi-dap": {
