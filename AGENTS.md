@@ -25,6 +25,8 @@ src/app → src/features → src/shared → src/domain
 src/app → src/data → src/content/*.json
 ```
 
+- `quan-tri/`: trang quản trị, một Worker riêng (ADR-005, `docs/quan-tri.md`). `may-chu/` là phần chạy trên Worker, `man-hinh/` là phần chạy trên trình duyệt, `chung/` là thứ hai bên cùng dùng. Lấy luật từ `src/domain` và `src/data`, không chép lại. `man-hinh/` không kéo Zod vào.
+- Worker quản trị không có khối `assets`, vì có nó thì mất `ctx.access` và không kiểm được ai đang vào.
 - `domain/`: luật và kiểu dữ liệu, không biết gì về React. Luật mới thì viết bài thử trong `tests/don-vi/` trước.
 - `data/`: nơi duy nhất đọc `content/`. Trang đọc dữ liệu ở `app/` rồi truyền xuống, `features/` không tự đọc.
 - `features/<tên>/`: chỉ dùng qua `index.ts`. `thu-chu` là phần riêng của thương hiệu, còn lại dùng chung được.
@@ -44,6 +46,7 @@ src/app → src/data → src/content/*.json
 npm run typecheck && npm run lint && npm test
 npm run preview                     # để chạy, mở cửa sổ khác cho hai lệnh dưới
 npm run kiem-seo && npm run e2e
+npm run e2e:quan-tri                # khi đụng tới quan-tri/, domain/ hoặc data/
 ```
 
 Đụng tới giao diện thì tự xem ở 390 px và 1440 px. Commit theo Conventional Commits.

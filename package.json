@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "anh": "tsx scripts/anh.ts && tsx scripts/anh-chia-se.ts",
-    "prebuild:next": "tsx scripts/anh-chia-se.ts",
+    "prebuild:next": "tsx scripts/lay-noi-dung.ts && tsx scripts/anh-chia-se.ts",
     "build:next": "next build",
     "build": "opennextjs-cloudflare build",
     "preview": "npm run build && opennextjs-cloudflare preview",
@@ -14,6 +14,9 @@
     "lint": "eslint .",
     "test": "vitest run",
     "e2e": "playwright test",
+    "build:quan-tri": "vite build quan-tri",
+    "quan-tri": "npm run build:quan-tri && wrangler dev -c quan-tri/wrangler.jsonc --port 8790",
+    "e2e:quan-tri": "playwright test -c quan-tri/playwright.config.ts",
     "kiem-seo": "tsx scripts/kiem-seo.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -30,11 +33,13 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@cloudflare/workers-types": "5.20261217.1",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@opennextjs/cloudflare": "1.21.2",
     "@playwright/test": "1.66.1",
     "@tailwindcss/turbopack": "4.3.5",
+    "@tailwindcss/vite": "4.3.5",
     "@types/node": "22.20.8",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
@@ -49,6 +54,7 @@
     "tailwindcss": "4.3.5",
     "tsx": "4.23.16",
     "typescript": "6.0.3",
+    "vite": "8.4.6",
     "vitest": "5.1.2",
     "wrangler": "4.177.0"
   }

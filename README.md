@@ -25,6 +25,8 @@ npm run dev          # http://localhost:3000
 | `npm run typecheck`, `npm run lint`, `npm test` | Kiểm kiểu, kiểm quy tắc code, kiểm luật và dữ liệu |
 | `npm run kiem-seo` | Đi hết các trang của bản preview đang chạy, kiểm luật SEO |
 | `npm run e2e` | Kiểm bằng trình duyệt thật ở sáu cỡ màn hình, kiểm tiếp cận |
+| `npm run quan-tri` | Chạy trang quản trị ở máy, http://localhost:8790. Lần đầu xem `docs/quan-tri.md` |
+| `npm run e2e:quan-tri` | Kiểm trang quản trị bằng trình duyệt thật |
 | `npm run anh` | Thu nhỏ ảnh trong `assets-src/`, tạo ảnh chia sẻ |
 
 ## Đưa lên Cloudflare
@@ -41,6 +43,10 @@ Hai biến được ghi cứng vào trang lúc build, nên đổi xong phải bu
 Nhánh chưa gộp cũng được Cloudflare dựng thử, với bộ biến riêng. Thiếu biến thì bản thử tự dùng giá trị tạm và chặn Google. `main` chưa điền biến nào cũng vậy, nên vẫn mở xem được trước khi có tên miền. `main` mới điền một trong hai biến thì build dừng.
 
 Địa chỉ `workers.dev` bật hay tắt theo `workers_dev` trong `wrangler.jsonc`. Bật tay trên Cloudflare thì lần đưa lên sau sẽ quay về giá trị trong tệp này.
+
+### Nội dung sửa từ trang quản trị
+
+Trước mỗi lần build trên Cloudflare, `scripts/lay-noi-dung.ts` lấy bản chủ shop đưa lên gần nhất và chép đè lên `src/content/` trong máy build. Tệp đang được sửa từ trang quản trị (danh sách ở `src/domain/tep-sua.ts`, hiện có `cua-hang.json`) thì bản trong repo chỉ còn là bản dự phòng.
 
 ## Thêm hoặc sửa món
 
@@ -73,6 +79,7 @@ Câu chữ trên web ghi ở `src/shared/config/`: `chu-giao-dien.ts` (nút, nh�
 |---|---|
 | Kế hoạch website, bản duy nhất | `docs/ke-hoach.md` |
 | Vì sao chọn công nghệ và cách làm này | `docs/adr/` |
+| Cài và dùng trang quản trị | `docs/quan-tri.md` |
 | Quy tắc khi sửa repo | `AGENTS.md` |
 | Ảnh lấy ở đâu | `docs/nguon-anh.md` |
 | Cách dùng logo, màu, chữ, lời lẽ | `brand/README.md` |

@@ -74,7 +74,8 @@ export default defineConfig([
   globalIgnores([
     ".next/**",
     ".open-next/**",
-    ".wrangler/**",
+    "**/.wrangler/**",
+    "quan-tri/dist/**",
     "next-env.d.ts",
     "coverage/**",
     "playwright-report/**",

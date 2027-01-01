@@ -20,29 +20,13 @@ import {
 } from "@/domain/mon";
 import { mauGanNhat } from "@/domain/mau";
 import { xepDip } from "@/domain/lich";
-import type { NgonNgu } from "@/domain/ngon-ngu";
-import chinhSach from "@/content/chinh-sach.json";
-import chuDe from "@/content/chu-de.json";
-import cuaHang from "@/content/cua-hang.json";
-import dieuKhoan from "@/content/dieu-khoan.json";
-import giaNhom from "@/content/gia-nhom.json";
-import hoiDap from "@/content/hoi-dap.json";
-import mauNhua from "@/content/mau-nhua.json";
-import mon from "@/content/mon.json";
-import nguonAnh from "@/content/nguon-anh.json";
-import bangAnh from "@/content/anh.json";
-import chinhSachEn from "@/content/en/chinh-sach.json";
-import chuDeEn from "@/content/en/chu-de.json";
-import hoiDapEn from "@/content/en/hoi-dap.json";
-import mauNhuaEn from "@/content/en/mau-nhua.json";
-import monEn from "@/content/en/mon.json";
-import nguonAnhEn from "@/content/en/nguon-anh.json";
-import { ghepBanDich } from "./ban-dich";
+import { NGON_NGU, type NgonNgu } from "@/domain/ngon-ngu";
+import { duLieuTho, TEP_GOC, type BoTep, type DuLieuTho } from "./tep";
 
 /** Dịp có ít hơn chừng này món nhận đặt thì ẩn, để không có trang trống. */
 export const MON_TOI_THIEU = 3;
 
-/** Nơi duy nhất đọc dữ liệu. Sau này đổi sang D1 thì viết lại phần ruột, trang không phải sửa. */
+/** Nơi duy nhất trang đọc dữ liệu. Bản sửa từ trang quản trị được chép vào content/ trước khi build (ADR-005). */
 export interface Kho {
   dsMon(): Promise<MonDayDu[]>;
   mon(slug: string): Promise<MonDayDu | null>;
@@ -63,11 +47,6 @@ export interface Kho {
   dsChinhSach(): Promise<ChinhSachDayDu[]>;
   nguonAnh(): Promise<NguonAnh[]>;
 }
-
-export type DuLieuTho = Record<
-  "mon" | "dip" | "mau" | "anh" | "hoiDap" | "dieuKhoan" | "giaNhom" | "cuaHang" | "chinhSach" | "nguonAnh",
-  unknown
->;
 
 /** Điền các con số của dieu-khoan.json vào mọi câu chữ trong một khối dữ liệu. */
 function dienHet<T>(x: T, khoan: DieuKhoan, nn: NgonNgu): T {
@@ -204,23 +183,13 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
   };
 }
 
-const thoVi = { mon, dip: chuDe, mau: mauNhua, anh: bangAnh, hoiDap, dieuKhoan, giaNhom, cuaHang, chinhSach, nguonAnh };
-
-/** Câu hỏi đáp tìm bản dịch theo chính câu hỏi tiếng Việt, nên sửa câu hỏi thì phải xem lại bản dịch. */
-const doc: Record<NgonNgu, () => DuLieuTho> = {
-  vi: () => thoVi,
-  en: () => ({
-    ...thoVi,
-    mon: ghepBanDich("món", mon, monEn, "slug"),
-    dip: ghepBanDich("dịp", chuDe, chuDeEn, "slug"),
-    mau: ghepBanDich("màu nhựa", mauNhua, mauNhuaEn, "id"),
-    hoiDap: ghepBanDich("hỏi đáp", hoiDap, hoiDapEn, "hoi"),
-    chinhSach: ghepBanDich("chính sách", chinhSach, chinhSachEn, "slug"),
-    nguonAnh: ghepBanDich("nguồn ảnh", nguonAnh, nguonAnhEn, "link"),
-  }),
-};
 const daTao: Partial<Record<NgonNgu, Kho>> = {};
 
 export function getKho(nn: NgonNgu): Kho {
-  return (daTao[nn] ??= taoKho(doc[nn](), nn));
+  return (daTao[nn] ??= taoKho(duLieuTho(TEP_GOC, nn), nn));
+}
+
+/** Thay vài tệp rồi kiểm lại cả bộ ở cả hai ngôn ngữ, đúng như lúc build. Sai thì ném lỗi. */
+export function kiemNoiDung(thay: Partial<BoTep>): void {
+  for (const nn of NGON_NGU) taoKho(duLieuTho({ ...TEP_GOC, ...thay }, nn), nn);
 }
