@@ -29,7 +29,7 @@ npm run dev          # http://localhost:3000
 
 ## Đưa lên Cloudflare
 
-**Chưa nối với Cloudflare.** Sau khi nối, Cloudflare tự build mỗi khi `main` có code mới. Hai biến dưới đây đặt ở Worker, **Settings → Build → Build variables and secrets**. Mục Variables and Secrets thường chỉ có tác dụng lúc web chạy, build không đọc được.
+Cloudflare tự build mỗi khi `main` có code mới. Hai biến dưới đây đặt ở Worker, **Settings → Build → Build variables and secrets**. Mục Variables and Secrets thường chỉ có tác dụng lúc web chạy, build không đọc được.
 
 | Biến | Lúc xem thử | Khi mở web thật |
 |---|---|---|
@@ -38,7 +38,7 @@ npm run dev          # http://localhost:3000
 
 Hai biến được ghi cứng vào trang lúc build, nên đổi xong phải build lại. Để `SITE_URL` là `localhost` thì web vẫn mở được, nhưng gửi link qua Zalo hay Facebook sẽ không có ảnh.
 
-Nhánh chưa gộp cũng được Cloudflare dựng thử, với bộ biến riêng. Thiếu biến thì bản thử tự dùng giá trị tạm và chặn Google. Riêng `main` thiếu biến thì build dừng.
+Nhánh chưa gộp cũng được Cloudflare dựng thử, với bộ biến riêng. Thiếu biến thì bản thử tự dùng giá trị tạm và chặn Google. `main` chưa điền biến nào cũng vậy, nên vẫn mở xem được trước khi có tên miền. `main` mới điền một trong hai biến thì build dừng.
 
 Địa chỉ `workers.dev` bật hay tắt theo `workers_dev` trong `wrangler.jsonc`. Bật tay trên Cloudflare thì lần đưa lên sau sẽ quay về giá trị trong tệp này.
 
