@@ -51,6 +51,49 @@ test("gõ tên, chọn màu thì cả trang đổi, tải lại và sang trang k
   await expect(page.getByRole("button", { name: "Về màu của shop" }).last()).toBeDisabled();
 });
 
+test("màu lan từ căn nhà, bấm nhanh nhiều màu thì dừng ở màu cuối", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const dangLan = () =>
+    page.evaluate(() => {
+      const a = document.getAnimations().find((x) => x instanceof CSSAnimation && x.animationName === "lan-mau") as
+        CSSAnimation | undefined;
+      const k = document.querySelector(".day-nha-ten")!.getBoundingClientRect();
+      const goc = document.documentElement.style;
+      return a
+        ? {
+            dai: a.effect!.getTiming().duration,
+            lechX: Math.round(parseFloat(goc.getPropertyValue("--lan-x")) - (k.left + k.width / 2)),
+            lechY: Math.round(parseFloat(goc.getPropertyValue("--lan-y")) - k.bottom),
+          }
+        : null;
+    });
+  const mau = (ten: string) => page.getByRole("region", { name: THANH }).getByRole("radio", { name: ten });
+  await mau("Đỏ").check();
+  await expect.poll(dangLan, { intervals: [20] }).toEqual({ dai: 400, lechX: 0, lechY: 0 });
+  await expect.poll(() => mauNut(page)).toBe(DO);
+
+  // Gọi click trong cùng một lượt để lượt sau tới khi lượt trước còn chờ ảnh.
+  await page.evaluate(() => {
+    const o = document.querySelectorAll<HTMLInputElement>(".thanh-ten input[type=radio]");
+    for (const i of [4, 2, 3, 1]) o[i]!.click();
+  });
+  await page.waitForTimeout(900);
+  expect(await mauNut(page)).toBe(DO);
+  await expect(mau("Đỏ")).toBeChecked();
+});
+
+test("khách bật giảm chuyển động thì màu đổi ngay, không có hình lan", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const lan = await page.evaluate(() => {
+    let goi = 0;
+    document.startViewTransition = (() => goi++) as never;
+    document.querySelectorAll<HTMLInputElement>(".thanh-ten input[type=radio]")[1]!.click();
+    return { goi, mau: document.documentElement.dataset.mau };
+  });
+  expect(lan).toEqual({ goi: 0, mau: "do" });
+});
+
 test("màu đã chọn hiện ngay từ khung hình đầu, mã màu lạ thì bỏ", async ({ page }) => {
   await page.route(/\/_next\/static\/.*\.js/, (r) => r.abort());
   await page.addInitScript(() => localStorage.setItem("p6-mau", "do"));

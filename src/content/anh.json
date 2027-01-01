@@ -334,7 +334,7 @@
     "nen": "#d8d8d8"
   },
   "moc-khoa-ten-1-cam": {
-    "ma": "7f6af76b",
+    "ma": "2077ef76",
     "rong": 1440,
     "cao": 1440,
     "co": [
@@ -344,10 +344,10 @@
       1200,
       1440
     ],
-    "nen": "#d8d8d8"
+    "nen": "#e8e8e8"
   },
   "moc-khoa-ten-1-den": {
-    "ma": "a7b83b33",
+    "ma": "af93b150",
     "rong": 1440,
     "cao": 1440,
     "co": [
@@ -357,10 +357,10 @@
       1200,
       1440
     ],
-    "nen": "#d8d8d8"
+    "nen": "#e8e8e8"
   },
   "moc-khoa-ten-1-do": {
-    "ma": "0a448405",
+    "ma": "fca5e46f",
     "rong": 1440,
     "cao": 1440,
     "co": [
@@ -370,10 +370,10 @@
       1200,
       1440
     ],
-    "nen": "#d8d8d8"
+    "nen": "#e8e8e8"
   },
   "moc-khoa-ten-1-trang": {
-    "ma": "9f1aeb55",
+    "ma": "eac699db",
     "rong": 1440,
     "cao": 1440,
     "co": [
@@ -383,10 +383,10 @@
       1200,
       1440
     ],
-    "nen": "#d8d8d8"
+    "nen": "#e8e8e8"
   },
   "moc-khoa-ten-1-xanh-la": {
-    "ma": "7bc9054e",
+    "ma": "3562ce95",
     "rong": 1440,
     "cao": 1440,
     "co": [
@@ -396,7 +396,7 @@
       1200,
       1440
     ],
-    "nen": "#d8d8d8"
+    "nen": "#e8e8e8"
   },
   "mot-can-nha-cam": {
     "ma": "a03f64a5",
@@ -594,7 +594,7 @@
     "nen": "#787878"
   },
   "ten-dung-1-cam": {
-    "ma": "1e67b975",
+    "ma": "77b62720",
     "rong": 1440,
     "cao": 1440,
     "co": [
@@ -607,7 +607,7 @@
     "nen": "#e8e8e8"
   },
   "ten-dung-1-den": {
-    "ma": "33495df1",
+    "ma": "a96dcfa5",
     "rong": 1440,
     "cao": 1440,
     "co": [
@@ -620,7 +620,7 @@
     "nen": "#e8e8e8"
   },
   "ten-dung-1-do": {
-    "ma": "a47974d1",
+    "ma": "ba6beb2a",
     "rong": 1440,
     "cao": 1440,
     "co": [
@@ -633,7 +633,7 @@
     "nen": "#e8e8e8"
   },
   "ten-dung-1-trang": {
-    "ma": "93accdc3",
+    "ma": "120c9c2a",
     "rong": 1440,
     "cao": 1440,
     "co": [
@@ -646,7 +646,7 @@
     "nen": "#e8e8e8"
   },
   "ten-dung-1-xanh-la": {
-    "ma": "caae1031",
+    "ma": "d14ec373",
     "rong": 1440,
     "cao": 1440,
     "co": [

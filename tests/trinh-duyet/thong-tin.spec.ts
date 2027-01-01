@@ -126,3 +126,13 @@ test.describe("tắt JavaScript", () => {
     await expect(page.locator("main")).toContainText("cần bật JavaScript");
   });
 });
+
+test("thông tin người bán có ở trang liên hệ và chân mọi trang", async ({ page }) => {
+  await page.goto("/lien-he");
+  for (const o of [page.locator("main"), page.locator("footer")]) {
+    await expect(o.getByRole("heading", { name: "Thông tin người bán" })).toBeVisible();
+    await expect(o.locator(".nguoi-ban dt")).toHaveText(["Tên", "Địa chỉ", "Mã số thuế"]);
+  }
+  await page.goto("/en/dat-nhom");
+  await expect(page.locator("footer .nguoi-ban dt")).toHaveCount(3);
+});

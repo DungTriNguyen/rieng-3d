@@ -77,7 +77,8 @@ export async function Trang({ nn, slug }: { nn: NgonNgu; slug: string }) {
               ))}
               {mon.demo && (
                 <p className="text-[.95rem] text-phu">
-                  {mon.anh.some((a) => a.loai !== "that") && `${t.monMauAnh} `}
+                  {mon.anh.some((a) => a.loai === "hinh-ve") && `${t.monMauVe} `}
+                  {mon.anh.some((a) => a.loai === "tam" || a.loai === "tac-gia") && `${t.monMauAnh} `}
                   {t.monMau}
                 </p>
               )}

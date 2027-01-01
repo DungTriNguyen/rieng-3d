@@ -145,8 +145,11 @@ export const chuTrangEn: ChuTrang = {
     moDau:
       "One name each, accents included, for a team, a café or a company. Paste the list from Excel or a chat, check every one, and message us once.",
     giaDe: "Prices and lead times",
-    giaTa: "Prices are for a single piece. For a group we quote the price and finish date from the list you send.",
-    cot: ["Item", "Single price", "One piece takes"],
+    giaTa: "Prices are per piece. We give the finish date for the whole batch from the list you send.",
+    giaCho: "Prices from 10 pieces are not set yet. Send your list and we quote for the whole batch.",
+    cot: { mon: "Item", le: "Single price", ngay: "One piece takes" },
+    tuMoc: (so) => `From ${so}`,
+    chuaGia: "no price yet",
     buocDe: "From your list to the whole group",
     buoc: (coc, sua) => [
       "Paste the names, pick colours, send us the message.",
@@ -243,7 +246,7 @@ export const chuTrangEn: ChuTrang = {
   nguonMau: {
     tieuDe: "Design and photo credits",
     moDau:
-      "We design the items on this site ourselves. The photos are illustrations by other people, and we will replace them with photos of our own prints.",
+      "We design the items on this site ourselves. Pictures marked “Drawing” are ours too. The photos are illustrations by other people. We will replace all of them with photos of our own prints.",
     mauDe: "Licensed designs",
     mauTa: "Tap a design name to open the designer's original page.",
     doiDe: "What we change",

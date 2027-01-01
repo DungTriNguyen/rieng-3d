@@ -1,0 +1,8 @@
+{
+  "moc": [10, 30, 50, 100],
+  "gia": {
+    "moc-khoa-ten": [null, null, null, null],
+    "can-nha-nho": [null, null, null, null],
+    "chu-cai-dau": [null, null, null, null]
+  }
+}

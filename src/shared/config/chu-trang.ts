@@ -140,8 +140,11 @@ export const chuTrangVi = {
     moDau:
       "Mỗi người một tên, đủ dấu, cho đội bóng, cho quán, cho công ty. Dán danh sách từ Excel hay Zalo, xem từng cái rồi nhắn shop một lần.",
     giaDe: "Giá và số ngày",
-    giaTa: "Giá lẻ cho một cái. Đặt cả nhóm thì shop báo giá và ngày xong theo danh sách bạn gửi.",
-    cot: ["Món", "Giá lẻ", "Làm một cái"],
+    giaTa: "Giá tính cho một cái. Ngày xong của cả đợt thì shop báo theo danh sách bạn gửi.",
+    giaCho: "Giá từ 10 cái shop chưa chốt. Bạn cứ gửi danh sách, shop báo giá cho cả đợt.",
+    cot: { mon: "Món", le: "Giá lẻ", ngay: "Làm một cái" },
+    tuMoc: (so: number) => `Từ ${so} cái`,
+    chuaGia: "chưa có giá",
     buocDe: "Từ danh sách tới tay cả nhóm",
     buoc: (coc: number, sua: number) => [
       "Dán tên, chọn màu, gửi lời nhắn cho shop.",
@@ -229,7 +232,7 @@ export const chuTrangVi = {
   nguonMau: {
     tieuDe: "Nguồn mẫu và ảnh",
     moDau:
-      "Các món trên web do shop tự vẽ. Ảnh đang dùng là ảnh minh họa của người khác, shop sẽ thay dần bằng ảnh món thật.",
+      "Các món trên web do shop tự vẽ, hình có ghi “Hình vẽ” cũng của shop. Ảnh chụp đang dùng là ảnh minh họa của người khác. Shop sẽ thay dần bằng ảnh món thật.",
     mauDe: "Mẫu in theo giấy phép",
     mauTa: "Bấm tên mẫu để tới trang gốc của tác giả.",
     doiDe: "Shop đổi gì trên mẫu",

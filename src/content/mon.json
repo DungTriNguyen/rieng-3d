@@ -75,7 +75,7 @@
       "tieuDe": "Tên đứng để bàn in 3D theo yêu cầu",
       "moTa": "Tên của bạn dựng thành khối, đứng trên đế liền, có đủ dấu tiếng Việt. Gõ tên xem kiểu chữ, chọn màu nhựa, soát hình trước khi in."
     },
-    "capNhat": "2026-12-29",
+    "capNhat": "2027-01-01",
     "dip": ["ban-lam-viec"],
     "trangThai": "nhan-dat",
     "gia": 190000,
@@ -101,8 +101,8 @@
       {
         "tep": "ten-dung-1",
         "theoMau": true,
-        "ta": "Khối vuông màu {mau} có chữ L và S khắc sâu ở hai mặt, ảnh minh họa cho chữ in 3D",
-        "loai": "tam"
+        "ta": "Hình vẽ chữ Minh màu {mau} đứng trên một đế liền, nhìn từ phía trước",
+        "loai": "hinh-ve"
       }
     ],
     "quyenThietKe": "tu-ve",
@@ -128,7 +128,7 @@
       "tieuDe": "Móc khóa tên in 3D theo yêu cầu",
       "moTa": "Móc khóa in 3D đúng tên bạn, đủ dấu, dài tối đa 7 cm, có khoen kim loại. 5 màu nhựa PETG, đặt từ một cái hoặc cho cả nhóm."
     },
-    "capNhat": "2026-12-29",
+    "capNhat": "2027-01-01",
     "dip": [],
     "trangThai": "nhan-dat",
     "gia": 55000,
@@ -152,8 +152,8 @@
       {
         "tep": "moc-khoa-ten-1",
         "theoMau": true,
-        "ta": "Chùm chìa khóa có miếng nhựa màu {mau} nằm trên nền xám sáng, ảnh minh họa",
-        "loai": "tam"
+        "ta": "Hình vẽ móc khóa màu {mau} có chữ Khôi nổi trên viền bao quanh, xỏ khoen kim loại",
+        "loai": "hinh-ve"
       }
     ],
     "quyenThietKe": "tu-ve",

@@ -2,11 +2,12 @@ import { TIN_MO } from "@/domain/tin-nhan";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import { getKho } from "@/data";
 import { NutNhan } from "@/features/nhan-tin";
-import { chuTrangTheo } from "@/shared/config/chu-theo";
+import { chuTheo, chuTrangTheo } from "@/shared/config/chu-theo";
 import { DS_KENH, lienHe } from "@/shared/config/lien-he";
 import { buocTrang, seoTrang } from "@/shared/lib/seo-trang";
 import { BieuTuong } from "@/shared/ui/bieu-tuong";
 import { LienKet } from "@/shared/ui/lien-ket";
+import { NguoiBan } from "@/shared/ui/nguoi-ban";
 import { KhungDoc, MucDoc } from "@/shared/ui/khung-doc";
 
 export const seo = (nn: NgonNgu) => seoTrang("lien-he", getKho(nn), nn);
@@ -52,6 +53,9 @@ export function Trang({ nn }: { nn: NgonNgu }) {
             </NutNhan>
           </li>
         </ul>
+      </MucDoc>
+      <MucDoc de={chuTheo(nn).nguoiBan.de}>
+        <NguoiBan nn={nn} />
       </MucDoc>
     </KhungDoc>
   );

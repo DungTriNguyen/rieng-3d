@@ -26,6 +26,7 @@ describe("màu và phông", () => {
     khai.add("--f-b"); // next/font đặt ở thẻ html
     khai.add("--f-d"); // khung-web.tsx đặt ở thẻ html, kèm phông dự phòng của tiêu đề
     khai.add("--em"); // ten-mau.tsx đặt theo từng tên
+    for (const b of ["--lan-x", "--lan-y", "--lan-xa"]) khai.add(b); // lan-mau.ts đặt theo chỗ căn nhà
     const thieu = [...css.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]!).filter((b) => !khai.has(b));
     expect([...new Set(thieu)]).toEqual([]);
   });

@@ -34,7 +34,7 @@ export const trangThongTin = {
       moTa: "Làm móc khóa theo yêu cầu cho cả nhóm, mỗi người một tên đủ dấu. Dán danh sách từ Excel hay Zalo, chọn màu từng người, xem trước rồi nhắn shop.",
     },
     anhChiaSe: "mon-moc-khoa-ten",
-    capNhat: "2026-12-30",
+    capNhat: "2027-01-01",
   },
   "mau-nhua": {
     ten: "Màu nhựa",
@@ -64,7 +64,7 @@ export const trangThongTin = {
       moTa: "Nhắn shop qua Zalo, Messenger, Instagram hoặc Telegram để hỏi món, đặt nhiều cái, làm riêng hoặc báo lỗi. Có sẵn mẫu tin cho từng việc.",
     },
     anhChiaSe: "trang-chu",
-    capNhat: "2026-12-29",
+    capNhat: "2027-01-01",
   },
   "nguon-mau": {
     ten: "Nguồn mẫu và ảnh",
@@ -74,7 +74,7 @@ export const trangThongTin = {
       moTa: "Món trên web do shop tự vẽ. Trang này ghi người chụp và link gốc của từng ảnh minh họa đang dùng. Người chụp cần sửa gì thì nhắn shop.",
     },
     anhChiaSe: "trang-chu",
-    capNhat: "2026-12-29",
+    capNhat: "2027-01-01",
   },
 } as const;
 
