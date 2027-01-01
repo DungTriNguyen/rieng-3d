@@ -116,27 +116,29 @@ export function KhungMon({ mon, dsMau, dau, anh, than }: Props) {
             </fieldset>
           )}
 
-          {mon.mau.length > 1 ? (
-            <div>
-              <p aria-hidden="true" className="mb-1 text-[.95rem] font-semibold">
-                {loi.mon.mau}: <span className="font-normal">{mau.ten}</span>
-              </p>
-              <ChonMau nhan={loi.mon.mau} ten="mau" ds={mon.mau} chon={mau.id} dat={(id) => dat({ mau: id })} />
-              {thieuMau && (
-                <p className="mt-1 text-[.95rem] text-phu">
-                  {loi.mon[mon.mauHet.includes(thieuMau) ? "hetMau" : "thieuMau"](
-                    thieuMau.ten.toLowerCase(),
-                    mau.ten.toLowerCase(),
-                  )}
+          <div>
+            {mon.mau.length > 1 ? (
+              <>
+                <p aria-hidden="true" className="mb-1 text-[.95rem] font-semibold">
+                  {loi.mon.mau}: <span className="font-normal">{mau.ten}</span>
                 </p>
-              )}
-            </div>
-          ) : (
-            <p className="flex items-center gap-3 text-[.95rem]">
-              <i className="hat-mau" style={{ background: mau.hex }} aria-hidden="true" />
-              {loi.mon.mau}: {mau.ten.toLowerCase()}
-            </p>
-          )}
+                <ChonMau nhan={loi.mon.mau} ten="mau" ds={mon.mau} chon={mau.id} dat={(id) => dat({ mau: id })} />
+              </>
+            ) : (
+              <p className="flex items-center gap-3 text-[.95rem]">
+                <i className="hat-mau" style={{ background: mau.hex }} aria-hidden="true" />
+                {loi.mon.mau}: {mau.ten.toLowerCase()}
+              </p>
+            )}
+            {thieuMau && (
+              <p className="mt-1 text-[.95rem] text-phu">
+                {loi.mon[mon.mauHet.includes(thieuMau) ? "hetMau" : "thieuMau"](
+                  thieuMau.ten.toLowerCase(),
+                  mau.ten.toLowerCase(),
+                )}
+              </p>
+            )}
+          </div>
           <LienKet
             href="/mau-nhua"
             className="-mt-3 inline-flex min-h-11 items-center justify-self-start text-[.95rem] underline underline-offset-4"
