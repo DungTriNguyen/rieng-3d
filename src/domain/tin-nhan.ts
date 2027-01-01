@@ -1,5 +1,5 @@
 import { chuanHoa } from "./chu-khac";
-import { ghiGia, tamTinh, type LuaChon } from "./gia";
+import { ghiGia, tamTinh, type LuaChon, type MonTinhTien } from "./gia";
 import { maDoiChieu } from "./ma-doi-chieu";
 import type { KieuKhac } from "./mon";
 import type { NgonNgu } from "./ngon-ngu";
@@ -54,7 +54,7 @@ export const TIN_MO: Record<NgonNgu, { chung: string; loi: string }> = {
   },
 };
 
-type MonGon = { ma: string; ten: string; gia: number; giaTu: boolean; kieu: { id: KieuKhac; cong: number }[] };
+type MonGon = MonTinhTien & { ma: string; ten: string; giaTu: boolean };
 
 /** Lời nhắn web soạn sẵn cho khách. Zalo không điền sẵn được nên khách sẽ dán vào. */
 export function soanTinDat(mon: MonGon, tenMau: string, chon: LuaChon, link: string, nn: NgonNgu): string {

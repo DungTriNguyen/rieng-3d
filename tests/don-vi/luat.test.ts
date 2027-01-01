@@ -11,6 +11,7 @@ const mon = {
   ma: "P6-01",
   ten: "Bảng tên để bàn",
   gia: 180000,
+  bac: [],
   giaTu: false,
   kieu: [
     { id: "noi" as const, cong: 0 },

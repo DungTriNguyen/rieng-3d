@@ -34,7 +34,7 @@ const LIEN = "inline-flex min-h-11 items-center font-semibold underline underlin
 
 export async function Trang({ nn }: { nn: NgonNgu }) {
   const kho = getKho(nn);
-  const [ds, dip, hoi] = await Promise.all([kho.dsMon(), kho.dsDip(), kho.hoiDap()]);
+  const [ds, dip, hoi, { lienHe }] = await Promise.all([kho.dsMon(), kho.dsDip(), kho.hoiDap(), kho.cuaHang()]);
   const chu = chuTheo(nn);
   const t = chuTrangTheo(nn).trangChu;
   const dsMau = kho.dsMau();
@@ -52,7 +52,7 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
 
   return (
     <div className="trang-chu">
-      <JsonLd data={shopLd(nn)} />
+      <JsonLd data={shopLd(lienHe, nn)} />
       <JsonLd data={webLd(nn)} />
 
       <DayNha nn={nn} doc={tam("day-nha-doc", t.anhDay)} rong={tam("day-nha-rong", t.anhDay)}>

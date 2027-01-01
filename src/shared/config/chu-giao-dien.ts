@@ -69,7 +69,7 @@ export const chuVi = {
     suaTen: (ten: string) => `Sửa tên ${ten}`,
     ngay: "Cần trước ngày",
     xemLai: "Danh sách xem lại",
-    tongLe: "Tính theo giá lẻ",
+    tong: (tu?: number) => (tu ? `Tính theo giá từ ${tu}\u00a0cái` : "Tính theo giá lẻ"),
     hinh: "Hình soát chữ, chưa phải ảnh món thật.",
     hinhViDu: "Tên đặt ra làm ví dụ. Hình soát chữ, chưa phải ảnh món thật.",
   },

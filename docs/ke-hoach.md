@@ -158,9 +158,26 @@ Bước 6 chạy song song với code, nên làm sớm: nó cho biết một mó
 - **Từ khóa:** chưa có số cho móc khóa lớp, quà lưu niệm lớp, chữ in 3D, chi tiết thay thế, đặt làm mô hình, vì tài khoản tra đã hết lượt trong ngày.
 - **Đối thủ:** chưa kiểm lại đã có web Việt nào cho dán danh sách tên cả nhóm hay chưa, nên chưa dám ghi đây là điểm khác biệt.
 
+## Trang quản trị
+
+dung duyệt ngày 01/01/2027: làm phần nội dung trước, sổ đơn để sau khi có vài đơn thật. Mục đích là dung tự điền giá, ảnh, link liên hệ mà không phải sửa code. Mỗi phần một PR.
+
+| Phần | Nội dung | Chờ |
+| --- | --- | --- |
+| 1 | Nốt phần khách thấy: tổng tiền theo mốc số lượng, link liên hệ và người bán chuyển thành dữ liệu | Không |
+| 2 | Khung quản trị: địa chỉ riêng, chỉ email của dung đăng nhập được, lưu nháp rồi bấm “Đưa lên web” | dung bật Zero Trust và R2 trên Cloudflare |
+| 3 | Cài đặt shop: liên hệ, người bán, điều khoản, giá theo số lượng, màu nhựa còn hàng | 2 |
+| 4 | Món: giá, kích thước, số ngày, chữ Việt và Anh, ẩn hiện, ảnh chụp thật theo từng màu | 3 |
+| Để sau | Sổ đơn: đơn, tiền cọc, trạng thái | Vài đơn thật |
+
+- Trang khách vẫn dựng sẵn như bây giờ, nên tốc độ và SEO không đổi. Dữ liệu lưu từ trang quản trị đi qua đúng bộ kiểm đang dùng, sai thì không đưa lên được.
+- Trang quản trị không cần tên miền, không lên Google, dùng được trên điện thoại.
+- Thông tin khách và đơn hàng không bao giờ vào repo này.
+- Lý do chọn công nghệ ghi ở ADR-005, viết trước khi code phần 2.
+
 ## Chưa làm ở bản đầu
 
-Trang quản trị, giỏ hàng, thanh toán, đánh giá, khách tự tải tệp lên web, chữ xoay 3D, trang Tết.
+Giỏ hàng, thanh toán, đánh giá, khách tự tải tệp lên web, chữ xoay 3D, trang Tết.
 
 ## Nhật ký
 
@@ -174,3 +191,4 @@ Trang quản trị, giỏ hàng, thanh toán, đánh giá, khách tự tải t�
 - **30/12/2026, làm lại giao diện:** dung thấy web khác bộ nhận diện và có đầu trang giống Khắc. Lý do: bước 1 chép khung web Khắc rồi chỉ thay logo, màu, chữ. Đã dựng lại theo bộ nhận diện: đầu trang bỏ dải thông báo, menu ở giữa có vạch màu của khách, trong suốt trên ảnh ở trang chủ; ảnh dãy nhà thật tràn màn hình thay cho ảnh ghép; thanh tên nền than; kệ món ghép ô to nhỏ, bỏ bo góc; tên khách trên một mảng màu lớn; phần “Một cái cũng làm”, dải năm màu nhựa, phần vân lớp in; khối màu “Cần thứ chưa ai bán?”; chân trang có logo hết bề ngang. Nút đổi ngôn ngữ và sáng tối chuyển xuống chân trang và thực đơn. Khác bộ nhận diện ở ba chỗ, theo điều đã chốt: ảnh làm sáng thay cho nền đen, không có chữ 3D dựng máy, 4 món và 5 màu thay cho 13 món và 9 màu. Phần lịch theo ngày chờ số giờ in thật.
 - **30/12/2026, nối Cloudflare:** lần build đầu của `main` dừng vì chưa điền `SITE_URL`. Đã sửa: `main` chưa điền biến nào thì vẫn build, ra bản xem thử chặn Google và ghi lời nhắc trong nhật ký build. Mới điền một biến thì vẫn dừng. Trước khi mở web thật phải đặt `SITE_URL` và `DEPLOY_ENV`.
 - **01/01/2027, chuẩn bị mở nhận đơn nhóm:** ảnh món Tên đứng và Móc khóa tên trước đây không đúng dáng món, nay thay bằng hình phẳng vẽ đúng dáng, đủ 5 màu, có nhãn “Hình vẽ”. Có ảnh chụp thật thì thay tệp và đổi `loai`. Trang đặt nhóm có bảng giá theo 10, 30, 50, 100 cái, số ghi ở `src/content/gia-nhom.json`, đang để trống chờ dung; tổng trong lời nhắn vẫn tính theo giá lẻ cho tới lúc đó. Tên, địa chỉ, mã số thuế người bán điền ở `src/shared/config/nguoi-ban.ts`, hiện ở chân trang và trang liên hệ. Đổi màu thì màu mới lan từ căn nhà trong 0,4 giây, chạy bằng CSS, khách bật giảm chuyển động thì đổi ngay. Chưa thêm món mới trước khi 4 món đầu có ảnh thật. Đo trên bản chạy ở máy, giả lập điện thoại, CPU chậm 4 lần: dán 50 tên phản hồi 0,12 giây, đổi màu khi đang có 50 tên 0,14 giây; thời gian máy bận (TBT, Lighthouse, giữa của 3 lần) trang chủ 75 ms, trang đặt nhóm 66 ms.
+- **01/01/2027, bắt đầu trang quản trị, phần 1:** dung duyệt làm trang quản trị, xem mục “Trang quản trị”. Tổng tiền ở trang đặt nhóm, trang món, danh sách đã lưu và trong lời nhắn giờ tính theo mốc giá khách đã đủ số cái, chưa điền giá thì vẫn theo giá lẻ. Mốc nào chưa có giá thì giữ giá của mốc dưới. Link liên hệ và người bán chuyển sang `src/content/cua-hang.json`, ghi sai kênh, sai kiểu mã số thuế thì build dừng. Có ít nhất một link thì web chỉ hiện các kênh có link.

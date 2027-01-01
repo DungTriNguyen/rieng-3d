@@ -48,6 +48,7 @@ describe("lời nhắn bằng tiếng Anh", () => {
     ma: "P6-07",
     ten: "Jewellery box",
     gia: 240000,
+    bac: [],
     giaTu: true,
     kieu: [{ id: "chim" as const, cong: 0 }],
     mau: [{ id: "den", ten: "Black" }],

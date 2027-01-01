@@ -66,7 +66,7 @@ export const chuEn: Chu = {
     suaTen: (ten) => `Edit ${ten}`,
     ngay: "Needed by",
     xemLai: "List to check",
-    tongLe: "At the single price",
+    tong: (tu?: number) => (tu ? `At the price for ${tu} or more` : "At the single price"),
     hinh: "Flat preview for checking the spelling, not a photo of the item.",
     hinhViDu: "Made-up names as an example. Flat preview, not a photo of the item.",
   },

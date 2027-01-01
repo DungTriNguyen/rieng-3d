@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { BacGia } from "./gia";
 
 /** Kiểu và luật dữ liệu của món, nhóm món. Dữ liệu sai thì build dừng. */
 
@@ -183,7 +184,7 @@ type AnhMotMau = Pick<AnhMon, "tep" | "ta" | "loai" | "viTri"> & ThongSoAnh;
  */
 export type AnhDayDu = AnhMotMau & { theoMau?: (AnhMotMau & { mau: string; cho: string[] })[] };
 
-export type MonDayDu = Omit<Mon, "mau" | "anh"> & { mau: MauNhua[]; anh: AnhDayDu[] };
+export type MonDayDu = Omit<Mon, "mau" | "anh"> & { mau: MauNhua[]; anh: AnhDayDu[]; bac: BacGia };
 
 /** Món gợi ý thêm: cùng nhiều dịp hơn thì đứng trước, ngang nhau thì lấy từ món kế tiếp để mỗi trang gợi ý một khác. */
 export function monCungDip<T extends Pick<Mon, "slug" | "dip" | "trangThai">>(

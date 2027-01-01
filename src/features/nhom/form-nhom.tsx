@@ -14,7 +14,7 @@ import { DongTen } from "./dong-ten";
 import { suaNhom, useNhom } from "./kho";
 import { OTen } from "./o-ten";
 
-export type MonNhom = Pick<MonDayDu, "slug" | "ten" | "ma" | "gia" | "kieu" | "mau" | "khac">;
+export type MonNhom = Pick<MonDayDu, "slug" | "ten" | "ma" | "gia" | "bac" | "kieu" | "mau" | "khac">;
 
 type Props = { ds: MonNhom[]; dsMau: MauNhua[]; viDu: readonly string[] };
 
@@ -43,6 +43,8 @@ export function FormNhom({ ds, dsMau, viDu }: Props) {
     return rieng ? mauGanNhat(rieng, mon.mau) : chung;
   };
   const don: DonNhom = { mon, kieu, nguoi: ten.map((x, i) => ({ ten: x, mau: mauCua(i).id })), ngay: nhom.ngay };
+
+  const tong = tongNhom(don);
 
   const doiTen = (i: number, moi: string) => {
     // Gõ mỗi số thứ tự thì không ra tên nào, giữ tên cũ để các dòng dưới không bị dồn lên.
@@ -170,8 +172,8 @@ export function FormNhom({ ds, dsMau, viDu }: Props) {
               </dd>
             </div>
             <div>
-              <dt>{t.tongLe}</dt>
-              <dd className="tabular-nums">{dinhDangTien(tongNhom(don), nn)}</dd>
+              <dt>{t.tong(tong.tu)}</dt>
+              <dd className="tabular-nums">{dinhDangTien(tong.tien, nn)}</dd>
             </div>
             <div>
               <dt>{chu.mon.maDoi}</dt>

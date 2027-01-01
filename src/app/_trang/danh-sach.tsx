@@ -35,6 +35,7 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
           ma: m.ma,
           ten: m.ten,
           gia: m.gia,
+          bac: m.bac,
           giaTu: m.giaTu,
           kieu: m.kieu,
           mau: m.mau.map(({ id, ten }) => ({ id, ten })),
