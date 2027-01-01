@@ -56,7 +56,8 @@ type Props = {
 /** Khung html chung cho cả hai ngôn ngữ và trang 404. */
 export async function KhungWeb({ nn, Nguon, khongThay, children }: Props) {
   const kho = getKho(nn);
-  const mau = kho.dsMau();
+  const [mau, mauHet] = [kho.dsMau(), kho.dsMauHet()];
+  const ma = (ds: typeof mau) => ds.map((m) => m.id);
   const [mon, dip, chinhSach, cuaHang] = await Promise.all([
     kho.dsMon(),
     kho.dsDip(),
@@ -66,8 +67,8 @@ export async function KhungWeb({ nn, Nguon, khongThay, children }: Props) {
   return (
     <html lang={nn} className={phong.variable} style={phongDeMuc} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: MA_DAT_GIAO_DIEN + ";" + maDatMau(mau.map((m) => m.id)) }} />
-        <style dangerouslySetInnerHTML={{ __html: cssMau(mau) }} />
+        <script dangerouslySetInnerHTML={{ __html: MA_DAT_GIAO_DIEN + ";" + maDatMau(ma(mau), ma(mauHet)) }} />
+        <style dangerouslySetInnerHTML={{ __html: cssMau(mau, mauHet) }} />
       </head>
       <body>
         <Nguon khongThay={khongThay}>

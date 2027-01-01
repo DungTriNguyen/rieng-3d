@@ -162,7 +162,6 @@ export const mauNhuaSchema = z.object({
   hex: z.string().regex(/^#[0-9a-f]{6}$/),
   /** Màu chữ trên mẫu xem thử. Nhựa hai màu thì là màu thứ hai, một màu thì là sắc đậm hoặc nhạt hơn cho dễ đọc. */
   hexChu: z.string().regex(/^#[0-9a-f]{6}$/),
-  conHang: z.boolean().default(true),
 });
 export type MauNhua = z.infer<typeof mauNhuaSchema>;
 
@@ -184,7 +183,14 @@ type AnhMotMau = Pick<AnhMon, "tep" | "ta" | "loai" | "viTri"> & ThongSoAnh;
  */
 export type AnhDayDu = AnhMotMau & { theoMau?: (AnhMotMau & { mau: string; cho: string[] })[] };
 
-export type MonDayDu = Omit<Mon, "mau" | "anh"> & { mau: MauNhua[]; anh: AnhDayDu[]; bac: BacGia };
+export type MonDayDu = Omit<Mon, "mau" | "anh"> & {
+  /** Các màu khách chọn được, tức là còn nhựa. */
+  mau: MauNhua[];
+  /** Màu của món đang hết nhựa. Chỉ dùng để hiện đúng link và món khách đã lưu từ trước. */
+  mauHet: MauNhua[];
+  anh: AnhDayDu[];
+  bac: BacGia;
+};
 
 /** Món gợi ý thêm: cùng nhiều dịp hơn thì đứng trước, ngang nhau thì lấy từ món kế tiếp để mỗi trang gợi ý một khác. */
 export function monCungDip<T extends Pick<Mon, "slug" | "dip" | "trangThai">>(

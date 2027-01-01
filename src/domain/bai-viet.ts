@@ -3,6 +3,7 @@ import { ngaySchema, seoSchema, slugSchema, type MonDayDu } from "./mon";
 import type { DieuKhoan } from "./dieu-khoan";
 import { hienSoNgay } from "./gia";
 import type { NgonNgu } from "./ngon-ngu";
+import { soThapPhan } from "./so";
 
 /** Trang chữ, hiện chỉ có chính sách. Mỗi trang chia thành mục, mỗi mục có tiêu đề, đoạn, ý và món đi kèm. */
 const mucSchema = z.object({
@@ -30,9 +31,6 @@ export type ChinhSach = z.infer<typeof chinhSachSchema>;
 
 export type MucDayDu = Omit<z.infer<typeof mucSchema>, "mon"> & { mon: MonDayDu[] };
 export type ChinhSachDayDu = Omit<ChinhSach, "muc"> & { muc: MucDayDu[] };
-
-/** 0.5 viết là 0,5 trong tiếng Việt. */
-export const soThapPhan = (x: number, nn: NgonNgu): string => (nn === "vi" ? String(x).replace(".", ",") : String(x));
 
 /** Con số chính sách chỉ nằm ở dieu-khoan.json. Trong bài viết {baoLoiNgay}, web tự điền. */
 export function dienSo(chu: string, k: DieuKhoan, nn: NgonNgu): string {

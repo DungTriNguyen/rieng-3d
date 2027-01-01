@@ -14,7 +14,9 @@ import { LienKet } from "@/shared/ui/lien-ket";
 import { suaDanhSach, useDanhSach } from "./kho";
 
 type Mon = Pick<MonDayDu, "slug" | "ma" | "ten" | "gia" | "bac" | "giaTu" | "kieu"> & {
+  /** Tính cả màu đang hết nhựa, để món khách đã lưu không tự biến mất. */
   mau: { id: string; ten: string }[];
+  mauHet: string[];
   /** Ảnh nhỏ theo từng màu, máy chủ vẽ sẵn. */
   anh: Record<string, ReactNode>;
 };
@@ -70,6 +72,9 @@ export function DanhSach({ mon }: { mon: Mon[] }) {
                     <p className="text-[.95rem] text-phu">
                       {chu.kieuKhac[chon.kieu].ten}, {m.mau.toLowerCase()}. {chu.mon.maDoi} {maDoiChieu(x.ma, chon)}
                     </p>
+                    {x.mauHet.includes(chon.mau) && (
+                      <p className="text-[.95rem]">{chu.mon.dangHet(m.mau.toLowerCase())}</p>
+                    )}
                   </div>
                   <div className="col-span-2 flex flex-wrap items-center gap-x-5 gap-y-2 sm:col-span-1 sm:col-start-2">
                     <ChonSo

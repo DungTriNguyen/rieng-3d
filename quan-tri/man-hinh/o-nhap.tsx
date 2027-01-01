@@ -10,26 +10,36 @@ type Props = {
   roi?: () => void;
   /** Link để bấm thử. */
   thu?: { link: string; chu: string } | undefined;
+  /** Chữ cố định ở cuối ô, ví dụ "ngày". */
+  donVi?: string;
+  banPhim?: "numeric" | "decimal";
 };
 
-export function ONhap({ nhan, goiY, giaTri, loi, doi, roi, thu }: Props) {
+export function ONhap({ nhan, goiY, giaTri, loi, doi, roi, thu, donVi, banPhim }: Props) {
   const id = useId();
   return (
-    <div className="grid gap-1.5">
+    <div className="grid content-start gap-1.5">
       <label htmlFor={id} className="font-semibold">
         {nhan}
       </label>
-      <input
-        id={id}
-        value={giaTri}
-        onChange={(e) => doi(e.target.value)}
-        onBlur={roi}
-        autoComplete="off"
-        spellCheck={false}
-        aria-invalid={!!loi}
-        aria-describedby={`${id}-chu`}
-        className={`min-h-12 w-full border-2 bg-o px-3 text-[1.0625rem] ${loi ? "border-loi" : "border-ke-dam"}`}
-      />
+      <div className={`o-nhap ${loi ? "border-loi" : "border-ke-dam"}`}>
+        <input
+          id={id}
+          value={giaTri}
+          onChange={(e) => doi(e.target.value)}
+          onBlur={roi}
+          inputMode={banPhim}
+          autoComplete="off"
+          spellCheck={false}
+          aria-invalid={!!loi}
+          aria-describedby={`${donVi ? `${id}-don-vi ` : ""}${id}-chu`}
+        />
+        {donVi && (
+          <span id={`${id}-don-vi`} className="pr-3 text-phu">
+            {donVi}
+          </span>
+        )}
+      </div>
       <div className="flex flex-wrap items-center justify-between gap-x-4">
         <p id={`${id}-chu`} className={`text-[.95rem] ${loi ? "font-semibold text-loi" : "text-phu"}`}>
           {loi ?? goiY}

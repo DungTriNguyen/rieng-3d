@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { DAI_TOI_DA } from "@/domain/chu-khac";
 import type { LuaChon } from "@/domain/gia";
 import { docThamSo } from "@/domain/lien-ket";
-import { mauGanNhat } from "@/domain/mau";
+import { xetMau } from "@/domain/mau";
 import type { MauNhua } from "@/domain/mon";
 import { datTen, useTen } from "@/features/thu-chu";
 import { datMau, docMau, hienMau, useMau } from "@/shared/lib/mau-khach";
@@ -13,7 +13,7 @@ import type { MonGon } from "./mon-gon";
 
 /**
  * Lựa chọn của khách: lấy từ link, thiếu tên hoặc màu thì lấy thứ đã chọn ở trang khác, rồi tới những gì khách vừa sửa.
- * thieuMau: màu khách đang chọn cho cả web mà món này không có, khi đó chon.mau là màu gần nhất.
+ * Hiện màu nào, và khi nào báo thieuMau, xem xetMau.
  */
 export function useLuaChon(mon: MonGon, dsMau: MauNhua[]) {
   const tim = useThamSo();
@@ -21,16 +21,16 @@ export function useLuaChon(mon: MonGon, dsMau: MauNhua[]) {
   const tuLink = useMemo(() => docThamSo(tim, mon), [tim, mon]);
   const mauDaChon = useMau();
   const [sua, datSua] = useState<Partial<LuaChon>>({});
-  const muon = tuLink.coMau || sua.mau ? undefined : dsMau.find((m) => m.id === mauDaChon);
+  const xet = xetMau(tuLink.muonMau, mauDaChon, mon, dsMau);
   const chon: LuaChon = {
     ...tuLink.chon,
     chu: tuLink.coTen ? tuLink.chon.chu : tenDaGo,
-    ...(muon && { mau: mauGanNhat(muon, mon.mau).id }),
+    mau: xet.mau,
     ...sua,
   };
 
   // Mở link có sẵn màu thì cả trang theo màu đó, rời trang thì trả về màu khách đã chọn.
-  const mauLink = tuLink.coMau && !sua.mau ? tuLink.chon.mau : null;
+  const mauLink = xet.theoLink && !sua.mau ? xet.mau : null;
   useEffect(() => {
     if (mauLink) hienMau(mauLink);
   }, [mauLink]);
@@ -38,7 +38,7 @@ export function useLuaChon(mon: MonGon, dsMau: MauNhua[]) {
 
   return {
     chon,
-    thieuMau: muon && muon.id !== chon.mau ? muon : undefined,
+    thieuMau: sua.mau ? undefined : xet.thieu,
     dat(moi: Partial<LuaChon>) {
       if (moi.chu !== undefined) {
         moi = { ...moi, chu: moi.chu.slice(0, DAI_TOI_DA) };

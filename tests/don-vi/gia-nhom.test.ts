@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { bacDat, donGia } from "@/domain/gia";
-import { bacGia, giaNhomSchema, kiemGiaNhom } from "@/domain/gia-nhom";
+import { bacGia, giaNhomSchema, kiemGiaNhom, loiGiaNhom } from "@/domain/gia-nhom";
 import { getKho } from "@/data";
 
 const mon = [
@@ -22,9 +22,30 @@ describe("giá theo số lượng", () => {
     expect(() => kiem({ moc: [45000, 50000] })).toThrow("cao hơn");
   });
 
-  it("thiếu món hoặc ghi nhầm món thì dừng", () => {
-    expect(() => kiem({})).toThrow("thiếu dòng của món moc");
-    expect(() => kiem({ moc: [null, null], chu: [null, null] })).toThrow("chu không phải món đặt nhóm");
+  it("chỉ đúng ô sai, kèm giá của mốc nhỏ hơn để biết sửa về đâu", () => {
+    expect(loiGiaNhom({ moc: [10, 30], gia: { moc: [60000, null] } }, mon)).toEqual([
+      { o: "gia.moc.0", chu: "Đặt nhiều hơn mà giá lại cao hơn. Giá lẻ đang là 55.000đ." },
+    ]);
+    expect(loiGiaNhom({ moc: [10, 30], gia: { moc: [45000, 50000] } }, mon)).toEqual([
+      { o: "gia.moc.1", chu: "Đặt nhiều hơn mà giá lại cao hơn. Giá từ 10 cái đang là 45.000đ." },
+    ]);
+  });
+
+  it("món chưa có dòng giá thì coi như để trống, dòng của món không đặt nhóm thì bỏ qua", () => {
+    expect(() => kiem({})).not.toThrow();
+    expect(() => kiem({ moc: [null, null], chu: [999000, null] })).not.toThrow();
+    expect(bacGia({ moc: [10, 30], gia: {} }, "moc")).toEqual([]);
+  });
+
+  it("giá trong repo ghi đúng món đặt nhóm, không thiếu không thừa", async () => {
+    const nhom = (await getKho("vi").dsMon()).filter((m) => m.datNhom).map((m) => m.slug);
+    expect(Object.keys((await getKho("vi").giaNhom()).gia).sort()).toEqual(nhom.sort());
+  });
+
+  it("giá quá nhỏ hoặc không phải số thì báo bằng tiếng Việt", () => {
+    const loi = (g: unknown) => giaNhomSchema.safeParse({ moc: [10], gia: { moc: [g] } }).error?.issues[0]?.message;
+    expect([loi(45), loi("abc"), loi(1500.5)]).toEqual(Array(3).fill("Ghi đủ số đồng, ví dụ 45.000"));
+    expect([loi(45000), loi(null)]).toEqual([undefined, undefined]);
   });
 
   it("mốc phải tăng dần, mỗi mốc một ô", () => {

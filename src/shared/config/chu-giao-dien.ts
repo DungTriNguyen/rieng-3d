@@ -109,6 +109,8 @@ export const chuVi = {
     datNhom: "Đặt món này cho cả nhóm",
     giaTuTa: "Giá đổi theo độ dài tên. Shop báo giá chốt cùng hình duyệt.",
     thieuMau: (muon: string, gan: string) => `Món này không có màu ${muon}, màu gần nhất là ${gan}.`,
+    hetMau: (muon: string, gan: string) => `Màu ${muon} đang tạm hết, màu gần nhất là ${gan}.`,
+    dangHet: (mau: string) => `Màu ${mau} đang tạm hết. Nhắn shop hỏi ngày có lại, hoặc sửa sang màu khác.`,
     kyTu: (k: string) => `Không in được ký tự ${k}. Bạn dùng chữ cái, số và dấu câu thường.`,
     deLamGi: "Để làm gì",
     cachLam: "Làm ra sao",
@@ -207,7 +209,7 @@ export const chuVi = {
       nang: "Shop không nhận món đỡ hay treo đồ nặng, vì gãy là rơi, dễ trúng người.",
     },
     luuY: {
-      ghep: (cm: number) => `Có cạnh dài hơn ${cm} cm thì shop phải in nhiều mảnh rồi ghép, sẽ thấy đường nối.`,
+      ghep: (cm: string) => `Có cạnh dài hơn ${cm} cm thì shop phải in nhiều mảnh rồi ghép, sẽ thấy đường nối.`,
       petg: "Chỗ này hợp với nhựa PETG hơn PLA, shop sẽ báo màu nào đang có.",
     },
     hinhDo: "Dài đo theo chiều ngang, rộng đo từ trước ra sau, cao đo từ dưới lên.",

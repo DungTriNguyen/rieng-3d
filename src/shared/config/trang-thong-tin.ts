@@ -41,7 +41,7 @@ export const trangThongTin = {
     camKet: false,
     seo: {
       tieuDe: "Nhựa PLA, PETG và màu nhựa in 3D",
-      moTa: "Nhựa PLA và nhựa PETG khác nhau chỗ nào, loại nào hợp để bàn, loại nào hợp móc khóa. Xem 5 màu trên cùng một món và vân lớp in khi nhìn gần.",
+      moTa: "Nhựa PLA và nhựa PETG khác nhau chỗ nào, loại nào hợp để bàn, loại nào hợp móc khóa. Xem các màu trên cùng một món và vân lớp in khi nhìn gần.",
     },
     anhChiaSe: "lam-rieng",
     capNhat: "2026-12-30",
@@ -106,7 +106,7 @@ const tiengAnh: ChuTrangTin = {
     ten: "Colours",
     seo: {
       tieuDe: "PLA, PETG and 3D print colours",
-      moTa: "How PLA and PETG differ, which one suits a desk and which one suits a keychain. See 5 colours on the same item and what print layers look like up close.",
+      moTa: "How PLA and PETG differ, which one suits a desk and which one suits a keychain. See the colours on the same item and what print layers look like up close.",
     },
   },
   "hoi-dap": {

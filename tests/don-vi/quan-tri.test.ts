@@ -103,6 +103,49 @@ describe("bản nháp", () => {
   });
 });
 
+describe("màu còn hàng, giá nhóm, điều khoản", () => {
+  const luu = async (ten: string, sua: (x: never) => unknown) => {
+    const { noiDung, lan } = (await goi("GET", `/api/tep/${ten}`)).than;
+    return goi("PUT", `/api/tep/${ten}`, { noiDung: sua(noiDung as never), lan });
+  };
+  const giaMoc = (ds: unknown[]) => (x: { gia: object }) => ({ ...x, gia: { ...x.gia, "moc-khoa-ten": ds } });
+
+  it("danh mục có đủ màu và các món đặt nhóm, kèm giá lẻ", async () => {
+    const { mau, nhom } = (await goi("GET", "/api/danh-muc")).than as { mau: { id: string }[]; nhom: object[] };
+    expect(mau.map((m) => m.id)).toEqual(["cam", "do", "xanh-la", "trang", "den"]);
+    expect(nhom).toContainEqual({ slug: "moc-khoa-ten", ten: "Móc khóa tên", gia: 55000 });
+    expect(nhom).toHaveLength(3);
+  });
+
+  it("tắt hết màu hoặc ghi màu lạ thì không lưu", async () => {
+    const r = await luu("mau-het", () => ["cam", "do", "xanh-la", "trang", "den"]);
+    expect(r).toMatchObject({ ma: 422, than: { loi: [{ o: "", chu: expect.stringContaining("ít nhất một màu") }] } });
+    expect(await luu("mau-het", () => ["do"])).toMatchObject({ ma: 200, than: { noiDung: ["do"] } });
+  });
+
+  it("giá mốc lớn mà đắt hơn, giá thiếu số 0 thì chỉ đúng ô", async () => {
+    const r = await luu("gia-nhom", giaMoc([50000, 52000, null, null]));
+    expect(r).toMatchObject({ ma: 422, than: { loi: [{ o: "gia.moc-khoa-ten.1" }] } });
+    const thieu = await luu("gia-nhom", giaMoc([45, "abc", null, null]));
+    const ds = thieu.than.loi as { o: string }[];
+    expect(ds.map((l) => l.o)).toEqual(["gia.moc-khoa-ten.0", "gia.moc-khoa-ten.1"]);
+    expect((await luu("gia-nhom", giaMoc([50000, null, 45000, 40000]))).ma).toBe(200);
+  });
+
+  it("điều khoản sai thì chỉ đúng ô, và lưu rồi thì cả bốn mục lên cùng một bản", async () => {
+    const sai = await luu("dieu-khoan", (x: object) => ({ ...x, giaoHangNgay: [4, 2] }));
+    expect(sai).toMatchObject({ ma: 422, than: { loi: [{ o: "giaoHangNgay.1" }] } });
+    await luu("dieu-khoan", (x: object) => ({ ...x, baoLoiNgay: 10, demo: false }));
+    await luu("mau-het", () => ["do"]);
+    await luu("gia-nhom", giaMoc([50000, null, null, null]));
+    await luu("cua-hang", () => shop(ZALO));
+    expect((await goi("GET", "/api/trang-thai")).than.daSua).toEqual(["mau-het", "gia-nhom", "dieu-khoan", "cua-hang"]);
+    expect((await goi("POST", "/api/dua-len-web")).ma).toBe(200);
+    const { tep } = banDangSchema.parse(await (await env.KHO.get(KHO_BAN_DANG.tep))?.json());
+    expect(tep).toMatchObject({ "mau-het": ["do"], "dieu-khoan": { baoLoiNgay: 10, demo: false } });
+  });
+});
+
 describe("đưa lên web", () => {
   const banR2 = async () => banDangSchema.parse(await (await env.KHO.get(KHO_BAN_DANG.tep))?.json());
 

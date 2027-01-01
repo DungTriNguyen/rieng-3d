@@ -91,6 +91,58 @@
     background: var(--chu);
     color: var(--nen);
   }
+  .o-nhap {
+    display: flex;
+    align-items: center;
+    border-width: 2px;
+    background: var(--o);
+  }
+  .o-nhap input {
+    /* Không thì ô tự đòi rộng chừng 20 chữ, làm tràn màn hình hẹp */
+    width: 0;
+    min-height: 48px;
+    flex: 1;
+    padding-inline: 12px;
+    font-size: 1.0625rem;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+  }
+  .o-nhap:focus-within {
+    outline: 2px solid var(--vien-focus);
+    outline-offset: 3px;
+  }
+  /* Công tắc bật tắt. Không dùng màu cam, vì cam ở trang này nghĩa là khách chưa thấy. */
+  .gat {
+    position: relative;
+    width: 56px;
+    height: 32px;
+    flex-shrink: 0;
+    appearance: none;
+    border: 2px solid var(--ke-dam);
+    background: var(--o);
+    cursor: pointer;
+  }
+  .gat::before {
+    content: "";
+    position: absolute;
+    inset: 4px auto 4px 4px;
+    width: 20px;
+    background: var(--ke-dam);
+    transition: translate 0.15s;
+  }
+  .gat:checked {
+    border-color: var(--chu);
+    background: var(--chu);
+  }
+  .gat:checked::before {
+    translate: 24px;
+    background: var(--nen);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gat::before {
+      transition: none;
+    }
+  }
   .khoi-tinh-trang {
     display: grid;
     gap: 24px;

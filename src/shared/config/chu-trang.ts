@@ -25,7 +25,7 @@ export const chuTrangVi = {
     chuTa:
       "Chữ và đế liền một khối, dấu nối vào thân chữ cho khỏi gãy. Shop vẽ riêng từng tên, gửi hình cho bạn soát rồi mới in.",
     chuNut: "Dựng tên này",
-    mauDe: (n: number) => `Chọn một trong ${n} màu nhựa`,
+    mauDe: (n: number) => (n > 1 ? `Chọn một trong ${n} màu nhựa` : "Đang có một màu nhựa"),
     mauTa: "Mỗi món in một màu. Bấm một màu để xem cả web theo màu đó. Màu trên màn hình chênh nhẹ so với nhựa thật.",
     mauNut: "Xem từng loại nhựa",
     mauAnh: "Cuộn nhựa màu {mau} gắn trên máy in 3D",
@@ -47,7 +47,7 @@ export const chuTrangVi = {
   },
   tatCaMon: {
     tieuDe: "Các món in 3D làm theo tên",
-    moTa: "Tên đứng, móc khóa tên, chữ cái để bàn, căn nhà nhỏ in 3D. Mỗi món có giá, cỡ, số ngày làm, năm màu nhựa và ô gõ tên để xem kiểu chữ.",
+    moTa: "Tên đứng, móc khóa tên, chữ cái để bàn, căn nhà nhỏ in 3D. Mỗi món có giá, cỡ, số ngày làm, màu nhựa và ô gõ tên để xem kiểu chữ.",
   },
   xem: {
     moTa: (ten: string) =>
@@ -198,7 +198,7 @@ export const chuTrangVi = {
       "Shop báo giá trước khi bắt tay làm. Bạn thấy không hợp thì thôi.",
     ],
     soDe: "Phí dựng hình, sửa hình và sai số",
-    so: (coc: number, sua: number, saiSo: string, canh: number) => [
+    so: (coc: number, sua: number, saiSo: string, canh: string) => [
       { de: "Phí dựng hình", ta: "Shop xem ảnh và số đo rồi báo phí. Bạn đồng ý thì shop mới dựng." },
       { de: "Sửa hình", ta: `${sua} lần không tính thêm tiền. Đổi hẳn sang món khác thì tính là dựng lại.` },
       { de: "Sai số", ta: `Món in lệch tối đa ${saiSo} mm so với hình bạn duyệt. Cần khít hơn thì nói trước.` },

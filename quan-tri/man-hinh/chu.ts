@@ -1,6 +1,7 @@
 import type { TepSua } from "@/domain/tep-sua";
 import type { Kenh } from "@/domain/kenh";
 import type { TinhTrang } from "../chung/tinh-trang";
+import type { O } from "./dieu-khoan";
 
 /** Câu chữ của trang quản trị. Chỉ chủ shop đọc nên chỉ có tiếng Việt. */
 const VN = { timeZone: "Asia/Ho_Chi_Minh" } as const;
@@ -45,6 +46,9 @@ export function chuTinhTrang(t: TinhTrang): KhoiTinhTrang {
 }
 
 export const CHU_MUC: Record<TepSua, { de: string; chu: string }> = {
+  "mau-het": { de: "Màu nhựa còn hàng", chu: "Cuộn nào hết thì tắt đi, web ẩn màu đó" },
+  "gia-nhom": { de: "Giá đặt nhóm", chu: "Giá một cái khi đặt từ 10, 30, 50, 100 cái" },
+  "dieu-khoan": { de: "Điều khoản", chu: "Tiền cọc, số lần sửa hình, ngày giao, hạn báo lỗi, sai số" },
   "cua-hang": { de: "Liên hệ và người bán", chu: "Zalo, Messenger, Instagram, Telegram, tên, địa chỉ, mã số thuế" },
 };
 
@@ -53,6 +57,7 @@ export const chuChung = {
   xemWeb: "Xem web",
   veDau: "Về trang đầu",
   daSua: "Đã sửa, khách chưa thấy",
+  chuaLuuMuc: "Có chỗ sửa chưa lưu, chưa đưa lên web được",
   dangTai: "Đang tải",
   taiLai: "Tải lại",
   dangDua: "Đang đưa lên",
@@ -86,4 +91,49 @@ export const chuCuaHang = {
   ten: { nhan: "Tên người bán hoặc hộ kinh doanh", goiY: "Ghi đúng như trên giấy đăng ký, nếu có" },
   diaChi: { nhan: "Địa chỉ", goiY: "Số nhà, phường xã, tỉnh thành" },
   maSoThue: { nhan: "Mã số thuế", goiY: "10 số, 12 số, hoặc 10 số kèm 3 số chi nhánh" },
+} as const;
+
+export const chuMauHet = {
+  de: "Đang có những màu nào",
+  chu: "Tắt một màu thì khách không chọn được màu đó ở mọi món nữa. Link khách đã gửi bạn từ trước vẫn hiện đúng màu cũ, kèm dòng báo tạm hết.",
+  con: "Còn hàng",
+  het: "Hết, web đang ẩn",
+  moDau: (mau: string, so: number) =>
+    so > 1
+      ? `Khách chưa chọn màu thì web mở ra bằng màu ${mau}, là màu còn hàng đầu tiên trong danh sách.`
+      : `Chỉ còn màu ${mau}, cả web sẽ theo màu này.`,
+  hetSach: "Phải còn ít nhất một màu thì mới lưu được.",
+} as const;
+
+export const chuGiaNhom = {
+  chu: "Giá của một cái, chưa gồm phí giao. Kiểu chữ có cộng thêm tiền thì web tự cộng vào. Ô nào để trống thì bảng giá trên web để trống ô đó, và web tạm tính theo mốc nhỏ hơn.",
+  giaLe: (gia: string) => `Giá lẻ đang là ${gia}`,
+  tu: (moc: number) => `Từ ${moc} cái`,
+  trong: "Chưa có giá",
+  viDu: "Gõ như 45.000 hoặc 45k",
+  caDot: (moc: number, tien: string, re: number) =>
+    re > 0 ? `${moc} cái là ${tien}, rẻ hơn ${re}%` : `${moc} cái là ${tien}`,
+} as const;
+
+export const chuDieuKhoan = {
+  chu: "Sửa ở đây thì mọi trang có nhắc tới con số đó đổi theo: Chính sách, Hỏi đáp, Cách đặt, Đặt nhóm, Làm riêng và trang món.",
+  phan: { datHang: "Đặt cọc và duyệt hình", giaoHang: "Giao hàng", loi: "Lỗi và sai số", may: "Máy in" },
+  o: {
+    datCocPhanTram: { nhan: "Tiền cọc", donVi: "%", goiY: "Tính trên giá món có tên riêng, thu trước khi in" },
+    suaHinhLan: { nhan: "Sửa hình không tính thêm tiền", donVi: "lần", goiY: "Hình duyệt gửi khách trước khi in" },
+    "giaoHangNgay.0": { nhan: "Giao nhanh nhất", donVi: "ngày", goiY: "Tính từ lúc món làm xong" },
+    "giaoHangNgay.1": { nhan: "Giao chậm nhất", donVi: "ngày", goiY: "Bằng ô trên thì web ghi một con số" },
+    baoLoiNgay: {
+      nhan: "Hạn báo lỗi",
+      donVi: "ngày",
+      goiY: "Tính từ lúc nhận. Quá hạn này web cũng hứa xóa ảnh và danh sách tên",
+    },
+    saiSoMm: { nhan: "Sai số món làm theo số đo", donVi: "mm", goiY: "Lệch quá mức này thì shop làm lại" },
+    canhDaiNhatMm: { nhan: "Cạnh dài nhất in liền", donVi: "cm", goiY: "Dài hơn thì web báo khách là phải ghép" },
+  } satisfies Record<O, { nhan: string; donVi: string; goiY: string }>,
+  chot: {
+    de: "Chốt với khách",
+    nhan: "Tôi đã chốt các con số này",
+    chu: "Chưa chốt thì trang Chính sách ghi rõ là bản nháp, và các trang có lời hứa với khách không lên Google.",
+  },
 } as const;

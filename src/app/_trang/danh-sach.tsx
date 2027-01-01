@@ -30,17 +30,20 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
       <h1 className="mt-4 lg:mt-8">{chu.danhSach.ten}</h1>
       <p className="mt-3 max-w-[60ch] text-[1.1rem] text-phu">{chuTrangTheo(nn).danhSach.ta}</p>
       <DanhSach
-        mon={mon.map((m) => ({
-          slug: m.slug,
-          ma: m.ma,
-          ten: m.ten,
-          gia: m.gia,
-          bac: m.bac,
-          giaTu: m.giaTu,
-          kieu: m.kieu,
-          mau: m.mau.map(({ id, ten }) => ({ id, ten })),
-          anh: Object.fromEntries(m.mau.map((x) => [x.id, <AnhNho key={x.id} mon={m} nn={nn} mau={x.id} />])),
-        }))}
+        mon={mon
+          .map((m) => [m, [...m.mau, ...m.mauHet]] as const)
+          .map(([m, mau]) => ({
+            slug: m.slug,
+            ma: m.ma,
+            ten: m.ten,
+            gia: m.gia,
+            bac: m.bac,
+            giaTu: m.giaTu,
+            kieu: m.kieu,
+            mau: mau.map(({ id, ten }) => ({ id, ten })),
+            mauHet: m.mauHet.map((x) => x.id),
+            anh: Object.fromEntries(mau.map((x) => [x.id, <AnhNho key={x.id} mon={m} nn={nn} mau={x.id} />])),
+          }))}
       />
     </div>
   );
