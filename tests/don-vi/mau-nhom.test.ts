@@ -50,6 +50,7 @@ describe("tách danh sách tên", () => {
     ten: "Móc khóa tên",
     ma: "P6-03",
     gia: 55000,
+    bac: [{ tu: 3, gia: 50000 }],
     kieu: [
       { id: "noi" as const, cong: 0 },
       { id: "chim" as const, cong: 5000 },
@@ -62,11 +63,15 @@ describe("tách danh sách tên", () => {
     ngay,
   });
   it("lời nhắn một màu: đủ từng tên, kiểu, ngày và tổng theo giá lẻ", () => {
-    const tin = soanTinNhom(don(["cam"], "2027-01-20"), mau, "vi");
+    const tin = soanTinNhom({ ...don(["cam"], "2027-01-20"), mon: { ...mon, bac: [] } }, mau, "vi");
     expect(tin).toContain("3 cái:\n1. An\n2. An\n3. Nguyễn Phượng\n");
     expect(tin).toContain("Màu chung: Cam\nKiểu: Khắc chìm\nCần trước ngày: ");
-    expect(tin).toContain("180.000đ");
+    expect(tin).toContain("giá lẻ là 180.000đ");
     expect(tin).toContain(`Mã đối chiếu: ${maNhom(don(["cam"]))}`);
+  });
+  it("đủ số cái của một mốc thì lời nhắn ghi tổng theo giá mốc đó", () => {
+    expect(soanTinNhom(don(["cam"]), mau, "vi")).toContain("giá từ 3 cái là 165.000đ");
+    expect(soanTinNhom(don(["cam"]), mau, "en")).toContain("price for 3 or more that is 165,000 VND");
   });
   it("lời nhắn nhiều màu ghi rõ ai màu nào và mỗi màu mấy cái", () => {
     const tin = soanTinNhom(don(["cam", "do", "cam"]), mau, "vi");

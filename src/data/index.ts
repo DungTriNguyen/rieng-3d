@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { chinhSachSchema, dienSo, type ChinhSach, type ChinhSachDayDu, type MucDayDu } from "@/domain/bai-viet";
-import { giaNhomSchema, kiemGiaNhom, type GiaNhom } from "@/domain/gia-nhom";
+import { cuaHangSchema, type CuaHang } from "@/domain/cua-hang";
+import { bacGia, giaNhomSchema, kiemGiaNhom, type GiaNhom } from "@/domain/gia-nhom";
 import { dieuKhoanSchema, hoiDapSchema, type DieuKhoan, type HoiDap } from "@/domain/dieu-khoan";
 import {
   dipSchema,
@@ -22,6 +23,7 @@ import { xepDip } from "@/domain/lich";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import chinhSach from "@/content/chinh-sach.json";
 import chuDe from "@/content/chu-de.json";
+import cuaHang from "@/content/cua-hang.json";
 import dieuKhoan from "@/content/dieu-khoan.json";
 import giaNhom from "@/content/gia-nhom.json";
 import hoiDap from "@/content/hoi-dap.json";
@@ -56,12 +58,14 @@ export interface Kho {
   dieuKhoan(): Promise<DieuKhoan>;
   /** Giá một cái theo số lượng của các món đặt nhóm. */
   giaNhom(): Promise<GiaNhom>;
+  /** Link liên hệ và thông tin người bán. */
+  cuaHang(): Promise<CuaHang>;
   dsChinhSach(): Promise<ChinhSachDayDu[]>;
   nguonAnh(): Promise<NguonAnh[]>;
 }
 
 export type DuLieuTho = Record<
-  "mon" | "dip" | "mau" | "anh" | "hoiDap" | "dieuKhoan" | "giaNhom" | "chinhSach" | "nguonAnh",
+  "mon" | "dip" | "mau" | "anh" | "hoiDap" | "dieuKhoan" | "giaNhom" | "cuaHang" | "chinhSach" | "nguonAnh",
   unknown
 >;
 
@@ -93,6 +97,7 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
   const dsNguonAnh = z.array(nguonAnhSchema).parse(tho.nguonAnh);
   const khoan = dieuKhoanSchema.parse(tho.dieuKhoan);
   const giaTheoSo = giaNhomSchema.parse(tho.giaNhom);
+  const shop = cuaHangSchema.parse(tho.cuaHang);
   const hoi = dienHet(z.array(hoiDapSchema).parse(tho.hoiDap), khoan, nn);
   const dsChinhSach: ChinhSach[] = dienHet(z.array(chinhSachSchema).parse(tho.chinhSach), khoan, nn);
   const coSeo = [...dsMon, ...dsDip, ...dsChinhSach];
@@ -146,7 +151,7 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
       if (!x) throw new Error(`${m.slug}: không có màu nhựa ${id}`);
       return x;
     });
-    return { ...m, mau: mauMon, anh: m.anh.map((a) => anh(a, mauMon)) };
+    return { ...m, mau: mauMon, anh: m.anh.map((a) => anh(a, mauMon)), bac: bacGia(giaTheoSo, m.slug) };
   });
   const timMon = (noi: string, slug: string): MonDayDu => {
     const m = monDayDu.find((x) => x.slug === slug);
@@ -193,12 +198,13 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     hoiDap: async () => hoi,
     dieuKhoan: async () => khoan,
     giaNhom: async () => giaTheoSo,
+    cuaHang: async () => shop,
     dsChinhSach: async () => chinhSachDayDu,
     nguonAnh: async () => dsNguonAnh,
   };
 }
 
-const thoVi = { mon, dip: chuDe, mau: mauNhua, anh: bangAnh, hoiDap, dieuKhoan, giaNhom, chinhSach, nguonAnh };
+const thoVi = { mon, dip: chuDe, mau: mauNhua, anh: bangAnh, hoiDap, dieuKhoan, giaNhom, cuaHang, chinhSach, nguonAnh };
 
 /** Câu hỏi đáp tìm bản dịch theo chính câu hỏi tiếng Việt, nên sửa câu hỏi thì phải xem lại bản dịch. */
 const doc: Record<NgonNgu, () => DuLieuTho> = {

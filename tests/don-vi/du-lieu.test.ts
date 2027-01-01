@@ -4,6 +4,7 @@ import mon from "@/content/mon.json";
 import nguonAnh from "@/content/nguon-anh.json";
 import mau from "@/content/mau-nhua.json";
 import anh from "@/content/anh.json";
+import cuaHang from "@/content/cua-hang.json";
 import giaNhom from "@/content/gia-nhom.json";
 import hoiDap from "@/content/hoi-dap.json";
 import dieuKhoan from "@/content/dieu-khoan.json";
@@ -11,7 +12,7 @@ import chinhSach from "@/content/chinh-sach.json";
 import { getKho, taoKho } from "@/data";
 import { diaChiCu } from "../../scripts/dia-chi-cu";
 
-const tho = { mon, dip: chuDe, mau, anh, hoiDap, dieuKhoan, giaNhom, chinhSach, nguonAnh };
+const tho = { mon, dip: chuDe, mau, anh, hoiDap, dieuKhoan, giaNhom, cuaHang, chinhSach, nguonAnh };
 const nha = mon.find((m) => m.slug === "can-nha-nho")!;
 /** Một mẫu của người khác, dùng để thử luật giấy phép. Món đang bày đều do shop tự vẽ. */
 const thietKe = { ten: "Little house", tacGia: "Ai Đó", link: "https://vi.du/mau", giayPhep: "CC BY 4.0" };

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { giaNhomSchema, kiemGiaNhom } from "@/domain/gia-nhom";
+import { bacDat, donGia } from "@/domain/gia";
+import { bacGia, giaNhomSchema, kiemGiaNhom } from "@/domain/gia-nhom";
 import { getKho } from "@/data";
 
 const mon = [
@@ -33,5 +34,22 @@ describe("giá theo số lượng", () => {
 
   it("web đang dùng bốn mốc 10, 30, 50, 100", async () => {
     expect((await getKho("vi").giaNhom()).moc).toEqual([10, 30, 50, 100]);
+  });
+
+  it("đủ số cái của mốc nào thì tính giá mốc đó, chưa đủ thì giá lẻ", () => {
+    const moc = {
+      gia: 55000,
+      kieu: [{ id: "noi" as const, cong: 5000 }],
+      bac: bacGia({ moc: [10, 30, 50], gia: { moc: [50000, null, 45000] } }, "moc"),
+    };
+    expect([1, 9, 10, 49, 50, 200].map((so) => donGia(moc, "noi", so))).toEqual([
+      60000, 60000, 55000, 55000, 50000, 50000,
+    ]);
+    // Mốc 30 chưa có giá: vẫn giữ giá của mốc 10, và nói đúng là giá mốc 10.
+    expect(bacDat(moc, 35)?.tu).toBe(10);
+  });
+
+  it("chưa điền giá nhóm thì mọi số lượng đều theo giá lẻ", async () => {
+    for (const m of await getKho("vi").dsMon()) expect(donGia(m, m.kieu[0]!.id, 100)).toBe(donGia(m, m.kieu[0]!.id));
   });
 });

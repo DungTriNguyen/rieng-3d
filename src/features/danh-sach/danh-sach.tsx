@@ -13,7 +13,7 @@ import { ChonSo } from "@/shared/ui/chon-so";
 import { LienKet } from "@/shared/ui/lien-ket";
 import { suaDanhSach, useDanhSach } from "./kho";
 
-type Mon = Pick<MonDayDu, "slug" | "ma" | "ten" | "gia" | "giaTu" | "kieu"> & {
+type Mon = Pick<MonDayDu, "slug" | "ma" | "ten" | "gia" | "bac" | "giaTu" | "kieu"> & {
   mau: { id: string; ten: string }[];
   /** Ảnh nhỏ theo từng màu, máy chủ vẽ sẵn. */
   anh: Record<string, ReactNode>;

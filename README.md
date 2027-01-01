@@ -2,7 +2,7 @@
 
 Website đồ in 3D theo yêu cầu, làm cho từng người. Khách gõ tên, chọn một màu nhựa rồi nhắn tin cho shop để chốt. Web trưng bày, không giỏ hàng, không thanh toán. Thương hiệu: **Riêng**, tên còn có thể đổi.
 
-**Trạng thái:** kế hoạch duyệt ngày 29/12/2026, đã xong phần code, bước 1 tới 5. Đã có thanh tên và màu, trang chủ, 4 món, trang món với ô gõ tên, lời nhắn soạn sẵn, link xem lại, trang màu nhựa, trang đặt nhóm, danh sách đã lưu, làm riêng theo số đo, cách đặt, hỏi đáp, liên hệ, chính sách, tiếng Việt và tiếng Anh, giao diện sáng và tối. **Giá, kích thước, số ngày làm và ảnh đều là mẫu**, web chặn Google cho tới khi có hàng thật.
+**Trạng thái:** kế hoạch duyệt ngày 29/12/2026, đã xong phần khách thấy, bước 1 tới 5. Đang làm trang quản trị, xem mục “Trang quản trị” trong kế hoạch. Đã có thanh tên và màu, trang chủ, 4 món, trang món với ô gõ tên, lời nhắn soạn sẵn, link xem lại, trang màu nhựa, trang đặt nhóm, danh sách đã lưu, làm riêng theo số đo, cách đặt, hỏi đáp, liên hệ, chính sách, tiếng Việt và tiếng Anh, giao diện sáng và tối. **Giá, kích thước, số ngày làm và ảnh đều là mẫu**, web chặn Google cho tới khi có hàng thật.
 
 Khung chép từ repo personal-3d tại commit `30fe0b7`, từ đó đi riêng.
 
@@ -62,7 +62,10 @@ Cũng nằm trong `src/content/`, không phải sửa code.
 3. **Chốt chính sách xong thì đổi `demo` trong `dieu-khoan.json` thành `false`.** Trước đó các trang có cam kết ghi "Bản nháp" và không lên Google. Đổi xong vẫn cần ít nhất một món thật thì Google mới thấy các trang này.
 4. Sửa tệp nào thì sửa tệp cùng tên trong `src/content/en/`. Số đoạn, số ý hai bên phải bằng nhau.
 
-Link Zalo, Messenger, Instagram, Telegram ghi ở `src/shared/config/lien-he.ts`. Câu chữ trên web ghi ở `chu-giao-dien.ts` (nút, nhãn) và `chu-trang.ts` (từng trang) trong cùng thư mục.
+5. Link Zalo, Messenger, Instagram, Telegram và tên, địa chỉ, mã số thuế người bán ghi ở `cua-hang.json`, chưa có thì để `null`. Có ít nhất một link thì web chỉ hiện các kênh có link.
+6. Giá đặt từ 10, 30, 50, 100 cái ghi ở `gia-nhom.json`, chưa chốt thì để `null`. Tổng tiền trên web tự lấy theo mốc khách đã đủ số cái.
+
+Câu chữ trên web ghi ở `src/shared/config/`: `chu-giao-dien.ts` (nút, nhãn) và `chu-trang.ts` (từng trang).
 
 ## Tài liệu
 

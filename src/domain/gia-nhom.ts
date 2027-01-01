@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { BacGia } from "./gia";
 import { slugSchema, type Mon } from "./mon";
 
 /**
@@ -17,6 +18,9 @@ export const giaNhomSchema = z
       if (ds.length !== moc.length) loi(`${slug}: cần đủ ${moc.length} ô giá, chưa có thì ghi null`);
   });
 export type GiaNhom = z.infer<typeof giaNhomSchema>;
+
+export const bacGia = ({ moc, gia }: GiaNhom, slug: string): BacGia =>
+  (gia[slug] ?? []).flatMap((g, i) => (g === null ? [] : [{ tu: moc[i]!, gia: g }]));
 
 /** Món đặt nhóm nào cũng phải có dòng giá, và đặt nhiều hơn thì không được đắt hơn. */
 export function kiemGiaNhom({ gia }: GiaNhom, mon: readonly Pick<Mon, "slug" | "gia" | "datNhom">[]): void {

@@ -19,12 +19,24 @@ export function kepSoLuong(n: number): number {
   return Number.isFinite(n) ? Math.min(SO_LUONG_TOI_DA, Math.max(1, Math.trunc(n))) : 1;
 }
 
-export function donGia(mon: { gia: number; kieu: { id: KieuKhac; cong: number }[] }, kieu: KieuKhac): number {
-  return mon.gia + (mon.kieu.find((k) => k.id === kieu)?.cong ?? 0);
+/** Giá một cái khi đặt từ bao nhiêu cái, xếp từ ít tới nhiều, chỉ gồm mốc đã có giá. */
+export type BacGia = readonly { tu: number; gia: number }[];
+
+/** Phần của món cần để tính tiền. Món không có giá theo số lượng thì bac là danh sách trống. */
+export type MonTinhTien = { gia: number; bac: BacGia; kieu: readonly { id: KieuKhac; cong: number }[] };
+
+/** Mốc cao nhất đã đủ số cái. Mốc trên chưa có giá thì vẫn giữ giá của mốc dưới. */
+export const bacDat = (mon: Pick<MonTinhTien, "bac">, so: number): BacGia[number] | undefined =>
+  mon.bac.findLast((b) => so >= b.tu);
+
+/** Giá một cái, tính theo số cái của cả đơn. */
+export function donGia(mon: MonTinhTien, kieu: KieuKhac, so = 1): number {
+  return (bacDat(mon, so)?.gia ?? mon.gia) + (mon.kieu.find((k) => k.id === kieu)?.cong ?? 0);
 }
 
-export function tamTinh(mon: { gia: number; kieu: { id: KieuKhac; cong: number }[] }, chon: LuaChon): number {
-  return donGia(mon, chon.kieu) * kepSoLuong(chon.soLuong);
+export function tamTinh(mon: MonTinhTien, chon: LuaChon): number {
+  const so = kepSoLuong(chon.soLuong);
+  return donGia(mon, chon.kieu, so) * so;
 }
 
 export const hienGia = (mon: { gia: number; giaTu: boolean }, nn: NgonNgu): string => ghiGia(mon.gia, mon.giaTu, nn);

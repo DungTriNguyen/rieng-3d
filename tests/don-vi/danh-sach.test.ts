@@ -21,6 +21,7 @@ const mon = (slug: string, ma: string, gia: number, giaTu = false) => ({
   ma,
   ten: `Món ${ma}`,
   gia,
+  bac: [],
   giaTu,
   kieu: [{ id: "chim" as const, cong: 0 }],
   mau: [{ id: "den", ten: "Đen" }],

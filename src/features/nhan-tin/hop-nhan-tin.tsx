@@ -1,26 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { DS_KENH, lienHe, type Kenh } from "@/shared/config/lien-he";
+import { dienSan, kenhHien, linkNhan, TEN_KENH, type Kenh, type LinkKenh } from "@/domain/kenh";
 import { useChu } from "@/shared/lib/ngon-ngu";
 import { BieuTuong } from "@/shared/ui/bieu-tuong";
 import { chep } from "./chep";
 import { khoNhan } from "./kho";
 
-const COLINK = DS_KENH.some((k) => lienHe[k].link);
-
-/** Danh sách nhóm có thể dài hàng nghìn ký tự, nhét vào link thì kênh chat từ chối. Dài quá thì chép rồi dán. */
-const LINK_DAI_NHAT = 2000;
-const dienSan = (k: Kenh, loi: string) => lienHe[k].nhanSan && encodeURIComponent(loi).length <= LINK_DAI_NHAT;
-
-function linkKenh(k: Kenh, loi: string): string {
-  const { link } = lienHe[k];
-  if (!link) return "";
-  return dienSan(k, loi) ? `${link}${link.includes("?") ? "&" : "?"}text=${encodeURIComponent(loi)}` : link;
-}
-
 /** Hộp soạn lời nhắn, đặt một lần ở khung chung của web. */
-export function HopNhanTin() {
+export function HopNhanTin({ lienHe }: { lienHe: LinkKenh }) {
   const mo = useSyncExternalStore(khoNhan.nghe, khoNhan.doc, () => null);
   const hop = useRef<HTMLDialogElement>(null);
 
@@ -36,20 +24,21 @@ export function HopNhanTin() {
       onClose={() => khoNhan.ghi(null)}
       onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
     >
-      {mo && <NoiDung key={mo.loi} loiDau={mo.loi} dong={() => hop.current?.close()} />}
+      {mo && <NoiDung key={mo.loi} lienHe={lienHe} loiDau={mo.loi} dong={() => hop.current?.close()} />}
     </dialog>
   );
 }
 
-function NoiDung({ loiDau, dong }: { loiDau: string; dong: () => void }) {
+function NoiDung({ lienHe, loiDau, dong }: { lienHe: LinkKenh; loiDau: string; dong: () => void }) {
   const chu = useChu();
+  const coLink = Object.values(lienHe).some(Boolean);
   const [loi, datLoi] = useState(loiDau);
   const [baoTin, datBaoTin] = useState("");
   const o = useRef<HTMLTextAreaElement>(null);
 
   const chepLoi = async (kenh?: Kenh) => {
     if (await chep(loi)) {
-      datBaoTin(kenh && !dienSan(kenh, loi) ? chu.nhanTin.daChepDan(lienHe[kenh].ten) : chu.nhanTin.daChep);
+      datBaoTin(kenh && !dienSan(kenh, loi) ? chu.nhanTin.daChepDan(TEN_KENH[kenh]) : chu.nhanTin.daChep);
     } else {
       o.current?.focus();
       o.current?.select();
@@ -78,36 +67,36 @@ function NoiDung({ loiDau, dong }: { loiDau: string; dong: () => void }) {
           onChange={(e) => datLoi(e.target.value)}
         />
       </label>
-      <button type="button" className={`nut ${COLINK ? "nut-vien" : "nut-son"}`} onClick={() => void chepLoi()}>
+      <button type="button" className={`nut ${coLink ? "nut-vien" : "nut-son"}`} onClick={() => void chepLoi()}>
         <BieuTuong ten="copy" className="size-5" />
         {chu.nhanTin.chep}
       </button>
       {/* Biểu tượng của Zalo chính là chữ Zalo, nên kênh này chỉ ghi tên. */}
-      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {DS_KENH.map((k) => (
-          <li key={k}>
-            {lienHe[k].link ? (
+      <ul className="flex flex-wrap gap-2">
+        {kenhHien(lienHe).map((k) => (
+          <li key={k} className="flex-1 basis-[40%] sm:basis-0">
+            {lienHe[k] ? (
               <a
                 className="kenh"
-                href={linkKenh(k, loi)}
+                href={linkNhan(k, lienHe[k], loi)}
                 target="_blank"
                 rel="noopener"
                 onClick={() => void chepLoi(k)}
               >
                 {k !== "zalo" && <BieuTuong ten={k} />}
-                {lienHe[k].ten}
+                {TEN_KENH[k]}
               </a>
             ) : (
               <span className="kenh text-phu">
                 {k !== "zalo" && <BieuTuong ten={k} />}
-                {lienHe[k].ten}
+                {TEN_KENH[k]}
               </span>
             )}
           </li>
         ))}
       </ul>
       <p role="status" className="min-h-[1.6em] text-[.95rem]">
-        {baoTin || (COLINK ? "" : chu.nhanTin.chuaCoLink)}
+        {baoTin || (coLink ? "" : chu.nhanTin.chuaCoLink)}
       </p>
     </div>
   );

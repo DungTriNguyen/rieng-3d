@@ -1,8 +1,7 @@
 import { chuanHoa, DAI_TOI_DA } from "./chu-khac";
-import { ghiGia, kepSoLuong, tamTinh, type LuaChon } from "./gia";
+import { ghiGia, kepSoLuong, tamTinh, type LuaChon, type MonTinhTien } from "./gia";
 import { linkXem } from "./lien-ket";
 import { maDoiChieu } from "./ma-doi-chieu";
-import type { KieuKhac } from "./mon";
 import { duongTheo, type NgonNgu } from "./ngon-ngu";
 import { TEN_KIEU } from "./tin-nhan";
 
@@ -11,13 +10,11 @@ export type MucLuu = { slug: string; chon: LuaChon };
 
 export const LUU_TOI_DA = 12;
 
-type MonGon = {
+type MonGon = MonTinhTien & {
   slug: string;
   ma: string;
   ten: string;
-  gia: number;
   giaTu: boolean;
-  kieu: { id: KieuKhac; cong: number }[];
   mau: { id: string; ten: string }[];
 };
 

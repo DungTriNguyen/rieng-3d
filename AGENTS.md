@@ -28,7 +28,8 @@ src/app → src/data → src/content/*.json
 - `domain/`: luật và kiểu dữ liệu, không biết gì về React. Luật mới thì viết bài thử trong `tests/don-vi/` trước.
 - `data/`: nơi duy nhất đọc `content/`. Trang đọc dữ liệu ở `app/` rồi truyền xuống, `features/` không tự đọc.
 - `features/<tên>/`: chỉ dùng qua `index.ts`. `thu-chu` là phần riêng của thương hiệu, còn lại dùng chung được.
-- `shared/config/`: câu chữ, link liên hệ, thương hiệu. Không viết câu chữ thẳng trong giao diện.
+- `shared/config/`: câu chữ, thương hiệu. Không viết câu chữ thẳng trong giao diện. Link liên hệ và người bán là dữ liệu, ở `content/cua-hang.json`.
+- Giá một cái chỉ tính bằng `donGia()` trong `domain/gia.ts`, đã gồm mốc số lượng. Không tự nhân `gia` ở nơi khác.
 - **Hai ngôn ngữ** (ADR-004): tiếng Việt ở địa chỉ gốc và là mặc định, tiếng Anh thêm `/en`. Trang viết một lần ở `src/app/_trang/`, nhận `nn`; tệp trong `(vi)` và `(en)/en` chỉ gọi lại, thêm trang thì thêm cả hai.
 - Sửa chữ tiếng Việt thì sửa luôn bản tiếng Anh cùng tên: `src/content/en/*.json`, `src/shared/config/*.en.ts`. Thiếu câu thì build dừng.
 - Link trong web dùng `LienKet`, không dùng `next/link`. Chữ ở phần chạy trên trình duyệt lấy bằng `useChu()`.

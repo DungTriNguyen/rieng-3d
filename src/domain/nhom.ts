@@ -1,5 +1,5 @@
 import { chuanHoa } from "./chu-khac";
-import { dinhDangTien, donGia } from "./gia";
+import { bacDat, dinhDangTien, donGia, type MonTinhTien } from "./gia";
 import { ngayDu } from "./lich";
 import { maTu } from "./ma-doi-chieu";
 import type { KieuKhac } from "./mon";
@@ -82,7 +82,10 @@ const CAU = {
     mauChung: "Màu chung",
     mauRieng: "Số cái theo màu",
     ngay: "Cần trước ngày",
-    gia: (gia: string) => `Tính theo giá lẻ là ${gia}, chưa gồm phí giao. Nhờ shop báo giá cho cả nhóm.`,
+    gia: (gia: string, tu?: number) =>
+      tu
+        ? `Tính theo giá từ ${tu} cái là ${gia}, chưa gồm phí giao. Nhờ shop chốt lại giá.`
+        : `Tính theo giá lẻ là ${gia}, chưa gồm phí giao. Nhờ shop báo giá cho cả nhóm.`,
     ma: "Mã đối chiếu",
     duyet: "Nhờ shop gửi hình duyệt trước khi in.",
   },
@@ -92,14 +95,17 @@ const CAU = {
     mauChung: "Colour for all",
     mauRieng: "Pieces per colour",
     ngay: "Needed by",
-    gia: (gia: string) => `At the single-item price that is ${gia}, delivery not included. Please quote for the group.`,
+    gia: (gia: string, tu?: number) =>
+      tu
+        ? `At the price for ${tu} or more that is ${gia}, delivery not included. Please confirm the price.`
+        : `At the single-item price that is ${gia}, delivery not included. Please quote for the group.`,
     ma: "Reference code",
     duyet: "Please send me an approval image before printing.",
   },
 } satisfies Record<NgonNgu, object>;
 
 export type DonNhom = {
-  mon: { ten: string; ma: string; gia: number; kieu: { id: KieuKhac; cong: number }[] };
+  mon: MonTinhTien & { ten: string; ma: string };
   kieu: KieuKhac;
   /** mau là mã màu nhựa. */
   nguoi: readonly { ten: string; mau: string }[];
@@ -107,7 +113,11 @@ export type DonNhom = {
   ngay: string;
 };
 
-export const tongNhom = (d: DonNhom): number => donGia(d.mon, d.kieu) * d.nguoi.length;
+/** tu: mốc số lượng đang áp giá, không có là còn tính theo giá lẻ. */
+export const tongNhom = (d: DonNhom): { tien: number; tu?: number } => ({
+  tien: donGia(d.mon, d.kieu, d.nguoi.length) * d.nguoi.length,
+  tu: bacDat(d.mon, d.nguoi.length)?.tu,
+});
 
 /** Đổi một tên hay một màu là mã đổi, để hai bên biết đang nói về cùng một danh sách. */
 export const maNhom = (d: DonNhom): string => maTu([d.mon.ma, d.kieu, ...d.nguoi.flatMap((n) => [n.ten, n.mau])]);
@@ -120,6 +130,7 @@ export function soanTinNhom(d: DonNhom, dsMau: readonly { id: string; ten: strin
   const c = CAU[nn];
   const dem = demMau(d, dsMau);
   const mot = dem.length === 1;
+  const tong = tongNhom(d);
   const tenMau = (id: string) => dsMau.find((m) => m.id === id)?.ten ?? id;
   return [
     c.mo(`${d.mon.ten} (${d.mon.ma})`, d.nguoi.length),
@@ -128,7 +139,7 @@ export function soanTinNhom(d: DonNhom, dsMau: readonly { id: string; ten: strin
     mot ? `${c.mauChung}: ${dem[0]!.mau.ten}` : `${c.mauRieng}: ${dem.map((x) => `${x.mau.ten} ${x.so}`).join(", ")}`,
     ...(d.mon.kieu.length > 1 ? [`${c.kieu}: ${TEN_KIEU[nn][d.kieu]}`] : []),
     ...(/^\d{4}-\d{2}-\d{2}$/.test(d.ngay) ? [`${c.ngay}: ${ngayDu(d.ngay, nn)}`] : []),
-    c.gia(dinhDangTien(tongNhom(d), nn)),
+    c.gia(dinhDangTien(tong.tien, nn), tong.tu),
     `${c.ma}: ${maNhom(d)}`,
     c.duyet,
   ].join("\n");

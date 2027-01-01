@@ -1,9 +1,10 @@
+import type { CuaHang } from "@/domain/cua-hang";
+import { kenhHien, TEN_KENH } from "@/domain/kenh";
 import type { DipDayDu, MonDayDu } from "@/domain/mon";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import { NutNhan } from "@/features/nhan-tin";
 import { thuongHieu } from "@/shared/config/brand";
 import { chuTheo } from "@/shared/config/chu-theo";
-import { lienHe } from "@/shared/config/lien-he";
 import { chuTrangTin, TRANG_MENU } from "@/shared/config/trang-thong-tin";
 import { Logo } from "@/shared/ui/logo";
 import { LienKet } from "@/shared/ui/lien-ket";
@@ -40,9 +41,9 @@ function Cot({ de, ds }: { de: string; ds: Muc[] }) {
   );
 }
 
-type Props = { nn: NgonNgu; mon: MonDayDu[]; dip: DipDayDu[]; chinhSach: Trang[] };
+type Props = { nn: NgonNgu; mon: MonDayDu[]; dip: DipDayDu[]; chinhSach: Trang[]; cuaHang: CuaHang };
 
-export function ChanTrang({ nn, mon, dip, chinhSach }: Props) {
+export function ChanTrang({ nn, mon, dip, chinhSach, cuaHang }: Props) {
   const chu = chuTheo(nn);
   const toi = (duong: string, ds: Trang[]) => ds.map((x) => ({ ten: x.ten, href: `${duong}/${x.slug}` }));
   return (
@@ -52,7 +53,7 @@ export function ChanTrang({ nn, mon, dip, chinhSach }: Props) {
           <h2 className={DE}>{thuongHieu.ten}</h2>
           <p className="max-w-[40ch] text-phu">{chu.chan.gioiThieu}</p>
           <h2 className={`${DE} mt-7`}>{chu.nguoiBan.de}</h2>
-          <NguoiBan nn={nn} className="max-w-[40ch]" />
+          <NguoiBan nn={nn} nguoiBan={cuaHang.nguoiBan} className="max-w-[40ch]" />
         </div>
         <Cot
           de={chu.chan.mon}
@@ -62,9 +63,9 @@ export function ChanTrang({ nn, mon, dip, chinhSach }: Props) {
         <div>
           <h2 className={DE}>{chu.chan.nhan}</h2>
           <ul>
-            {Object.values(lienHe).map((k) => (
-              <li key={k.ten}>
-                <NutNhan className={LK}>{k.ten}</NutNhan>
+            {kenhHien(cuaHang.lienHe).map((k) => (
+              <li key={k}>
+                <NutNhan className={LK}>{TEN_KENH[k]}</NutNhan>
               </li>
             ))}
           </ul>

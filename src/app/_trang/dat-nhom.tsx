@@ -28,7 +28,7 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
     <KhungDoc nn={nn} buoc={buocTrang("dat-nhom", nn)} tieuDe={t.tieuDe} moDau={t.moDau}>
       <section className="mt-10 lg:mt-14">
         <FormNhom
-          ds={mon.map(({ slug, ten, ma, gia, kieu, mau, khac }) => ({ slug, ten, ma, gia, kieu, mau, khac }))}
+          ds={mon.map(({ slug, ten, ma, gia, bac, kieu, mau, khac }) => ({ slug, ten, ma, gia, bac, kieu, mau, khac }))}
           dsMau={kho.dsMau()}
           viDu={TEN_VI_DU[nn]}
         />

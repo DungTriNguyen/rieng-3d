@@ -57,7 +57,12 @@ type Props = {
 export async function KhungWeb({ nn, Nguon, khongThay, children }: Props) {
   const kho = getKho(nn);
   const mau = kho.dsMau();
-  const [mon, dip, chinhSach] = await Promise.all([kho.dsMon(), kho.dsDip(), kho.dsChinhSach()]);
+  const [mon, dip, chinhSach, cuaHang] = await Promise.all([
+    kho.dsMon(),
+    kho.dsDip(),
+    kho.dsChinhSach(),
+    kho.cuaHang(),
+  ]);
   return (
     <html lang={nn} className={phong.variable} style={phongDeMuc} suppressHydrationWarning>
       <head>
@@ -73,9 +78,9 @@ export async function KhungWeb({ nn, Nguon, khongThay, children }: Props) {
           <main id="noi-dung" tabIndex={-1}>
             {children}
           </main>
-          <ChanTrang nn={nn} mon={mon} dip={dip} chinhSach={chinhSach} />
+          <ChanTrang nn={nn} mon={mon} dip={dip} chinhSach={chinhSach} cuaHang={cuaHang} />
           <ThanhDay />
-          <HopNhanTin />
+          <HopNhanTin lienHe={cuaHang.lienHe} />
         </Nguon>
       </body>
     </html>
