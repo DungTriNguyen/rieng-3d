@@ -1,0 +1,22 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // Trang quản trị (ADR-005). Không có khối "assets": có nó thì Worker không nhận được ctx.access.
+  "name": "rieng-3d-quan-tri",
+  "main": "may-chu/index.ts",
+  "compatibility_date": "2026-11-10",
+  // fetch tới Deploy Hook luôn đi ra mạng ngoài.
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true, "redact_query_string": true, "logs": { "invocation_logs": false } },
+  "rules": [{ "type": "Data", "globs": ["**/*.woff2"], "fallthrough": true }],
+  // Bản nháp và các bản đã đưa lên. Bảng tự tạo ở lần chạy đầu, xem may-chu/kho-nhap.ts.
+  "d1_databases": [{ "binding": "DB", "database_name": "rieng-3d-quan-tri" }],
+  // Tên thùng phải khớp KHO_BAN_DANG trong src/domain/ban-dang.ts, build của web khách đọc ở đây.
+  "r2_buckets": [{ "binding": "KHO", "bucket_name": "rieng-3d-noi-dung" }],
+  // Web khách, để đọc /phien-ban.json.
+  "services": [{ "binding": "WEB", "service": "rieng-3d" }],
+  // Chỉ dùng khi chạy trên máy: giả làm người đã đăng nhập. Bản trên mạng lấy người thật từ Access.
+  "access": { "dev": { "aud": "may-minh", "identity": { "email": "chu-shop@example.com" } } },
+  // Bí mật, đặt trên Cloudflare, không ghi ở đây: EMAIL_QUAN_TRI, DEPLOY_HOOK.
+}

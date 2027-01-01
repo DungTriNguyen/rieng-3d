@@ -9,3 +9,4 @@ package-lock.json
 assets-src
 *.md
 src/content/anh.json
+quan-tri/dist
