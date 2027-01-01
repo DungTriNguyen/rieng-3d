@@ -95,3 +95,17 @@ test("dán 200 dòng từ Excel: đủ 200 tên, dư thì báo và chưa cho g�
   await nut(page).click();
   await expect(tin(page)).toHaveValue(/200\. An 199\n/);
 });
+
+test("bảng giá có đủ bốn mốc, ô chưa có giá đọc ra là chưa chốt, không tràn ở 360 px", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await mo(page);
+  const bang = page.locator(".bang-gia");
+  const nhan = bang.locator("tbody tr").first().locator("[data-cot]");
+  expect(await nhan.evaluateAll((ds) => ds.map((e) => e.getAttribute("data-cot")))).toEqual(
+    expect.arrayContaining(["Từ 10 cái", "Từ 30 cái", "Từ 50 cái", "Từ 100 cái"]),
+  );
+  await expect(bang.locator("tbody tr")).toHaveCount(3);
+  await expect(bang.locator("tbody tr").first().locator(".o-gia")).toHaveCount(4);
+  for (const o of await bang.locator(".o-gia").all()) await expect(o).toHaveText(/\d\.\d{3}đ|chưa/i);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+});

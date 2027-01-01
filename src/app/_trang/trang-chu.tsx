@@ -207,7 +207,7 @@ function DayNha({ nn, doc, rong, children }: { nn: NgonNgu; doc: AnhDayDu; rong:
       </div>
       <div className="day-nha-anh">
         <Anh anh={doc} nguonMau={ngang} sizes="100vw" uuTien className="absolute inset-0 size-full object-cover" />
-        <p className="day-nha-ten" aria-hidden="true">
+        <p className="day-nha-ten" aria-hidden="true" data-can-nha="that">
           <span>
             {t.nhaCua}
             <TenKhach khong={t.ban} />

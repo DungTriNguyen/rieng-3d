@@ -17,6 +17,7 @@ export const chuEn: Chu = {
     duongDan: "You are here",
     trangChu: "Home",
     hinhXemThu: "Preview render",
+    hinhVe: "Drawing",
     anhTam: "Illustration",
     mauXemThu: "preview colour",
     anhTacGia: "Designer's photo",
@@ -121,6 +122,8 @@ export const chuEn: Chu = {
     cungDip: "In the same group",
     monMau: "Price, text size and lead time are estimates. We confirm them after test printing.",
     boAnh: (n) => `${n} photos of this item, scroll sideways to see them`,
+    monMauVe:
+      "The picture above is a flat drawing that shows the shape, not a photo. We will replace it with a photo of the real item.",
     monMauAnh:
       "The photos above are illustrations by other people, not our own prints. We will replace them with photos of the real item.",
     chuaNhan: "Still in test printing, not open for orders yet.",
@@ -228,5 +231,12 @@ export const chuEn: Chu = {
     dip: "Groups",
     datHang: "Ordering",
     nhan: "Message us",
+  },
+  nguoiBan: {
+    de: "Seller details",
+    ten: "Name",
+    diaChi: "Address",
+    maSoThue: "Tax code",
+    trong: "To be added",
   },
 };

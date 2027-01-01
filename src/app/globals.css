@@ -968,6 +968,41 @@
     }
   }
 
+  /* bảng giá theo số lượng: điện thoại thì bốn mốc nằm trên một hàng dưới mỗi món */
+  @media (width < 48rem) {
+    .bang-gia tbody tr {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .bang-gia th,
+    .bang-gia td:not(.o-gia) {
+      grid-column: 1 / -1;
+    }
+    .bang-gia .o-gia {
+      display: block;
+    }
+    .bang-gia .o-gia::before {
+      display: block;
+      font-size: 0.95rem;
+    }
+  }
+  @media (width >= 48rem) {
+    /* bảy cột: khe hẹp lại để còn vừa khi bốn mốc đã có giá */
+    .bang-nhua.bang-gia :is(th, td) {
+      padding-right: 10px;
+    }
+  }
+
+  .nguoi-ban div {
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    gap: 14px;
+    padding: 4px 0;
+  }
+  .nguoi-ban dt {
+    color: var(--phu);
+  }
+
   /* hộp thoại */
   .hop {
     width: min(560px, 100vw);
@@ -1157,6 +1192,30 @@
       padding-block: 24px;
       border-block: 1px solid var(--ke);
     }
+  }
+}
+
+/* Đổi màu: màu mới lan từ căn nhà ra cả trang. Vị trí căn nhà do lan-mau.ts đặt. Chỉ web này dùng view transition vào việc đó */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(root) {
+  animation-duration: 0.4s;
+}
+::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: lan-mau 0.4s cubic-bezier(0.3, 0, 0.3, 1) both;
+  mix-blend-mode: normal;
+}
+@keyframes lan-mau {
+  from {
+    clip-path: circle(0 at var(--lan-x) var(--lan-y));
+  }
+  to {
+    clip-path: circle(var(--lan-xa) at var(--lan-x) var(--lan-y));
   }
 }
 

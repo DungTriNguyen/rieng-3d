@@ -16,6 +16,7 @@ export type PhongKhac = (typeof PHONG_KHAC)[number];
 
 /**
  * that: ảnh món shop đã in. xem-thu: hình dựng trên máy.
+ * hinh-ve: hình phẳng shop vẽ đúng dáng món, dùng khi chưa có ảnh thật.
  * tac-gia: ảnh bản in của người vẽ mẫu, tên trong ảnh chỉ là ví dụ. tam: ảnh minh họa.
  * Hai loại sau là ảnh của người khác, chỉ dùng cho món demo.
  */
@@ -25,7 +26,7 @@ export const anhSchema = z.object({
   ta: z.string().min(12, "Lời tả ảnh quá ngắn"),
   /** Ảnh chụp đủ từng màu nhựa, tệp tên là <tep>-<mã màu>. Web hiện ảnh đúng màu khách chọn. */
   theoMau: z.boolean().optional(),
-  loai: z.enum(["that", "xem-thu", "tac-gia", "tam"]),
+  loai: z.enum(["that", "xem-thu", "hinh-ve", "tac-gia", "tam"]),
   viTri: z.string().optional(),
 });
 export type AnhMon = z.infer<typeof anhSchema>;

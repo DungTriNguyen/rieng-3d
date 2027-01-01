@@ -13,8 +13,8 @@ type Props = {
 /** Ảnh không phải ảnh món thật thì phải ghi rõ trên ảnh (AGENTS.md). Nhận chu từ ngoài vì cả máy chủ lẫn trình duyệt đều vẽ. */
 export function NhanAnh({ anh: { loai, theoMau }, chu, gon, the }: Props) {
   if (loai === "that") return null;
-  const { hinhXemThu, anhTacGia, anhTam } = chu.chung;
-  const nhan = { "xem-thu": hinhXemThu, "tac-gia": anhTacGia, tam: anhTam };
+  const { hinhXemThu, hinhVe, anhTacGia, anhTam } = chu.chung;
+  const nhan = { "xem-thu": hinhXemThu, "hinh-ve": hinhVe, "tac-gia": anhTacGia, tam: anhTam };
   return (
     <span className="nhan-anh">
       {nhan[loai]}

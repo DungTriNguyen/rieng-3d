@@ -19,6 +19,7 @@ export const chuVi = {
     duongDan: "Bạn đang ở",
     trangChu: "Trang chủ",
     hinhXemThu: "Hình xem thử",
+    hinhVe: "Hình vẽ",
     anhTam: "Ảnh minh họa",
     /** Nối sau nhãn ảnh, cho ảnh nhuộm màu trên máy. */
     mauXemThu: "màu xem thử",
@@ -121,6 +122,7 @@ export const chuVi = {
     cungDip: "Món cùng nhóm",
     monMau: "Giá, cỡ chữ và số ngày làm là dự kiến, shop chốt lại sau khi in thử.",
     boAnh: (n: number) => `${n} ảnh của món, cuộn ngang để xem`,
+    monMauVe: "Hình ở trên là hình vẽ phẳng để bạn thấy dáng món, chưa phải ảnh chụp. Shop sẽ thay bằng ảnh món thật.",
     monMauAnh: "Ảnh ở trên là ảnh minh họa của người khác, chưa phải món shop in. Shop sẽ thay bằng ảnh chụp món thật.",
     chuaNhan: "Mẫu này đang in thử, chưa nhận đặt.",
   },
@@ -223,6 +225,13 @@ export const chuVi = {
     dip: "Nhóm",
     datHang: "Đặt hàng",
     nhan: "Nhắn shop",
+  },
+  nguoiBan: {
+    de: "Thông tin người bán",
+    ten: "Tên",
+    diaChi: "Địa chỉ",
+    maSoThue: "Mã số thuế",
+    trong: "Đang cập nhật",
   },
 } as const;
 
