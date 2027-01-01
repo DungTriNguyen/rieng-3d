@@ -2,8 +2,8 @@
 
 import type { ReactNode } from "react";
 import { chuanHoa } from "@/domain/chu-khac";
-import { boMuc, ghepMon, soanTinDanhSach, themMuc, tongTien } from "@/domain/danh-sach";
-import { ghiGia, kepSoLuong, tamTinh } from "@/domain/gia";
+import { boMuc, ghepMon, soanTinDanhSach, themMuc, tienTungDong, tongTien } from "@/domain/danh-sach";
+import { ghiGia, kepSoLuong } from "@/domain/gia";
 import { thamSo } from "@/domain/lien-ket";
 import { maDoiChieu } from "@/domain/ma-doi-chieu";
 import type { MonDayDu } from "@/domain/mon";
@@ -26,6 +26,7 @@ export function DanhSach({ mon }: { mon: Mon[] }) {
   const t = chu.danhSach;
   if (ds === null) return <p className="mt-10 text-phu">{t.dangMo}</p>;
   const dong = ghepMon(ds, mon);
+  const tien = tienTungDong(dong);
   const ngung = ds.length - dong.length;
 
   return (
@@ -53,7 +54,7 @@ export function DanhSach({ mon }: { mon: Mon[] }) {
       ) : (
         <>
           <ul>
-            {dong.map((m) => {
+            {dong.map((m, i) => {
               const { mon: x, chon } = m;
               return (
                 <li
@@ -78,7 +79,7 @@ export function DanhSach({ mon }: { mon: Mon[] }) {
                         suaDanhSach((cu) => themMuc(cu, { slug: x.slug, chon: { ...chon, soLuong: kepSoLuong(n) } }))
                       }
                     />
-                    <b className="font-semibold tabular-nums">{ghiGia(tamTinh(x, chon), x.giaTu, nn)}</b>
+                    <b className="font-semibold tabular-nums">{ghiGia(tien[i]!, x.giaTu, nn)}</b>
                     <span className="ml-auto flex gap-5">
                       <LienKet
                         href={`/mon/${x.slug}?${thamSo(chon)}`}

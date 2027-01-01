@@ -1,5 +1,5 @@
 import { chuanHoa, DAI_TOI_DA } from "./chu-khac";
-import { ghiGia, kepSoLuong, tamTinh, type LuaChon, type MonTinhTien } from "./gia";
+import { donGia, ghiGia, kepSoLuong, type LuaChon, type MonTinhTien } from "./gia";
 import { linkXem } from "./lien-ket";
 import { maDoiChieu } from "./ma-doi-chieu";
 import { duongTheo, type NgonNgu } from "./ngon-ngu";
@@ -64,8 +64,16 @@ export function ghepMon<M extends MonGon>(
   });
 }
 
-export const tongTien = (ds: readonly { mon: MonGon; chon: LuaChon }[]): number =>
-  ds.reduce((t, m) => t + tamTinh(m.mon, m.chon), 0);
+type DongTien = { mon: MonTinhTien & { slug: string }; chon: LuaChon };
+
+/** Mốc giá tính theo số cái của cùng một món trong cả đơn, mỗi cái một tên cũng vậy. Nên cộng các dòng lại rồi mới lấy giá. */
+export function tienTungDong(ds: readonly DongTien[]): number[] {
+  const so = new Map<string, number>();
+  for (const { mon, chon } of ds) so.set(mon.slug, (so.get(mon.slug) ?? 0) + kepSoLuong(chon.soLuong));
+  return ds.map(({ mon, chon }) => donGia(mon, chon.kieu, so.get(mon.slug)) * kepSoLuong(chon.soLuong));
+}
+
+export const tongTien = (ds: readonly DongTien[]): number => tienTungDong(ds).reduce((t, x) => t + x, 0);
 
 const CAU = {
   vi: {

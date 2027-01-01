@@ -7,6 +7,7 @@ import {
   LUU_TOI_DA,
   soanTinDanhSach,
   themMuc,
+  tienTungDong,
   tongTien,
   type MucLuu,
 } from "@/domain/danh-sach";
@@ -66,5 +67,14 @@ describe("danh sách món đã lưu", () => {
     expect(tin).toContain("Chữ: mình gửi sau");
     expect(tin).toContain(`Mã ${maDoiChieu("P6-07", ds[0]!.chon)}: https://vi-du.vn/xem/hop?ten=Nh%C3%A0+An`);
     expect(tin).toContain("Tạm tính: từ 535.000đ");
+  });
+
+  it("nhiều dòng cùng món thì cộng dồn số cái rồi mới lấy giá theo mốc", () => {
+    const khoa = { ...mon("khoa", "P6-08", 55000), bac: [{ tu: 10, gia: 50000 }] };
+    const hop = { ...mon("hop", "P6-07", 240000), bac: [{ tu: 10, gia: 200000 }] };
+    const ds = ghepMon([muc("khoa", "An", 6), muc("khoa", "Bình", 4), muc("hop", "An", 9)], [khoa, hop]);
+    expect(tienTungDong(ds)).toEqual([300000, 200000, 2160000]);
+    expect(tongTien(ds)).toBe(2660000);
+    expect(tienTungDong(ds.slice(0, 1))).toEqual([330000]);
   });
 });
