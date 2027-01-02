@@ -1,4 +1,5 @@
 import { useId } from "react";
+import type { NgonNgu } from "@/domain/ngon-ngu";
 
 type Props = {
   nhan: string;
@@ -13,27 +14,35 @@ type Props = {
   /** Chữ cố định ở cuối ô, ví dụ "ngày". */
   donVi?: string;
   banPhim?: "numeric" | "decimal";
+  /** Ô cho đoạn dài, cao dần theo chữ. */
+  dai?: boolean;
+  ngonNgu?: NgonNgu;
+  kieu?: "text" | "date";
 };
 
-export function ONhap({ nhan, goiY, giaTri, loi, doi, roi, thu, donVi, banPhim }: Props) {
+export function ONhap({ nhan, goiY, giaTri, loi, doi, roi, thu, donVi, banPhim, dai, ngonNgu, kieu = "text" }: Props) {
   const id = useId();
+  const chung = {
+    id,
+    value: giaTri,
+    onBlur: roi,
+    lang: ngonNgu,
+    autoComplete: "off",
+    spellCheck: false,
+    "aria-invalid": !!loi,
+    "aria-describedby": `${donVi ? `${id}-don-vi ` : ""}${id}-chu`,
+  };
   return (
     <div className="grid content-start gap-1.5">
       <label htmlFor={id} className="font-semibold">
         {nhan}
       </label>
       <div className={`o-nhap ${loi ? "border-loi" : "border-ke-dam"}`}>
-        <input
-          id={id}
-          value={giaTri}
-          onChange={(e) => doi(e.target.value)}
-          onBlur={roi}
-          inputMode={banPhim}
-          autoComplete="off"
-          spellCheck={false}
-          aria-invalid={!!loi}
-          aria-describedby={`${donVi ? `${id}-don-vi ` : ""}${id}-chu`}
-        />
+        {dai ? (
+          <textarea {...chung} rows={3} onChange={(e) => doi(e.target.value)} />
+        ) : (
+          <input {...chung} type={kieu} inputMode={banPhim} onChange={(e) => doi(e.target.value)} />
+        )}
         {donVi && (
           <span id={`${id}-don-vi`} className="pr-3 text-phu">
             {donVi}

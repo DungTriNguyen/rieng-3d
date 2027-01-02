@@ -16,22 +16,30 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
   const kho = getKho(nn);
   const [ds, hoi, nha] = await Promise.all([kho.dsMon(), kho.hoiDap(), kho.mon("can-nha-nho")]);
   const anh = nha?.anh[0];
-  if (!anh) throw new Error("Trang màu nhựa cần ảnh món can-nha-nho");
+  if (!nha || !anh) throw new Error("Trang màu nhựa cần ảnh món can-nha-nho");
   const chu = chuTheo(nn);
   const t = chuTrangTheo(nn).mauNhua;
   const dsMau = kho.dsMau();
+  // Ở trang này ảnh là để xem màu, nên màu chưa chụp thì tô màu nhựa chứ không mượn ảnh màu khác.
+  const coAnh = (id: string) => !anh.theoMau || anh.theoMau.some((a) => a.mau === id);
   const hinh = Object.fromEntries(
     dsMau.map((m) => [
       m.id,
       <span key={m.id} className="contents">
-        <Anh
-          anh={anh}
-          mau={m.id}
-          trangTri
-          sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 46vw"
-          className="absolute inset-0 size-full object-cover"
-        />
-        <NhanAnh anh={anh} chu={chu} gon />
+        {coAnh(m.id) ? (
+          <>
+            <Anh
+              anh={anh}
+              mau={m.id}
+              trangTri
+              sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 46vw"
+              className="absolute inset-0 size-full object-cover"
+            />
+            <NhanAnh anh={anh} mau={m.id} chu={chu} gon />
+          </>
+        ) : (
+          <span className="absolute inset-0" style={{ background: m.hex }} />
+        )}
       </span>,
     ]),
   );
@@ -40,7 +48,7 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
     <KhungDoc nn={nn} buoc={buocTrang("mau-nhua", nn)} tieuDe={t.tieuDe} moDau={t.moDau}>
       <section className="mt-12 lg:mt-16">
         <h2 className="text-[clamp(1.35rem,2.2vw,1.9rem)]">{t.mauDe(dsMau.length)}</h2>
-        <p className="mt-3 mb-6 max-w-[60ch] text-phu">{t.mauTa}</p>
+        <p className="mt-3 mb-6 max-w-[60ch] text-phu">{nha.demo ? t.mauTa : t.mauTaThat}</p>
         <ChonMauWeb ds={dsMau} hinh={hinh} />
       </section>
       <MucDoc de={t.loaiDe}>

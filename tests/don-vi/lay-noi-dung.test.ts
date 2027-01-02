@@ -1,7 +1,12 @@
-import { mkdtemp, mkdir, readFile, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createHash } from "node:crypto";
+import sharp from "sharp";
+import monEn from "@/content/en/mon.json";
+import mon from "@/content/mon.json";
+import { chuMonSchema } from "@/domain/mon";
 import { layNoiDung } from "../../scripts/lay-noi-dung";
 
 const cuaHang = {
@@ -62,5 +67,65 @@ describe("lấy nội dung từ trang quản trị trước khi build", () => {
     tai.mockResolvedValue(Response.json({ ...ban, tep: { "../../package": {} } }));
     await expect(chay(tren)).rejects.toThrow();
     await expect(doc("public/phien-ban.json")).rejects.toThrow();
+  });
+
+  describe("ảnh món chủ shop đã đăng", () => {
+    const voiAnh = (ma: string) => ({
+      ...ban,
+      tep: {
+        "mon-sua": {
+          "can-nha-nho": {
+            trangThai: "nhan-dat",
+            gia: 120000,
+            cong: {},
+            soNgay: [1, 2],
+            vi: chuMonSchema.parse(mon[0]),
+            en: chuMonSchema.parse(monEn["can-nha-nho"]),
+            anh: { cam: [ma] },
+            that: false,
+            ngayInThu: null,
+            capNhat: "2027-01-02",
+          },
+        },
+      },
+    });
+    const taoAnh = async () => {
+      const tep = await sharp({ create: { width: 1000, height: 800, channels: 3, background: "#ff6a1a" } })
+        .jpeg()
+        .toBuffer();
+      return { tep, ma: createHash("sha256").update(tep).digest("hex").slice(0, 16) };
+    };
+
+    it("tải về, cắt đủ cỡ, thêm vào anh.json, lần build sau không tải lại", async () => {
+      const { tep, ma } = await taoAnh();
+      await writeFile(join(goc, "src/content/anh.json"), JSON.stringify({ "anh-cu": { ma: "x" } }));
+      tai.mockImplementation((url) =>
+        Promise.resolve(
+          String(url).endsWith("ban-dang.json") ? Response.json(voiAnh(ma)) : new Response(new Uint8Array(tep)),
+        ),
+      );
+      await chay(tren);
+      expect(String(tai.mock.calls[1]![0])).toMatch(new RegExp(`/objects/anh-${ma}\\.jpg$`));
+      expect(await doc("src/content/anh.json")).toMatchObject({
+        "anh-cu": { ma: "x" },
+        "can-nha-nho-cam-1": { ma: ma.slice(0, 8), rong: 1000, cao: 800, co: [360, 540, 800, 1000] },
+      });
+      const da = await readdir(join(goc, "public/anh"));
+      expect(da).toHaveLength(8);
+      expect(da).toContain(`can-nha-nho-cam-1.${ma.slice(0, 8)}-360.avif`);
+      await chay(tren);
+      expect(tai.mock.calls.filter(([u]) => String(u).includes("anh-"))).toHaveLength(1);
+    });
+
+    it("thiếu một ảnh thì dừng build, chưa đụng vào content/", async () => {
+      const { ma } = await taoAnh();
+      tai.mockImplementation((url) =>
+        Promise.resolve(
+          String(url).endsWith("ban-dang.json") ? Response.json(voiAnh(ma)) : new Response("", { status: 404 }),
+        ),
+      );
+      await expect(chay(tren)).rejects.toThrow(/can-nha-nho-cam-1.*404/);
+      await expect(doc("src/content/mon-sua.json")).rejects.toThrow();
+    });
   });
 });

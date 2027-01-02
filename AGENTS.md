@@ -33,12 +33,14 @@ src/app → src/data → src/content/*.json
 - `shared/config/`: câu chữ, thương hiệu. Không viết câu chữ thẳng trong giao diện. Link liên hệ và người bán là dữ liệu, ở `content/cua-hang.json`.
 - Giá một cái chỉ tính bằng `donGia()` trong `domain/gia.ts`, đã gồm mốc số lượng. Không tự nhân `gia` ở nơi khác.
 - Màu hết nhựa ghi ở `content/mau-het.json`. `dsMau()` và `mon.mau` chỉ gồm màu còn hàng, dùng cho mọi chỗ khách chọn. `dsMauHet()` và `mon.mauHet` chỉ dùng để hiện đúng link và món khách đã lưu. Món hiện màu nào thì hỏi `xetMau()` trong `domain/mau.ts`.
+- Giá, chữ, số ngày, ảnh, trạng thái của món có thể bị `content/mon-sua.json` đè lên (ADR-005 mục 12), nên luôn lấy món qua `src/data`, không đọc thẳng `mon.json`. `dsMon()` chỉ gồm món đang hiện, dùng cho mọi danh sách. `dsTrangMon()` thêm cả món đã ẩn, chỉ dùng để dựng trang món.
+- Ảnh chụp thật của món đăng từ trang quản trị, nằm ở R2, không đưa vào repo. Ảnh mượn của màu khác phải kèm dòng ghi màu thật của ảnh, `khung-mon.tsx` lo việc này.
 - **Hai ngôn ngữ** (ADR-004): tiếng Việt ở địa chỉ gốc và là mặc định, tiếng Anh thêm `/en`. Trang viết một lần ở `src/app/_trang/`, nhận `nn`; tệp trong `(vi)` và `(en)/en` chỉ gọi lại, thêm trang thì thêm cả hai.
 - Sửa chữ tiếng Việt thì sửa luôn bản tiếng Anh cùng tên: `src/content/en/*.json`, `src/shared/config/*.en.ts`. Thiếu câu thì build dừng.
 - Link trong web dùng `LienKet`, không dùng `next/link`. Chữ ở phần chạy trên trình duyệt lấy bằng `useChu()`.
 - Trang mới lấy tiêu đề và mô tả từ `pageMetadata()`, luật lên Google ở `domain/len-google.ts`.
 - Phông Archivo là một tệp hai trục. Tiêu đề và tên khách dùng bản rộng qua lớp `chu-de-muc` hoặc thẻ `h1` tới `h3`.
-- Màu khách chọn nằm ở `<html data-mau>`, CSS sinh từ `mau-nhua.json` trong `shared/lib/css-mau.ts`. Đổi màu bằng `datMau()`, không tự đặt `--mau`. Ảnh có `theoMau` phải đủ tệp `<tên>-<mã màu>`, đặt `absolute` trong khung.
+- Màu khách chọn nằm ở `<html data-mau>`, CSS sinh từ `mau-nhua.json` trong `shared/lib/css-mau.ts`. Đổi màu bằng `datMau()`, không tự đặt `--mau`. Ảnh minh họa có `theoMau: true` phải đủ tệp `<tên>-<mã màu>`, đặt `absolute` trong khung.
 - Không dùng CSS module, vì bộ xử lý Tailwind đang nhận mọi tệp `.css`.
 
 ## Trước khi commit

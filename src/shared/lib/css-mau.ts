@@ -15,7 +15,7 @@ export function cssMau(ds: MauNhua[], het: MauNhua[]): string {
   const vien = (hex: string, nen: string, than: string) => (canVien(hex, nen) ? than : "transparent");
   const { sang, toi } = mauTrinhDuyet;
   return [
-    ".anh-mau>picture{display:none}",
+    ".anh-mau>picture,.nhan-mau>[data-cho]{display:none}",
     ...[...ds, ...het].flatMap((m, i) => {
       const chon = `[data-mau="${m.id}"]`;
       const nay = i === 0 ? [":root:not([data-mau])", chon] : [chon];
@@ -28,6 +28,7 @@ export function cssMau(ds: MauNhua[], het: MauNhua[]): string {
         `${nay.map((g) => `${g} .luon-sang`).join()}{--vien-mau:${vSang}}`,
         `${anh([...truoc, ...nay])}{display:contents}`,
         `${anh(nay, " img")}{z-index:1}`,
+        `${nay.map((g) => `${g} .nhan-mau>[data-cho~="${m.id}"]`).join()}{display:block}`,
       ];
     }),
   ].join("\n");

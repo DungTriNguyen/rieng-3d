@@ -10,7 +10,7 @@ export function AnhNho({ mon, nn, mau }: { mon: MonDayDu; nn: NgonNgu; mau?: str
   return (
     <span className="the-anh aspect-square w-[124px]">
       <Anh anh={mon.anh[0]!} mau={mau} sizes="124px" trangTri className="absolute inset-0 size-full object-cover" />
-      <NhanAnh anh={mon.anh[0]!} gon chu={chuTheo(nn)} />
+      <NhanAnh anh={mon.anh[0]!} mau={mau} gon chu={chuTheo(nn)} />
     </span>
   );
 }

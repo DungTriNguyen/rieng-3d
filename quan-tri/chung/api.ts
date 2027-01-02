@@ -1,4 +1,6 @@
 import type { PhienBan } from "@/domain/ban-dang";
+import type { KieuKhac } from "@/domain/mon";
+import type { MotMonSua } from "@/domain/mon-sua";
 import type { TepSua } from "@/domain/tep-sua";
 
 /** Những gì máy chủ trả về, dùng chung cho hai phía. */
@@ -13,9 +15,12 @@ export type TrangThai = {
 /** Những gì màn hình sửa cần biết về món và màu. */
 export type DanhMuc = {
   mau: { id: string; ten: string; hex: string }[];
-  /** Các món đặt được theo nhóm. gia là giá lẻ. */
+  /** Các món đặt được theo nhóm. gia là giá lẻ, tính cả chỗ vừa sửa ở mục Món và ảnh. */
   nhom: { slug: string; ten: string; gia: number }[];
+  /** Mọi món trong repo. goc là món khi chưa sửa gì từ trang quản trị. */
+  mon: { slug: string; ma: string; giaTu: boolean; kieu: KieuKhac[]; mau: string[]; goc: MotMonSua }[];
 };
+export type DaTaiAnh = { ma: string };
 export type TepDaLuu = {
   noiDung: unknown;
   /** Số lần đã lưu, gửi kèm khi lưu để không đè lên máy khác. */ lan: number;

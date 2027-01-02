@@ -3,6 +3,8 @@ import { DS_TEP_SUA } from "./tep-sua";
 
 /** Nơi để bản mới nhất trên R2. Trang quản trị ghi, build của web khách đọc. */
 export const KHO_BAN_DANG = { thung: "rieng-3d-noi-dung", tep: "ban-dang.json" } as const;
+/** Ảnh món chủ shop tải lên, nằm cùng thùng. */
+export const tepAnhGoc = (ma: string): string => `anh-${ma}.jpg`;
 
 /** Một lần bấm "Đưa lên web". Chỉ gồm các tệp đã sửa từ trang quản trị, còn lại lấy trong repo. */
 export const banDangSchema = z.strictObject({

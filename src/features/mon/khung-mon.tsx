@@ -45,7 +45,7 @@ export function KhungMon({ mon, dsMau, dau, anh, than }: Props) {
   const hinh = useRef<HTMLDivElement>(null);
   const nutDat = useRef<HTMLDivElement>(null);
   const [nutKhuat, datNutKhuat] = useState(false);
-  const sapCo = mon.trangThai === "sap-co";
+  const nhan = mon.trangThai === "nhan-dat";
   const mau = mon.mau.find((m) => m.id === chon.mau) ?? mon.mau[0]!;
   const tong = ghiGia(tamTinh(mon, chon), mon.giaTu, nn);
 
@@ -58,7 +58,7 @@ export function KhungMon({ mon, dsMau, dau, anh, than }: Props) {
 
   const gui = async (e?: FormEvent) => {
     e?.preventDefault();
-    if (sapCo) return moNhanTin(soanTinHoi(mon, nn));
+    if (!nhan) return moNhanTin(soanTinHoi(mon, nn));
     if (await xetTruocKhiGui(chon.chu, mon.khac)) return o.current?.focus();
     moNhanTin(soanTinDat(mon, mau.ten, chon, location.origin + duongTheo(nn, linkXem(mon.slug, chon)), nn));
   };
@@ -146,7 +146,7 @@ export function KhungMon({ mon, dsMau, dau, anh, than }: Props) {
             {loi.mon.xemNhua}
           </LienKet>
 
-          {!sapCo && (
+          {nhan && (
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <span aria-hidden="true" className="text-[.95rem] font-semibold">
                 {loi.mon.soLuong}
@@ -161,16 +161,16 @@ export function KhungMon({ mon, dsMau, dau, anh, than }: Props) {
 
           <div ref={nutDat}>
             <button type="submit" className="nut nut-son w-full">
-              {sapCo ? loi.mon.baoKhiCo : loi.mon.dat}
+              {nhan ? loi.mon.dat : loi.mon.baoKhiCo}
             </button>
           </div>
-          {!sapCo && (
+          {nhan && (
             <p className="text-[.95rem] text-phu">
               {loi.mon.maDoi} <b className="font-semibold tracking-wider text-chu">{maDoiChieu(mon.ma, chon)}</b>.{" "}
               {loi.mon.maDoiTa}
             </p>
           )}
-          {!sapCo && mon.datNhom && (
+          {nhan && mon.datNhom && (
             <LienKet
               href="/dat-nhom"
               onClick={() => suaNhom({ mon: mon.slug, kieu: chon.kieu })}
@@ -179,7 +179,7 @@ export function KhungMon({ mon, dsMau, dau, anh, than }: Props) {
               {loi.mon.datNhom}
             </LienKet>
           )}
-          {!sapCo && <NutLuu muc={{ slug: mon.slug, chon }} khoa={kq.dangDo || Boolean(kq.loi)} />}
+          {nhan && <NutLuu muc={{ slug: mon.slug, chon }} khoa={kq.dangDo || Boolean(kq.loi)} />}
         </form>
         <div className="khung-mon-than">{than}</div>
       </div>
@@ -187,7 +187,9 @@ export function KhungMon({ mon, dsMau, dau, anh, than }: Props) {
       <div className="thanh-day" data-hien={nutKhuat} inert={!nutKhuat}>
         <p className="grid min-w-0 flex-1 leading-snug">
           <b className="truncate font-semibold">{mon.ten}</b>
-          <span className="text-[.95rem] text-phu tabular-nums">{sapCo ? loi.chung.sapCo : tong}</span>
+          <span className="text-[.95rem] text-phu tabular-nums">
+            {nhan ? tong : mon.trangThai === "an" ? loi.mon.tamNgungGon : loi.chung.sapCo}
+          </span>
         </p>
         <button type="button" className="nut nut-son" onClick={() => gui()}>
           {loi.chung.nhanShop}

@@ -11,7 +11,7 @@ export async function goi<T>(kieu: "GET" | "PUT" | "POST", duong: string, than?:
       method: kieu,
       // Nhờ dòng này mà khi hết phiên, Access trả mã 401 thay vì chuyển sang trang đăng nhập.
       headers: { "x-requested-with": "XMLHttpRequest" },
-      body: than === undefined ? null : JSON.stringify(than),
+      body: than === undefined ? null : than instanceof Blob ? than : JSON.stringify(than),
     });
   } catch {
     return hong(chuChung.matMang);

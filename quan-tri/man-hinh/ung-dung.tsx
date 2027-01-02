@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { DS_TEP_SUA, laTepSua, type TepSua } from "@/domain/tep-sua";
 import { Logo } from "@/shared/ui/logo";
 import type { DanhMuc, KetQuaDuaLen, LoiO, TepDaLuu, TrangThai } from "../chung/api";
@@ -10,10 +10,12 @@ import { mucGiaNhom } from "./gia-nhom";
 import { goi, type KetQua } from "./goi";
 import { KhungSua } from "./khung-sua";
 import { mucMauHet } from "./mau-het";
+import { mucMonSua } from "./mon-sua";
 import type { MucBatKy } from "./muc";
 import { TrangDau } from "./trang-dau";
 
 const MUC: Record<TepSua, MucBatKy> = {
+  "mon-sua": mucMonSua,
   "mau-het": mucMauHet,
   "gia-nhom": mucGiaNhom,
   "dieu-khoan": mucDieuKhoan,
@@ -62,7 +64,11 @@ const diaChiWeb = (t: TrangThai | undefined) => {
 };
 
 export function UngDung() {
-  const trang = useTrang();
+  const duong = useTrang();
+  const [trang = "", con] = duong.split("/");
+  useLayoutEffect(() => {
+    scrollTo(0, 0);
+  }, [duong]);
   const [th, datTh] = useState<TinhHinh | null>(null);
   const [dl, datDl] = useState<DuLieu | null>(null);
   const [lanGoi, datLanGoi] = useState<KetQuaDuaLen["goi"] | null>(null);
@@ -110,6 +116,9 @@ export function UngDung() {
     if (!kq.duoc) return kq.loi;
     datTep(ten, () => moTep(ten, kq.than, danhMuc));
     datLanGoi(null);
+    // Mục Giá đặt nhóm hiện tên và giá lẻ của món, nên sửa món xong thì lấy lại danh mục.
+    const dm = ten === "mon-sua" && (await goi<DanhMuc>("GET", "/api/danh-muc"));
+    if (dm && dm.duoc) datDl((cu) => cu && { ...cu, danhMuc: dm.than });
     await hoi();
     return [];
   };
@@ -156,11 +165,12 @@ export function UngDung() {
           <KhungSua
             key={trang}
             ten={trang}
+            con={con}
             muc={MUC[trang]}
             go={dl.tep[trang].go}
             chuaLuu={chuaLuu.includes(trang)}
             danhMuc={dl.danhMuc}
-            doi={(go) => datTep(trang, (cu) => ({ ...cu, go }))}
+            doi={(x) => datTep(trang, (cu) => ({ ...cu, go: typeof x === "function" ? x(cu.go) : x }))}
             luu={(noiDung) => luu(dl, trang, noiDung)}
           />
         ) : (

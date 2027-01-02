@@ -14,7 +14,7 @@ export const chuTrangEn: ChuTrang = {
     anhGan: "Close-up of a 3D printed house in {mau}, print layers visible on the wall and roof",
     ta: "Custom 3D printing, one item at a time. Type a name and pick a colour in the bar below. That is how your item will arrive.",
     keDe: "The whole shelf in your colour",
-    keTa: "Change the colour in the bar below and every item follows. Colours in the photos are previews.",
+    keTa: "Change the colour in the bar below and every item follows.",
     xemCa: (n) => `See all ${n} items`,
     nhomDe: "One name each",
     nhomTa: "Keychains for a team, a café or a group of friends. Paste the list and see every single one.",
@@ -120,6 +120,8 @@ export const chuTrangEn: ChuTrang = {
     mauDe: (n) => (n > 1 ? `${n} plastic colours` : "One plastic colour"),
     mauTa:
       "Illustrations, coloured on a computer as a preview. Real plastic looks slightly different, white and black most of all.",
+    mauTaThat:
+      "Photos of pieces we have printed. Colours still look slightly different on a screen, white and black most of all.",
     loaiDe: "PLA or PETG",
     loai: [
       "PLA is a stiff plastic made from plant starch. It keeps lettering crisp and suits items for a desk or shelf.",

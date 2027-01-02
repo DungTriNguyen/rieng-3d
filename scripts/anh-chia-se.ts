@@ -3,34 +3,33 @@
  * JPEG vì Zalo, Facebook, Messenger đọc ổn định hơn WebP. Không vẽ chữ để không phụ thuộc phông của máy build.
  * Tự chạy trước mỗi lần build, tệp ra không đưa lên git.
  */
-import { mkdir, readFile, readdir, rm } from "node:fs/promises";
+import { mkdir, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
+import { getKho } from "@/data";
+import type { AnhDayDu } from "@/domain/mon";
+import { MAC_DINH } from "@/domain/ngon-ngu";
+import { mauTrinhDuyet } from "@/shared/config/brand";
 
 const W = 1200;
 const H = 630;
 const RA = "public/og";
 
-type Anh = { tep: string; theoMau?: boolean };
-type Bang = Record<string, { ma: string; co: number[] }>;
-const doc = async <T>(p: string) => JSON.parse(await readFile(p, "utf8")) as T;
+type Anh = Pick<AnhDayDu, "tep" | "ma" | "co">;
 
 async function main() {
-  const [mon, dip, bang, brand, mau] = await Promise.all([
-    doc<{ slug: string; anh: Anh[] }[]>("src/content/mon.json"),
-    doc<{ slug: string; anhBia: Anh }[]>("src/content/chu-de.json"),
-    doc<Bang>("src/content/anh.json"),
-    doc<{ themes: { sang: { tokens: { nen: string } } } }>("brand/brand.json"),
-    doc<{ id: string }[]>("src/content/mau-nhua.json"),
-  ]);
+  const kho = getKho(MAC_DINH);
+  const [mon, dip] = await Promise.all([kho.dsTrangMon(), kho.dsDip()]);
+  const chung = (tep: string, theoMau = false) => kho.anh({ tep, theoMau, ta: "", loai: "tam" });
+  // Ảnh có nhiều màu thì phần chính là ảnh màu của shop, xem AnhDayDu.
   const viec: [string, Anh][] = [
-    ["trang-chu", { tep: "day-nha-rong", theoMau: true }],
-    ["lam-rieng", { tep: "cuon-nhua" }],
+    ["trang-chu", chung("day-nha-rong", true)],
+    ["lam-rieng", chung("cuon-nhua")],
     ...mon.map((m): [string, Anh] => [`mon-${m.slug}`, m.anh[0]!]),
     ...dip.map((d): [string, Anh] => [`dip-${d.slug}`, d.anhBia]),
   ];
   await mkdir(RA, { recursive: true });
-  const nen = brand.themes.sang.tokens.nen;
+  const nen = mauTrinhDuyet.sang;
   const logo = await sharp("brand/logo/svg/logo-rieng-nen-sang.svg", { density: 200 })
     .resize({ width: 250 })
     .png()
@@ -39,13 +38,9 @@ async function main() {
   const dai = 330;
 
   await Promise.all(
-    viec.map(async ([ten, a]) => {
-      // Ảnh chia sẻ luôn dùng màu của shop, là màu đầu danh sách.
-      const tep = a.theoMau ? `${a.tep}-${mau[0]!.id}` : a.tep;
-      const t = bang[tep];
-      if (!t) throw new Error(`Ảnh ${tep} chưa có trong src/content/anh.json, chạy npm run anh`);
-      const co = t.co.find((c) => c >= W - dai) ?? t.co.at(-1)!;
-      const anh = await sharp(join("public/anh", `${tep}.${t.ma}-${co}.webp`))
+    viec.map(async ([ten, { tep, ma, co: cacCo }]) => {
+      const co = cacCo.find((c) => c >= W - dai) ?? cacCo.at(-1)!;
+      const anh = await sharp(join("public/anh", `${tep}.${ma}-${co}.webp`))
         .resize({
           width: W - dai,
           height: H,

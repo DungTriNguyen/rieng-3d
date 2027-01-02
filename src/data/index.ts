@@ -11,15 +11,18 @@ import {
   thongSoAnhSchema,
   type AnhDayDu,
   type AnhMon,
+  type AnhTheoMau,
   type Dip,
   type DipDayDu,
   type MauNhua,
   type Mon,
   type MonDayDu,
+  type MotAnh,
   type NguonAnh,
 } from "@/domain/mon";
 import { mauGanNhat } from "@/domain/mau";
 import { loiMauHet, mauHetSchema } from "@/domain/mau-het";
+import { dsAnhThat, ghepMonSua, monSuaSchema } from "@/domain/mon-sua";
 import { xepDip } from "@/domain/lich";
 import { NGON_NGU, type NgonNgu } from "@/domain/ngon-ngu";
 import { duLieuTho, TEP_GOC, type BoTep, type DuLieuTho } from "./tep";
@@ -29,7 +32,11 @@ export const MON_TOI_THIEU = 3;
 
 /** Nơi duy nhất trang đọc dữ liệu. Bản sửa từ trang quản trị được chép vào content/ trước khi build (ADR-005). */
 export interface Kho {
+  /** Các món hiện trên web. */
   dsMon(): Promise<MonDayDu[]>;
+  /** Mọi món có trang riêng, kể cả món đang ẩn, vì khách có thể đã lưu link. */
+  dsTrangMon(): Promise<MonDayDu[]>;
+  /** Tìm cả trong món đang ẩn. */
   mon(slug: string): Promise<MonDayDu | null>;
   /** Dịp đủ món để hiện, dịp đang nhận và gần ngày đứng trước. */
   dsDip(luc?: number): Promise<DipDayDu[]>;
@@ -67,7 +74,11 @@ function kiemTrung(ten: string, ds: string[]): void {
 
 /** Kiểm toàn bộ dữ liệu rồi ghép lại. Sai chỗ nào thì ném lỗi, build dừng ngay. */
 export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
-  const dsMon: Mon[] = z.array(monSchema).parse(tho.mon);
+  const sua = monSuaSchema.parse(tho.monSua);
+  const dsMon: Mon[] = z
+    .array(monSchema)
+    .parse(tho.mon)
+    .map((m) => (sua[m.slug] ? monSchema.parse(ghepMonSua(m, sua[m.slug], nn)) : m));
   const dsDip: Dip[] = z.array(dipSchema).parse(tho.dip);
   const mau = new Map(
     z
@@ -116,23 +127,30 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
 
   const moiMau = [...mau.values()];
   const dsMau = moiMau.filter(conHang);
-  const motAnh = ({ ta, loai, viTri }: AnhMon, tep: string, tenMau = "") => {
+  const motAnh = ({ tep, ta, loai }: MotAnh, viTri?: string, tenMau = "") => {
     const t = anhGoc[tep];
     if (!t) throw new Error(`Thiếu ảnh ${tep}: đặt ảnh gốc vào assets-src/ rồi chạy npm run anh`);
     return { tep, ta: ta.replace("{mau}", tenMau.toLowerCase()), loai, viTri, ...t };
   };
   const anh = (a: AnhMon, cacMau: MauNhua[] = moiMau): AnhDayDu => {
-    if (!a.theoMau) return motAnh(a, a.tep);
-    const con = cacMau.filter(conHang);
-    /** Màu còn hàng thì hiện ảnh màu còn hàng gần nhất, màu đã hết thì hiện đúng ảnh của nó. */
-    const anhCua = (x: MauNhua) => mauGanNhat(x, conHang(x) ? con : cacMau).id;
-    const theoMau = cacMau.map((m) => ({
-      ...motAnh(a, `${a.tep}-${m.id}`, m.ten),
-      mau: m.id,
-      cho: moiMau.filter((x) => anhCua(x) === m.id).map((x) => x.id),
-    }));
-    const cuaShop = mauGanNhat(dsMau[0]!, con);
-    return { ...motAnh(a, `${a.tep}-${cuaShop.id}`, cuaShop.ten), theoMau };
+    const { theoMau } = a;
+    if (!theoMau) return motAnh(a, a.viTri);
+    const tepCua = ({ id }: MauNhua) => (theoMau === true ? { ...a, tep: `${a.tep}-${id}` } : theoMau[id]);
+    const coAnh = cacMau.filter(tepCua);
+    /** Khách chọn màu còn hàng thì món in bằng màu còn hàng gần nhất, màu đã hết thì giữ đúng màu đó. */
+    const mauIn = (x: MauNhua) => mauGanNhat(x, conHang(x) ? cacMau.filter(conHang) : cacMau);
+    const moiMauChon = moiMau.map((x) => ({ x: x.id, in: mauIn(x).id, anh: mauGanNhat(mauIn(x), coAnh).id }));
+    const ds = coAnh.map((m): AnhTheoMau => {
+      const cho = moiMauChon.filter((c) => c.anh === m.id);
+      return {
+        ...motAnh(tepCua(m)!, a.viTri, m.ten),
+        mau: m.id,
+        tenMau: m.ten,
+        cho: cho.map((c) => c.x),
+        lech: cho.filter((c) => c.in !== m.id).map((c) => c.x),
+      };
+    });
+    return { ...ds.find((x) => x.cho.includes(dsMau[0]!.id))!, theoMau: ds };
   };
   const monDayDu = dsMon.map((m): MonDayDu => {
     for (const d of m.dip) if (!dsDip.some((x) => x.slug === d)) throw new Error(`${m.slug}: không có dịp ${d}`);
@@ -149,6 +167,9 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
       bac: bacGia(giaTheoSo, m.slug),
     };
   });
+  const hien = monDayDu.filter((m) => m.trangThai !== "an");
+  if (!hien.some((m) => m.datNhom && m.trangThai === "nhan-dat"))
+    throw new Error("Trang đặt nhóm cần ít nhất một món đang nhận đặt có datNhom");
   const timMon = (noi: string, slug: string): MonDayDu => {
     const m = monDayDu.find((x) => x.slug === slug);
     if (!m) throw new Error(`${noi}: không có món ${slug}`);
@@ -157,12 +178,14 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
   const mucDayDu = (noi: string, muc: ChinhSach["muc"]): MucDayDu[] =>
     muc.map((x) => ({
       ...x,
-      mon: x.mon.map((s) => {
-        const m = timMon(noi, s);
-        if (x.gia && (m.gia < x.gia[0] || m.gia > x.gia[1]))
-          throw new Error(`${noi}: món ${s} giá ${m.gia} không thuộc mục “${x.de}”`);
-        return m;
-      }),
+      mon: x.mon
+        .map((s) => timMon(noi, s))
+        .filter((m) => hien.includes(m))
+        .map((m) => {
+          if (x.gia && (m.gia < x.gia[0] || m.gia > x.gia[1]))
+            throw new Error(`${noi}: món ${m.slug} giá ${m.gia} không thuộc mục “${x.de}”`);
+          return m;
+        }),
     }));
   const chinhSachDayDu = dsChinhSach.map((x) => ({ ...x, muc: mucDayDu(x.slug, x.muc) }));
   for (const d of dsDip)
@@ -178,7 +201,8 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     .filter((d) => d.soMon >= MON_TOI_THIEU);
 
   return {
-    dsMon: async () => monDayDu,
+    dsMon: async () => hien,
+    dsTrangMon: async () => monDayDu,
     mon: async (slug) => monDayDu.find((m) => m.slug === slug) ?? null,
     dsDip: async (luc = Date.now()) => xepDip(dipDayDu, luc),
     dip: async (slug) => dipDayDu.find((d) => d.slug === slug) ?? null,
@@ -187,7 +211,7 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
       // Món nhận đặt đứng trước món sắp có, rồi tới thứ tự shop chọn, rồi tới thứ tự trong tệp.
       const hang = (m: MonDayDu) =>
         (m.trangThai === "nhan-dat" ? 0 : 100) + (dau.includes(m.slug) ? dau.indexOf(m.slug) : 50);
-      return monDayDu.filter((m) => m.dip.includes(slug)).sort((a, b) => hang(a) - hang(b));
+      return hien.filter((m) => m.dip.includes(slug)).sort((a, b) => hang(a) - hang(b));
     },
     anh,
     dsMau: () => dsMau,
@@ -207,7 +231,14 @@ export function getKho(nn: NgonNgu): Kho {
   return (daTao[nn] ??= taoKho(duLieuTho(TEP_GOC, nn), nn));
 }
 
-/** Thay vài tệp rồi kiểm lại cả bộ ở cả hai ngôn ngữ, đúng như lúc build. Sai thì ném lỗi. */
+/**
+ * Thay vài tệp rồi kiểm lại cả bộ ở cả hai ngôn ngữ, đúng như lúc build. Sai thì ném lỗi.
+ * Ảnh tải lên từ trang quản trị chưa có thông số, tới lúc build mới cắt, nên ở đây điền số tạm.
+ */
 export function kiemNoiDung(thay: Partial<BoTep>): void {
-  for (const nn of NGON_NGU) taoKho(duLieuTho({ ...TEP_GOC, ...thay }, nn), nn);
+  const t = { ...TEP_GOC, ...thay };
+  const tam = { ma: "tam", rong: 1, cao: 1, co: [1], nen: "#ffffff" };
+  const anhMoi = dsAnhThat(monSuaSchema.parse(t["mon-sua"])).map(({ tep }) => [tep, tam]);
+  const anh = { ...TEP_GOC.anh, ...Object.fromEntries(anhMoi) };
+  for (const nn of NGON_NGU) taoKho(duLieuTho({ ...t, anh }, nn), nn);
 }

@@ -1,5 +1,6 @@
 import { trangChungLenGoogle } from "@/domain/len-google";
 import type { NgonNgu } from "@/domain/ngon-ngu";
+import { conAnhMuon } from "@/domain/mon";
 import { getKho } from "@/data";
 import { LocMon, TheMon } from "@/features/mon";
 import { ThanhTen } from "@/features/thu-chu";
@@ -33,7 +34,9 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
       <JsonLd data={danhSachLd(nhanTruoc, nn)} />
       <DuongDan nn={nn} buoc={buoc} />
       <h1 className="mt-4 lg:mt-8">{chu.mon.dsTieuDe}</h1>
-      <p className="mt-3 max-w-[60ch] text-[1.1rem] text-phu">{chu.mon.dsTa}</p>
+      <p className="mt-3 max-w-[60ch] text-[1.1rem] text-phu">
+        {chu.mon.dsTa} {conAnhMuon(ds) && chu.chung.mauAnhXemThu}
+      </p>
       <ThanhTen ds={getKho(nn).dsMau()} />
       <LocMon
         dip={dip.map((d) => ({ slug: d.slug, ten: d.ten }))}
