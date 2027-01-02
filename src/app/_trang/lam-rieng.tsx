@@ -16,6 +16,7 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
   const kho = getKho(nn);
   const [mon, khoan] = await Promise.all([kho.dsMon(), kho.dieuKhoan()]);
   const t = chuTrangTheo(nn).lamRieng;
+  const coSan = CO_SAN.flatMap((s) => mon.filter((m) => m.slug === s));
   return (
     <KhungDoc nn={nn} buoc={buocTrang("lam-rieng", nn)} tieuDe={t.tieuDe} moDau={t.moDau}>
       <MucDoc de={t.formDe}>
@@ -59,9 +60,11 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
       <MucDoc de={t.khongDe}>
         <YDoc ds={t.khong} />
       </MucDoc>
-      <MucDoc de={t.sanDe}>
-        <DongMon nn={nn} ds={CO_SAN.flatMap((s) => mon.filter((m) => m.slug === s))} />
-      </MucDoc>
+      {coSan.length > 0 && (
+        <MucDoc de={t.sanDe}>
+          <DongMon nn={nn} ds={coSan} />
+        </MucDoc>
+      )}
     </KhungDoc>
   );
 }

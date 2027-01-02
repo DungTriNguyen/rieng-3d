@@ -3,6 +3,9 @@ import type { D1Database, R2Bucket } from "@cloudflare/workers-types";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { getPlatformProxy } from "wrangler";
 import { banDangSchema, KHO_BAN_DANG } from "@/domain/ban-dang";
+import type { MotMonSua } from "@/domain/mon-sua";
+import type { DanhMuc } from "../../quan-tri/chung/api";
+import { maAnh } from "../../quan-tri/chung/ma-anh";
 import { xuLyApi } from "../../quan-tri/may-chu/api";
 import { kiemCua, tuTrangNay } from "../../quan-tri/may-chu/cua";
 import type { Env } from "../../quan-tri/may-chu/env";
@@ -143,6 +146,64 @@ describe("màu còn hàng, giá nhóm, điều khoản", () => {
     expect((await goi("POST", "/api/dua-len-web")).ma).toBe(200);
     const { tep } = banDangSchema.parse(await (await env.KHO.get(KHO_BAN_DANG.tep))?.json());
     expect(tep).toMatchObject({ "mau-het": ["do"], "dieu-khoan": { baoLoiNgay: 10, demo: false } });
+  });
+});
+
+describe("món và ảnh", () => {
+  const monGoc = async (slug = "can-nha-nho") =>
+    ((await goi("GET", "/api/danh-muc")).than as DanhMuc).mon.find((m) => m.slug === slug)!.goc;
+  const luuMon = async (x: Partial<MotMonSua>, slug = "can-nha-nho") => {
+    const { noiDung, lan } = (await goi("GET", "/api/tep/mon-sua")).than;
+    return goi("PUT", "/api/tep/mon-sua", {
+      noiDung: { ...(noiDung as object), [slug]: { ...(await monGoc(slug)), ...x } },
+      lan,
+    });
+  };
+  const guiAnh = async (than: Uint8Array<ArrayBuffer>, ma?: string) => {
+    const duong = `/api/anh/${ma ?? (await maAnh(than.buffer))}`;
+    return { duong, r: await xuLyApi(new Request(GOC + duong, { method: "PUT", body: than }), env) };
+  };
+  const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 1, 2, 3]);
+
+  it("món lấy từ repo lưu lại được ngay, không phải sửa gì cho hợp lệ", async () => {
+    for (const { slug } of ((await goi("GET", "/api/danh-muc")).than as DanhMuc).mon)
+      expect(await luuMon({}, slug)).toMatchObject({ ma: 200 });
+  });
+
+  it("sửa giá và tên thì mục Giá đặt nhóm thấy ngay, giá lẻ thấp hơn giá nhóm thì báo đúng ô", async () => {
+    const { noiDung } = (await goi("GET", "/api/tep/gia-nhom")).than as { noiDung: { gia: object } };
+    const gia = { ...noiDung, gia: { ...noiDung.gia, "can-nha-nho": [110000, null, null, null] } };
+    await goi("PUT", "/api/tep/gia-nhom", { noiDung: gia, lan: 0 });
+    expect(await luuMon({ gia: 100000 })).toMatchObject({ ma: 422, than: { loi: [{ o: "can-nha-nho.gia" }] } });
+    const vi = { ...(await monGoc()).vi, ten: "Nhà mái dốc" };
+    expect((await luuMon({ gia: 115000, vi })).ma).toBe(200);
+    const nhom = ((await goi("GET", "/api/danh-muc")).than as DanhMuc).nhom;
+    expect(nhom).toContainEqual({ slug: "can-nha-nho", ten: "Nhà mái dốc", gia: 115000 });
+    const caoHon = { ...gia, gia: { ...gia.gia, "can-nha-nho": [118000, null, null, null] } };
+    expect(await goi("PUT", "/api/tep/gia-nhom", { noiDung: caoHon, lan: 1 })).toMatchObject({ ma: 422 });
+  });
+
+  it("gửi ảnh rồi xem lại đúng ảnh đó, chỉ nhận JPEG còn nguyên", async () => {
+    const { duong, r } = await guiAnh(jpeg);
+    expect(r.status).toBe(200);
+    const xem = await xuLyApi(new Request(GOC + duong), env);
+    expect(xem.headers.get("content-type")).toBe("image/jpeg");
+    expect(new Uint8Array(await xem.arrayBuffer())).toEqual(jpeg);
+    expect((await guiAnh(new TextEncoder().encode("<svg onload=alert(1)>"))).r.status).toBe(415);
+    expect((await guiAnh(jpeg, "0".repeat(16))).r.status).toBe(400);
+    const nang = new Uint8Array(4 * 1024 * 1024 + 1);
+    nang.set(jpeg);
+    expect((await guiAnh(nang)).r.status).toBe(413);
+    expect((await goi("GET", `/api/anh/${"0".repeat(16)}`)).ma).toBe(404);
+  });
+
+  it("bản đưa lên mà kho thiếu ảnh thì dừng, đủ ảnh thì lên", async () => {
+    const anh = new Uint8Array([...jpeg, 9]);
+    await luuMon({ anh: { cam: [await maAnh(anh.buffer)] } });
+    const thieu = await goi("POST", "/api/dua-len-web");
+    expect(thieu).toMatchObject({ ma: 422, than: { loi: [{ chu: expect.stringContaining("can-nha-nho-cam-1") }] } });
+    await guiAnh(anh);
+    expect((await goi("POST", "/api/dua-len-web")).ma).toBe(200);
   });
 });
 

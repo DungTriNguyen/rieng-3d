@@ -2,7 +2,7 @@
 
 Mọi ảnh chụp đang dùng là **ảnh tạm của người khác**, lấy từ Unsplash theo [Giấy phép Unsplash](https://unsplash.com/license). Trước khi mở bán phải thay bằng ảnh món shop in, vì khách sẽ tin đó là hàng của shop. Danh sách khách thấy nằm ở `src/content/nguon-anh.json`, sửa ảnh thì sửa cả hai nơi.
 
-Mọi tệp trừ `cuon-nhua` có đủ 5 bản màu, tên tệp là `<tên>-<mã màu>`, ví dụ `can-nha-nho-1-cam`. Màu nhuộm trên máy nên web ghi thêm "màu xem thử". Khi có ảnh thật, in và chụp đủ từng màu, đặt đúng tên tệp vào `assets-src/` rồi chạy `npm run anh`, không phải sửa code. Món nào chỉ có một ảnh chung thì bỏ `theoMau` trong `mon.json`.
+Mọi tệp trừ `cuon-nhua` có đủ 5 bản màu, tên tệp là `<tên>-<mã màu>`, ví dụ `can-nha-nho-1-cam`. Màu nhuộm trên máy nên web ghi thêm "màu xem thử". Ảnh chụp thật của món thì tải lên ở trang quản trị, chụp được màu nào tải màu đó, xem `docs/quan-tri.md`. Các ảnh khác (dãy nhà, cuộn nhựa, vân lớp in) thì chụp đủ từng màu, đặt đúng tên tệp vào `assets-src/` rồi chạy `npm run anh`, không phải sửa code.
 
 | Tệp trong `assets-src/` | Dùng ở | Người chụp, ảnh gốc | Đã sửa |
 |---|---|---|---|
@@ -19,4 +19,4 @@ Mọi tệp trừ `cuon-nhua` có đủ 5 bản màu, tên tệp là `<tên>-<m�
 
 Đầu trang chủ khi chụp thật: máy ảnh đặt cố định, chỉ thay một căn nhà. Căn đó nằm lệch chỗ khác thì chỉnh vị trí nhãn tên ở `.day-nha-ten` trong `globals.css`.
 
-Hình của món Tên đứng và Móc khóa tên ghi `loai: "hinh-ve"`, web hiện nhãn "Hình vẽ". Chữ trong hình là phông thật của món. Có ảnh chụp thì thay tệp và đổi `loai` thành `that`.
+Hình của món Tên đứng và Móc khóa tên ghi `loai: "hinh-ve"`, web hiện nhãn "Hình vẽ". Chữ trong hình là phông thật của món. Tải ảnh chụp lên ở trang quản trị thì hình vẽ tự nhường chỗ.

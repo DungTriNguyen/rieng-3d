@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import sharp from "sharp";
 import { DS_TEP_SUA } from "@/domain/tep-sua";
 import type { TrangThai } from "../chung/api";
 
@@ -106,6 +107,70 @@ test("điều khoản: số lẻ gõ dấu phẩy, chốt thì bỏ bản nháp,
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("3 mục đã sửa, khách chưa thấy");
 });
 
+const anhMau = (ten: string, nen: string, rong = 1200) =>
+  sharp({ create: { width: rong, height: rong * 0.8, channels: 3, background: nen } })
+    .jpeg()
+    .toBuffer()
+    .then((buffer) => ({ name: ten, mimeType: "image/jpeg", buffer }));
+
+test("món: tải ảnh theo màu, sửa giá và tên, sai thì mở đúng món có ô sai", async ({ page }) => {
+  await page.goto("/#/mon-sua");
+  await page.getByRole("link", { name: /Móc khóa tên/ }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Móc khóa tên");
+  await expect(page.getByRole("button", { name: "Lưu" })).toBeDisabled();
+  await page.getByLabel("Giá một cái").fill("60k");
+  await page.getByRole("link", { name: "Về danh sách món" }).click();
+  await expect(page.getByRole("link", { name: /Móc khóa tên/ })).toContainText("60.000đ");
+
+  await page.getByRole("link", { name: /Căn nhà nhỏ/ }).click();
+  const cam = page.getByLabel("Thêm ảnh, cam");
+  await cam.setInputFiles(await Promise.all([anhMau("1.jpg", "#ff6a1a"), anhMau("2.jpg", "#e05a10")]));
+  await expect(page.getByRole("img", { name: /màu cam/ })).toHaveCount(2);
+  const dau = await page.getByRole("img", { name: "ảnh 1 màu cam" }).getAttribute("src");
+  await page.getByRole("button", { name: "Lên đầu, ảnh 2 màu cam" }).click();
+  await expect(page.getByRole("img", { name: "ảnh 2 màu cam" })).toHaveAttribute("src", dau!);
+  await page.getByRole("button", { name: "Bỏ ảnh 2 màu cam" }).click();
+  await page
+    .getByLabel("Thêm ảnh, đỏ")
+    .setInputFiles([
+      await anhMau("nho.jpg", "#dd2222", 600),
+      { name: "chu.heic", mimeType: "image/heic", buffer: Buffer.from("khong phai anh") },
+    ]);
+  await expect(page.getByText("nho.jpg: ảnh 600 × 480 hơi nhỏ")).toBeVisible();
+  await expect(page.getByText("chu.heic: máy này không mở được tệp")).toBeVisible();
+
+  await page.getByRole("switch", { name: "Món này đã in thử" }).check();
+  await page.getByLabel("Tên món, tiếng Việt").fill("Nhà mái dốc");
+  const tenEn = page.getByLabel("Tên món, tiếng Anh");
+  await expect(tenEn).toHaveAccessibleDescription(/xem lại câu này/);
+  await tenEn.fill("Pitched roof house");
+  await page.getByLabel("Cần biết trước, tiếng Việt").fill("Để trong nhà\n\nNgắn");
+  await page.getByRole("link", { name: "Về danh sách món" }).click();
+  await page.getByRole("link", { name: /Tên đứng/ }).click();
+  await page.getByRole("button", { name: "Lưu" }).click();
+
+  // Ô sai nằm ở món khác thì mở món đó ra.
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nhà mái dốc");
+  await expect(page.getByLabel("Ngày in thử")).toHaveAccessibleDescription(/Chọn ngày/);
+  const luuY = page.getByLabel("Cần biết trước, tiếng Việt");
+  await expect(luuY).toHaveAccessibleDescription(/^Đoạn 2: Viết ít nhất 8 ký tự/);
+  await expect(page.locator('[aria-invalid="true"]:focus')).toHaveCount(1);
+  await page.getByLabel("Ngày in thử").fill("2027-01-02");
+  await luuY.fill("Để trong nhà\nTránh nắng rọi thẳng");
+  await page.getByRole("button", { name: "Lưu" }).click();
+  await expect(page.getByLabel("Cần biết trước, tiếng Anh")).toHaveAccessibleDescription(/tiếng Anh có 3/);
+  await page.getByLabel("Cần biết trước, tiếng Anh").fill("Keep it indoors\nAway from direct sun");
+  await page.getByRole("button", { name: "Lưu" }).click();
+  await expect(page.locator(".thanh-luu").getByRole("status")).toContainText("Khách chưa thấy");
+
+  await page.reload();
+  await expect(page.getByRole("img", { name: /màu cam/ })).toHaveCount(1);
+  const rong = await page.getByRole("img", { name: /màu cam/ }).evaluate((x: HTMLImageElement) => x.naturalWidth);
+  expect(rong).toBe(1200);
+  await page.goto("/#/gia-nhom");
+  await expect(page.getByRole("group", { name: "Nhà mái dốc" })).toBeVisible();
+});
+
 test("gõ sai thì không lưu, con trỏ nhảy tới đúng ô sai", async ({ page }) => {
   await page.goto("/#/cua-hang");
   const mst = page.getByLabel("Mã số thuế");
@@ -156,13 +221,13 @@ for (const rong of [360, 1440])
   test(`dùng được ở màn hình ${rong} px, đạt chuẩn tiếp cận`, async ({ page }) => {
     await page.setViewportSize({ width: rong, height: 800 });
     await giaTrangThai(page, { daSua: ["cua-hang"] });
-    for (const duong of ["/", ...DS_TEP_SUA.map((t) => `/#/${t}`)]) {
+    for (const duong of ["/", ...DS_TEP_SUA.map((t) => `/#/${t}`), "/#/mon-sua/can-nha-nho"]) {
       await page.goto(duong);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       const nho = await page
-        .locator("a, button, input")
+        .locator("a, button, input, textarea")
         .evaluateAll((ds) =>
           ds.filter((x) => (x.closest("label") ?? x).getBoundingClientRect().height < 44).map((x) => x.textContent),
         );

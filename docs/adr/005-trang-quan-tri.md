@@ -29,6 +29,13 @@
 10. **Màu hết thì ẩn khỏi mọi chỗ chọn, nhưng web vẫn giữ ảnh và mã màu của nó.** Link xem lại là bằng chứng khách đã đặt gì, nên phải hiện đúng màu cũ kèm câu báo tạm hết.
 11. **Ô gõ sai thì gửi nguyên chữ lên máy chủ** để bị từ chối ở đúng ô đó. Trình duyệt không tự đoán, không lặng lẽ biến thành ô trống.
 
+### Bổ sung ngày 02/01/2027, khi làm phần món và ảnh
+
+12. **Món sửa từ trang quản trị nằm ở tệp riêng `mon-sua.json`, chép đè lên `mon.json` lúc đọc.** Món nào chủ shop đã lưu thì giá, chữ hai ngôn ngữ, số ngày, trạng thái, ảnh của món đó lấy trọn ở đây; món chưa đụng tới vẫn lấy trong repo. Vùng khắc, mã món, địa chỉ, giấy phép không cho sửa từ trang này, vì gắn với mẫu in và code. Nhờ tách riêng, thêm món mới hay sửa vùng khắc trong repo không bị bản đã đưa lên che mất.
+13. **Ảnh gốc ở R2, tên theo nội dung ảnh, không bao giờ xóa.** Trình duyệt thu ảnh về cạnh dài 1800 px và vẽ lại thành JPEG trước khi gửi, nên vị trí chụp ghi trong ảnh không lên mạng. Lúc build, `scripts/lay-noi-dung.ts` tải ảnh về rồi cắt đủ cỡ AVIF và WebP như ảnh trong repo. Ảnh đã cắt giữ trong `.next/cache`, là thư mục [Cloudflare Builds giữ lại giữa các lần build](https://developers.cloudflare.com/workers/ci-cd/builds/build-caching/), nên lần sau không cắt lại. Không dùng Cloudflare Images vì thêm một dịch vụ phải trả tiền khi vượt mức.
+14. **Ảnh gắn theo màu nhựa, không bắt đủ màu.** Món mẫu: màu có ảnh thật thì dùng ảnh thật, màu chưa có vẫn dùng ảnh minh họa và ghi nhãn. Món đã in thử: bỏ hết ảnh minh họa, màu chưa chụp thì hiện ảnh của màu gần nhất và ghi rõ “Ảnh chụp màu cam”.
+15. **Ẩn món thì bỏ khỏi mọi danh sách và khỏi Google, nhưng trang của món vẫn mở được**, ghi là đang tạm ngưng. Link khách đã lưu hoặc đã gửi không bị hỏng.
+
 ## Đã cân nhắc
 
 | Cách | Vì sao không chọn |

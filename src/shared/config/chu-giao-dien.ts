@@ -23,7 +23,11 @@ export const chuVi = {
     anhTam: "Ảnh minh họa",
     /** Nối sau nhãn ảnh, cho ảnh nhuộm màu trên máy. */
     mauXemThu: "màu xem thử",
+    /** Nối sau lời đầu của kệ món, khi còn món chưa có ảnh thật. */
+    mauAnhXemThu: "Màu trên ảnh là màu xem thử.",
     anhTacGia: "Ảnh tác giả",
+    /** Ảnh chụp thật, nhưng khác màu món khách đang chọn. */
+    anhMau: (mau: string) => `Ảnh chụp màu ${mau}`,
     sapCo: "Sắp có",
     giaDuKien: "Giá dự kiến",
     lamTrong: (ngay: string) => `Làm ${ngay}`,
@@ -80,7 +84,7 @@ export const chuVi = {
   },
   mon: {
     dsTieuDe: "Tất cả món",
-    dsTa: "Món nào cũng làm theo tên bạn gửi. Mở món ra, gõ tên là thấy kiểu chữ. Màu trên ảnh là màu xem thử.",
+    dsTa: "Món nào cũng làm theo tên bạn gửi. Mở món ra, gõ tên là thấy kiểu chữ.",
     loc: "Lọc theo nhóm",
     xep: "Xếp",
     xepTheo: { goiY: "Shop gợi ý", re: "Giá thấp trước", nhanh: "Làm nhanh trước" },
@@ -127,6 +131,8 @@ export const chuVi = {
     monMauVe: "Hình ở trên là hình vẽ phẳng để bạn thấy dáng món, chưa phải ảnh chụp. Shop sẽ thay bằng ảnh món thật.",
     monMauAnh: "Ảnh ở trên là ảnh minh họa của người khác, chưa phải món shop in. Shop sẽ thay bằng ảnh chụp món thật.",
     chuaNhan: "Mẫu này đang in thử, chưa nhận đặt.",
+    tamNgung: "Món này đang tạm ngưng, chưa nhận đặt.",
+    tamNgungGon: "Tạm ngưng",
   },
   ghiCong: {
     mauGoc: "Mẫu gốc",

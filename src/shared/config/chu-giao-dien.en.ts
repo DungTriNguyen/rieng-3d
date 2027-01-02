@@ -20,7 +20,9 @@ export const chuEn: Chu = {
     hinhVe: "Drawing",
     anhTam: "Illustration",
     mauXemThu: "preview colour",
+    mauAnhXemThu: "Colours in the photos are previews.",
     anhTacGia: "Designer's photo",
+    anhMau: (mau) => `Photo shows ${mau}`,
     sapCo: "Coming soon",
     giaDuKien: "Expected price",
     lamTrong: (ngay) => `Made in ${ngay}`,
@@ -80,7 +82,7 @@ export const chuEn: Chu = {
   },
   mon: {
     dsTieuDe: "All items",
-    dsTa: "Every item is made with the name you send. Open one, type, and see the lettering. Colours in the photos are previews.",
+    dsTa: "Every item is made with the name you send. Open one, type, and see the lettering.",
     loc: "Filter by group",
     xep: "Sort",
     xepTheo: { goiY: "Our picks", re: "Lowest price first", nhanh: "Fastest first" },
@@ -129,6 +131,8 @@ export const chuEn: Chu = {
     monMauAnh:
       "The photos above are illustrations by other people, not our own prints. We will replace them with photos of the real item.",
     chuaNhan: "Still in test printing, not open for orders yet.",
+    tamNgung: "This item is paused, we are not taking orders for it right now.",
+    tamNgungGon: "Paused",
   },
   ghiCong: {
     mauGoc: "Original design",

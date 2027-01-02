@@ -26,18 +26,18 @@ export function BanXem({ mon: goc, dsMau, anh }: { mon: MonGon; dsMau: MauNhua[]
   const baoLoi = baoLoiChu(useVuaMon(chon.chu, mon.khac), loi.mon);
   const [baoTin, datBaoTin] = useState("");
   const mau = mon.mau.find((m) => m.id === chon.mau) ?? mon.mau[0]!;
-  const sapCo = mon.trangThai === "sap-co";
+  const nhan = mon.trangThai === "nhan-dat";
   const dong: [string, string][] = [
     [loi.mon.kieu, loi.kieuKhac[chon.kieu].ten],
     [loi.mon.mau, mau.ten],
     [loi.mon.soLuong, String(chon.soLuong)],
-    [sapCo ? loi.chung.giaDuKien : loi.mon.tamTinh, ghiGia(tamTinh(mon, chon), mon.giaTu, nn)],
+    [mon.trangThai === "sap-co" ? loi.chung.giaDuKien : loi.mon.tamTinh, ghiGia(tamTinh(mon, chon), mon.giaTu, nn)],
     [loi.mon.maDoi, maDoiChieu(mon.ma, chon)],
   ];
 
   // Link do người khác gửi hoặc sửa tay được, nên chữ ở đây vẫn phải xét như ở trang món.
   const gui = async () => {
-    if (sapCo) return moNhanTin(soanTinHoi(mon, nn));
+    if (!nhan) return moNhanTin(soanTinHoi(mon, nn));
     if (await xetTruocKhiGui(chon.chu, mon.khac)) return;
     moNhanTin(soanTinDat(mon, mau.ten, chon, location.origin + duongTheo(nn, linkXem(mon.slug, chon)), nn));
   };
@@ -55,6 +55,7 @@ export function BanXem({ mon: goc, dsMau, anh }: { mon: MonGon; dsMau: MauNhua[]
         <p role="status" className={baoLoi ? "" : "sr-only"}>
           {baoLoi && `${baoLoi} ${loi.xem.suaTruoc}`}
         </p>
+        {mon.trangThai === "an" && <p>{loi.mon.tamNgung}</p>}
         {mon.mauHet.includes(mau) && <p>{loi.mon.dangHet(mau.ten.toLowerCase())}</p>}
         <dl className="so-lieu">
           {dong.map(([t, d]) => (
@@ -67,7 +68,7 @@ export function BanXem({ mon: goc, dsMau, anh }: { mon: MonGon; dsMau: MauNhua[]
         <div className="grid gap-3 sm:grid-cols-2">
           {!baoLoi && (
             <button type="button" className="nut nut-son sm:col-span-2" onClick={() => void gui()}>
-              {sapCo ? loi.mon.baoKhiCo : loi.mon.dat}
+              {nhan ? loi.mon.dat : loi.mon.baoKhiCo}
             </button>
           )}
           <LienKet

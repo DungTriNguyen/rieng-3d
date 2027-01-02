@@ -1,5 +1,6 @@
 import type { TepSua } from "@/domain/tep-sua";
 import type { Kenh } from "@/domain/kenh";
+import type { TrangThaiMon } from "@/domain/mon";
 import type { TinhTrang } from "../chung/tinh-trang";
 import type { O } from "./dieu-khoan";
 
@@ -46,6 +47,10 @@ export function chuTinhTrang(t: TinhTrang): KhoiTinhTrang {
 }
 
 export const CHU_MUC: Record<TepSua, { de: string; chu: string }> = {
+  "mon-sua": {
+    de: "Món và ảnh",
+    chu: "Ảnh chụp theo màu, giá, số ngày, chữ tiếng Việt và tiếng Anh, ẩn hoặc hiện món",
+  },
   "mau-het": { de: "Màu nhựa còn hàng", chu: "Cuộn nào hết thì tắt đi, web ẩn màu đó" },
   "gia-nhom": { de: "Giá đặt nhóm", chu: "Giá một cái khi đặt từ 10, 30, 50, 100 cái" },
   "dieu-khoan": { de: "Điều khoản", chu: "Tiền cọc, số lần sửa hình, ngày giao, hạn báo lỗi, sai số" },
@@ -68,6 +73,7 @@ export const chuChung = {
   chuaLuu: "Có chỗ sửa chưa lưu",
   coLoi: "Có ô chưa đúng, xem dòng chữ đỏ.",
   moThu: "Mở thử",
+  doan: (so: number, chu: string) => `Đoạn ${so}: ${chu}`,
   matMang: "Không gọi được máy chủ. Kiểm tra mạng rồi thử lại, chữ bạn vừa gõ vẫn còn.",
   hetPhien:
     "Hết phiên đăng nhập. Mở trang quản trị ở thẻ mới để đăng nhập lại, rồi quay về đây bấm lại. Chữ bạn vừa gõ vẫn còn.",
@@ -91,6 +97,80 @@ export const chuCuaHang = {
   ten: { nhan: "Tên người bán hoặc hộ kinh doanh", goiY: "Ghi đúng như trên giấy đăng ký, nếu có" },
   diaChi: { nhan: "Địa chỉ", goiY: "Số nhà, phường xã, tỉnh thành" },
   maSoThue: { nhan: "Mã số thuế", goiY: "10 số, 12 số, hoặc 10 số kèm 3 số chi nhánh" },
+} as const;
+
+export const chuMonSua = {
+  veDau: "Về danh sách món",
+  trangThai: {
+    "nhan-dat": { ten: "Đang nhận đặt", chu: "Khách xem và nhắn đặt được" },
+    "sap-co": { ten: "Sắp có", chu: "Khách xem được, chưa đặt được, giá ghi là dự kiến" },
+    an: {
+      ten: "Đang ẩn",
+      chu: "Không có trong danh sách nào. Ai còn giữ link thì vẫn mở được, trang ghi là tạm ngưng",
+    },
+  } satisfies Record<TrangThaiMon, { ten: string; chu: string }>,
+  coAnh: (so: number, tong: number) => (so ? `${so} trên ${tong} màu có ảnh chụp` : "Chưa có ảnh chụp"),
+  bay: {
+    de: "Bày trên web",
+    chu: "Nhóm món nào còn dưới 3 món nhận đặt thì trang nhóm đó tự ẩn.",
+  },
+  anh: {
+    de: "Ảnh chụp món",
+    chu: "Khách chọn màu nào thì web hiện ảnh màu đó. Chụp ngang, nền sáng, món nằm giữa và chừa khoảng trống quanh món, vì có chỗ web cắt ảnh thành hình vuông. Chọn được nhiều ảnh một lúc.",
+    chuaCo: "Chưa có ảnh",
+    so: (so: number) => `${so} ảnh`,
+    dangTai: (so: number) => `Đang tải ${so} ảnh`,
+    them: "Thêm ảnh",
+    chinh: "Ảnh chính",
+    lenDau: "Lên đầu",
+    bo: "Bỏ",
+    ta: (so: number, mau: string) => `ảnh ${so} màu ${mau}`,
+  },
+  khongDoc: (tep: string) => `${tep}: máy này không mở được tệp. Lưu ảnh thành JPG rồi chọn lại.`,
+  anhNho: (tep: string, rong: number, cao: number, can: number) =>
+    `${tep}: ảnh ${rong} × ${cao} hơi nhỏ, lên web sẽ nhòe. Cần cạnh ngắn từ ${can} điểm ảnh.`,
+  that: {
+    nhan: "Món này đã in thử",
+    chu: "Bật lên thì web bỏ hết ảnh minh họa, thôi ghi giá dự kiến, và cho món này lên Google. Cần ít nhất một ảnh chụp. Màu chưa chụp thì web hiện ảnh màu gần nhất và ghi rõ đó là ảnh màu nào.",
+    ngay: "Ngày in thử",
+    ngayGoiY: "Chỉ để shop nhớ, web không hiện",
+  },
+  gia: {
+    de: "Giá và số ngày làm",
+    le: "Giá một cái",
+    leGoiY: "Gõ như 45.000 hoặc 45k",
+    leTu: "Web ghi chữ “từ” trước giá, vì giá đổi theo độ dài tên",
+    cong: { chim: "Thêm khi khắc chìm", noi: "Thêm khi khắc nổi", "dung-khoi": "Thêm khi dựng khối" },
+    congGoiY: "Để trống là không cộng",
+    nhanhNhat: "Làm nhanh nhất",
+    lauNhat: "Làm lâu nhất",
+    ngay: "ngày",
+  },
+  chu: {
+    de: "Chữ trên web",
+    chu: "Mỗi ô tiếng Việt có ô tiếng Anh đi kèm. Sửa câu tiếng Việt thì xem lại câu tiếng Anh.",
+    vi: "tiếng Việt",
+    en: "tiếng Anh",
+    xemLaiEn: "Câu tiếng Việt vừa đổi, xem lại câu này.",
+    nhieuDoan: "Xuống dòng là sang đoạn mới",
+    o: {
+      ten: "Tên món",
+      cauTa: "Câu tả ngắn dưới tên",
+      moTa: "Mô tả",
+      kichThuoc: "Kích thước",
+      nhua: "Loại nhựa",
+      deLamGi: "Để làm gì",
+      cachLam: "Làm ra sao",
+      luuY: "Cần biết trước",
+      "seo.tieuDe": "Tiêu đề",
+      "seo.moTa": "Mô tả",
+    },
+  },
+  google: {
+    de: "Khi hiện trên Google",
+    chu: "Hai câu này hiện ở kết quả tìm kiếm và khi gửi link qua Zalo, Facebook.",
+    dem: (so: number, [it, nhieu]: readonly [number, number]) => `${so} ký tự, cần từ ${it} đến ${nhieu}`,
+  },
 } as const;
 
 export const chuMauHet = {

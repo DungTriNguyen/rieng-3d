@@ -17,7 +17,7 @@ export const chuTrangVi = {
     anhGan: "Nhìn gần một căn nhà in 3D màu {mau}, thấy rõ vân lớp trên tường và mái",
     ta: "Đồ in 3D theo yêu cầu, làm từng món một. Gõ tên, chọn màu ở thanh dưới, món nhận về cũng vậy.",
     keDe: "Cả kệ, một màu của bạn",
-    keTa: "Đổi màu ở thanh dưới, các món đổi theo. Màu trên ảnh là màu xem thử.",
+    keTa: "Đổi màu ở thanh dưới, các món đổi theo.",
     xemCa: (n: number) => `Xem cả ${n} món`,
     nhomDe: "Mỗi người một tên",
     nhomTa: "Móc khóa cho đội, cho quán, cho nhóm bạn. Dán danh sách vào là thấy đủ từng cái.",
@@ -115,6 +115,7 @@ export const chuTrangVi = {
       "Mỗi món in bằng một màu nhựa, màu nằm trong nhựa chứ không sơn lên. Chọn màu ở đây thì cả web đổi theo, mở món nào cũng thấy màu đó.",
     mauDe: (n: number) => `${n} màu nhựa`,
     mauTa: "Ảnh minh họa, màu nhuộm trên máy để xem thử. Nhựa thật chênh nhẹ, trắng và đen dễ lệch nhất.",
+    mauTaThat: "Ảnh chụp món shop đã in. Lên màn hình màu vẫn chênh nhẹ so với nhựa thật, trắng và đen dễ lệch nhất.",
     loaiDe: "PLA hay PETG",
     loai: [
       "PLA là nhựa cứng, làm từ tinh bột thực vật, giữ nét chữ rõ. Đồ để bàn, để kệ hợp với nhựa này.",

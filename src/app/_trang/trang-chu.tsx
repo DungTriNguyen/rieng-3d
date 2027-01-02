@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { trangChungLenGoogle } from "@/domain/len-google";
-import type { AnhDayDu } from "@/domain/mon";
+import { coLoaiAnh, conAnhMuon, type AnhDayDu } from "@/domain/mon";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import { getKho } from "@/data";
 import { ThongBaoDip } from "@/features/chu-de";
@@ -34,21 +34,24 @@ const LIEN = "inline-flex min-h-11 items-center font-semibold underline underlin
 
 export async function Trang({ nn }: { nn: NgonNgu }) {
   const kho = getKho(nn);
-  const [ds, dip, hoi, { lienHe }] = await Promise.all([kho.dsMon(), kho.dsDip(), kho.hoiDap(), kho.cuaHang()]);
-  const chu = chuTheo(nn);
-  const t = chuTrangTheo(nn).trangChu;
-  const dsMau = kho.dsMau();
-  const theoSlug = (slug: string) => {
-    const m = ds.find((x) => x.slug === slug);
+  /** Tìm cả món đang ẩn, vì vài phần của trang vẽ theo vùng chữ của món đó. */
+  const theoSlug = async (slug: string) => {
+    const m = await kho.mon(slug);
     if (!m) throw new Error(`Trang chủ cần món ${slug}`);
     return m;
   };
-  const nha = theoSlug("can-nha-nho");
-  const moc = theoSlug("moc-khoa-ten");
-  const tenDung = theoSlug("ten-dung");
+  const [ds, dip, hoi, { lienHe }] = await Promise.all([kho.dsMon(), kho.dsDip(), kho.hoiDap(), kho.cuaHang()]);
+  const nha = await theoSlug("can-nha-nho");
+  const moc = await theoSlug("moc-khoa-ten");
+  const tenDung = await theoSlug("ten-dung");
+  const chu = chuTheo(nn);
+  const t = chuTrangTheo(nn).trangChu;
+  const dsMau = kho.dsMau();
   const tam = (tep: string, ta: string, viTri = "50% 50%") => kho.anh({ tep, ta, viTri, loai: "tam", theoMau: true });
   // Ô lớn đầu kệ là căn nhà, ô nằm ngang cuối kệ là móc khóa vì ảnh đó cắt ngang vẫn đủ hình.
-  const ke = [nha, ...ds.filter((m) => m !== nha && m !== moc), moc];
+  const ke = [nha, ...ds.filter((m) => m !== nha && m !== moc), moc].filter((m) => ds.includes(m));
+  // Căn nhà chưa có ảnh thật thì ô lớn dùng ảnh minh họa chụp dọc, hợp khung hơn ảnh đầu của món.
+  const anhLon = ke[0] === nha && !coLoaiAnh(nha.anh, ["that"]) ? tam("nha-tren-tay", t.anhTay, "50% 72%") : undefined;
 
   return (
     <div className="trang-chu">
@@ -67,25 +70,29 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-12 gap-y-3 lg:mb-12">
           <div>
             <h2>{t.keDe}</h2>
-            <p className="mt-4 max-w-[44ch] text-[1.08rem] text-phu">{t.keTa}</p>
+            <p className="mt-4 max-w-[44ch] text-[1.08rem] text-phu">
+              {t.keTa} {conAnhMuon(ds) && chu.chung.mauAnhXemThu}
+            </p>
           </div>
           <LienKet href="/mon" className={LIEN}>
             {t.xemCa(ds.length)}
           </LienKet>
         </div>
-        <KeMon ds={ke} nn={nn} anhLon={tam("nha-tren-tay", t.anhTay, "50% 72%")} />
+        <KeMon ds={ke} nn={nn} anhLon={anhLon} />
       </section>
 
-      <section className="bg-o bien doan">
-        <div className="mb-8 grid items-end gap-x-[5vw] gap-y-4 lg:mb-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]">
-          <h2 className="max-w-[12ch]">{t.chuDe}</h2>
-          <p className="max-w-[46ch] text-phu">{t.chuTa}</p>
-        </div>
-        <TenMauKhach khac={tenDung.khac} ds={dsMau} />
-        <LienKet href="/mon/ten-dung" className="nut nut-son mt-4 w-full sm:w-auto">
-          {t.chuNut}
-        </LienKet>
-      </section>
+      {ds.includes(tenDung) && (
+        <section className="bg-o bien doan">
+          <div className="mb-8 grid items-end gap-x-[5vw] gap-y-4 lg:mb-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]">
+            <h2 className="max-w-[12ch]">{t.chuDe}</h2>
+            <p className="max-w-[46ch] text-phu">{t.chuTa}</p>
+          </div>
+          <TenMauKhach khac={tenDung.khac} ds={dsMau} />
+          <LienKet href="/mon/ten-dung" className="nut nut-son mt-4 w-full sm:w-auto">
+            {t.chuNut}
+          </LienKet>
+        </section>
+      )}
 
       <section className="bien doan">
         <h2>{t.nhomDe}</h2>

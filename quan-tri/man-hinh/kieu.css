@@ -91,13 +91,20 @@
     background: var(--chu);
     color: var(--nen);
   }
+  .nut-vien {
+    border: 2px solid var(--chu);
+  }
+  label.nut:focus-within {
+    outline: 2px solid var(--vien-focus);
+    outline-offset: 3px;
+  }
   .o-nhap {
     display: flex;
     align-items: center;
     border-width: 2px;
     background: var(--o);
   }
-  .o-nhap input {
+  .o-nhap :is(input, textarea) {
     /* Không thì ô tự đòi rộng chừng 20 chữ, làm tràn màn hình hẹp */
     width: 0;
     min-height: 48px;
@@ -106,6 +113,12 @@
     font-size: 1.0625rem;
     font-variant-numeric: tabular-nums;
     outline: none;
+  }
+  .o-nhap textarea {
+    padding-block: 10px;
+    line-height: 1.5;
+    resize: vertical;
+    field-sizing: content;
   }
   .o-nhap:focus-within {
     outline: 2px solid var(--vien-focus);
@@ -137,6 +150,12 @@
   .gat:checked::before {
     translate: 24px;
     background: var(--nen);
+  }
+  .nut-tron {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    accent-color: var(--chu);
   }
   @media (prefers-reduced-motion: reduce) {
     .gat::before {

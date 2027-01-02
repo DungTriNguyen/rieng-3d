@@ -1,10 +1,11 @@
 import { trangCamKetLenGoogle, trangChungLenGoogle } from "@/domain/len-google";
+import type { MonDayDu } from "@/domain/mon";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import { chuTheo } from "@/shared/config/chu-theo";
 import { chuTrangTin, trangThongTin, type TrangThongTin } from "@/shared/config/trang-thong-tin";
 import { pageMetadata } from "./seo";
 
-type Kho = { dsMon(): Promise<{ demo: boolean }[]>; dieuKhoan(): Promise<{ demo: boolean }> };
+type Kho = { dsMon(): Promise<Pick<MonDayDu, "demo" | "trangThai">[]>; dieuKhoan(): Promise<{ demo: boolean }> };
 
 /** Thẻ robots của trang và sitemap cùng hỏi hàm này. */
 export async function trangLenGoogle(trang: TrangThongTin, kho: Kho): Promise<boolean> {

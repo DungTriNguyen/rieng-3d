@@ -4,9 +4,10 @@ import { TheMon } from "./the-mon";
 
 /**
  * Kệ món trang chủ, các ô ghép sát nhau: món đầu một ô lớn, món cuối nằm ngang khi cần lấp cho kín hàng.
+ * anhLon: ảnh riêng cho ô lớn, không có thì dùng ảnh đầu của món.
  * Điện thoại hai cột, máy tính bốn cột.
  */
-export function KeMon({ ds, nn, anhLon }: { ds: MonDayDu[]; nn: NgonNgu; anhLon: AnhDayDu }) {
+export function KeMon({ ds, nn, anhLon }: { ds: MonDayDu[]; nn: NgonNgu; anhLon?: AnhDayDu }) {
   const cuoi = ds.length - 1;
   const ngangMt = cuoi % 4 === 3;
   const ngangDt = cuoi % 2 === 1;

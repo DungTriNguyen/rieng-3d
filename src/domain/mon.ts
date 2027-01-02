@@ -21,21 +21,51 @@ export type PhongKhac = (typeof PHONG_KHAC)[number];
  * tac-gia: ảnh bản in của người vẽ mẫu, tên trong ảnh chỉ là ví dụ. tam: ảnh minh họa.
  * Hai loại sau là ảnh của người khác, chỉ dùng cho món demo.
  */
-export const anhSchema = z.object({
+const motAnhSchema = z.object({
   tep: z.string().min(1),
   /** {mau} trong lời tả được thay bằng tên màu của ảnh. */
   ta: z.string().min(12, "Lời tả ảnh quá ngắn"),
-  /** Ảnh chụp đủ từng màu nhựa, tệp tên là <tep>-<mã màu>. Web hiện ảnh đúng màu khách chọn. */
-  theoMau: z.boolean().optional(),
   loai: z.enum(["that", "xem-thu", "hinh-ve", "tac-gia", "tam"]),
+});
+export const anhSchema = motAnhSchema.extend({
+  /**
+   * Web hiện ảnh đúng màu khách chọn. true: đủ mọi màu, tệp tên là <tep>-<mã màu>.
+   * Ghi từng màu một thì được thiếu màu, và mỗi màu có thể là một loại ảnh khác nhau.
+   */
+  theoMau: z.union([z.boolean(), z.record(slugSchema, motAnhSchema)]).optional(),
   viTri: z.string().optional(),
 });
+export type MotAnh = z.infer<typeof motAnhSchema>;
 export type AnhMon = z.infer<typeof anhSchema>;
+export type LoaiAnh = AnhMon["loai"];
 
-export const seoSchema = z.object({
-  tieuDe: z.string().min(10).max(70),
-  moTa: z.string().min(60).max(170),
+/** Đoạn chữ dài từ it tới nhieu ký tự. Câu báo lỗi hiện thẳng cho chủ shop ở trang quản trị. */
+const chu = (it: number, nhieu?: number) => {
+  const bao = nhieu ? `Viết từ ${it} đến ${nhieu} ký tự` : `Viết ít nhất ${it} ký tự`;
+  const x = z.string(bao).trim().min(it, bao);
+  return nhieu ? x.max(nhieu, bao) : x;
+};
+const dsChu = (it: number) => z.array(chu(it)).min(1, "Cần ít nhất một đoạn");
+
+export const seoSchema = z.object({ tieuDe: chu(10, 70), moTa: chu(60, 170) });
+
+/** Phần chữ của một món, mỗi ngôn ngữ một bản. */
+export const chuMonSchema = z.object({
+  ten: chu(2, 40),
+  cauTa: chu(20),
+  moTa: dsChu(40),
+  deLamGi: chu(20),
+  cachLam: chu(20),
+  luuY: dsChu(8),
+  kichThuoc: chu(4),
+  nhua: chu(3),
+  seo: seoSchema,
 });
+export type ChuMon = z.infer<typeof chuMonSchema>;
+
+/** an: không có trong danh sách nào, nhưng trang của món vẫn mở được cho người đã có link. */
+export const TRANG_THAI_MON = ["nhan-dat", "sap-co", "an"] as const;
+export type TrangThaiMon = (typeof TRANG_THAI_MON)[number];
 
 /** Chỉ ba giấy phép này cho in bán và cho sửa mẫu, nên mới khắc thêm tên được (ADR-003). */
 export const GIAY_PHEP = ["CC0", "CC BY 4.0", "CC BY-SA 4.0"] as const;
@@ -65,24 +95,16 @@ export const monSchema = z
   .object({
     slug: slugSchema,
     ma: z.string().regex(/^P6-\d{2,3}$/, "Mã món có dạng P6-01"),
-    ten: z.string().min(2),
-    cauTa: z.string().min(20),
-    moTa: z.array(z.string().min(40)).min(1),
-    deLamGi: z.string().min(20),
-    cachLam: z.string().min(20),
-    luuY: z.array(z.string().min(8)).min(1),
-    seo: seoSchema,
+    ...chuMonSchema.shape,
     slugCu: z.array(slugSchema).default([]),
     capNhat: ngaySchema,
     /** Nhóm món thuộc về. Để trống được, món vẫn có ở trang tất cả món. */
     dip: z.array(slugSchema).default([]),
-    trangThai: z.enum(["nhan-dat", "sap-co"]),
+    trangThai: z.enum(TRANG_THAI_MON),
     gia: z.number().int().positive(),
     giaTu: z.boolean().default(false),
     kieu: z.array(z.object({ id: z.enum(KIEU_KHAC), cong: z.number().int().nonnegative().default(0) })).min(1),
     mau: z.array(slugSchema).min(1),
-    kichThuoc: z.string().min(4),
-    nhua: z.string().min(3),
     soNgay: z.tuple([z.number().int().positive(), z.number().int().positive()]),
     /**
      * Vùng khắc tính bằng mm. phong ghi theo thứ tự ưu tiên: chữ quá dài cho phông đầu thì thử phông sau.
@@ -178,10 +200,19 @@ export type ThongSoAnh = z.infer<typeof thongSoAnhSchema>;
 /** Ảnh sẵn sàng để hiện: lời tả đi kèm thông số. */
 type AnhMotMau = Pick<AnhMon, "tep" | "ta" | "loai" | "viTri"> & ThongSoAnh;
 /**
- * Ảnh có nhiều màu thì phần chính là ảnh màu của shop, theoMau là đủ các màu.
  * cho: những màu khách chọn mà ảnh này đứng ra hiện, gồm cả màu món không có nhưng gần với nó nhất.
+ * lech: những màu trong cho mà món sẽ in ra khác màu trên ảnh, vì màu đó chưa có ảnh. Phải nói rõ với khách.
  */
-export type AnhDayDu = AnhMotMau & { theoMau?: (AnhMotMau & { mau: string; cho: string[] })[] };
+export type AnhTheoMau = AnhMotMau & { mau: string; tenMau: string; cho: string[]; lech: string[] };
+/** Ảnh có nhiều màu thì phần chính là ảnh màu của shop, theoMau là các màu có ảnh. */
+export type AnhDayDu = AnhMotMau & { theoMau?: AnhTheoMau[] };
+
+/** Món có dùng loại ảnh này ở màu nào không. */
+export const coLoaiAnh = (ds: readonly AnhDayDu[], loai: readonly LoaiAnh[]): boolean =>
+  ds.some((a) => (a.theoMau ?? [a]).some((x) => loai.includes(x.loai)));
+/** Còn món nào đang dùng ảnh không phải ảnh chụp món thật, lúc đó trang phải nói màu trên ảnh là màu xem thử. */
+export const conAnhMuon = (mon: readonly { anh: readonly AnhDayDu[] }[]): boolean =>
+  mon.some((m) => coLoaiAnh(m.anh, ["tam", "hinh-ve", "xem-thu", "tac-gia"]));
 
 export type MonDayDu = Omit<Mon, "mau" | "anh"> & {
   /** Các màu khách chọn được, tức là còn nhựa. */

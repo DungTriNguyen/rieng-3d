@@ -31,13 +31,13 @@ type Props = {
 };
 
 /**
- * Ảnh có đủ màu nhựa thì đặt sẵn mọi màu trong HTML, CSS hiện đúng một ảnh theo màu khách chọn, ảnh khác không tải.
+ * Ảnh có nhiều màu nhựa thì đặt sẵn mọi màu trong HTML, CSS hiện đúng một ảnh theo màu khách chọn, ảnh khác không tải.
  * Các ảnh chồng lên nhau lúc đổi màu, nên className phải đặt ảnh absolute trong khung.
  */
 export function Anh({ mau, ...con }: Props) {
   const { theoMau } = con.anh;
   if (!theoMau) return <MotAnh {...con} />;
-  const rieng = mau && theoMau.find((a) => a.mau === mau);
+  const rieng = mau && theoMau.find((a) => a.cho.includes(mau));
   if (rieng) return <MotAnh {...con} anh={rieng} />;
   return (
     <span className="anh-mau contents">

@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { dipLenGoogle, monLenGoogle, trangCamKetLenGoogle, trangChungLenGoogle } from "@/domain/len-google";
+import type { AnhDayDu } from "@/domain/mon";
 import { MAC_DINH, NGON_NGU } from "@/domain/ngon-ngu";
 import { getKho } from "@/data";
 import { DS_TRANG, trangThongTin } from "@/shared/config/trang-thong-tin";
-import { cacBan, diaChi } from "@/shared/lib/seo";
+import { cacBan, choLenGoogle, diaChi } from "@/shared/lib/seo";
 import { trangLenGoogle } from "@/shared/lib/seo-trang";
 import { duongDanAnh } from "@/shared/ui/anh";
 
@@ -14,6 +15,8 @@ type Muc = { duong: string; lastModified?: string; images?: string[] };
  * Ngày cập nhật là ngày sửa thật ghi trong dữ liệu, không phải ngày build.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Bản thử chặn Google ở mọi trang thì sitemap cũng phải trống.
+  if (!choLenGoogle) return [];
   const kho = getKho(MAC_DINH);
   const [mon, dip, chinhSach, khoan] = await Promise.all([
     kho.dsMon(),
@@ -34,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...that.map((m) => ({
       duong: `/mon/${m.slug}`,
       lastModified: m.capNhat,
-      images: m.anh.map((a) => diaChi(duongDanAnh(a, 1200))),
+      images: m.anh.flatMap<AnhDayDu>((a) => a.theoMau ?? [a]).map((a) => diaChi(duongDanAnh(a, 1200))),
     })),
     ...dipThat.map((d) => ({ duong: `/chu-de/${d.slug}`, lastModified: d.capNhat })),
     ...trang.filter((t) => t.len).map(({ d }) => ({ duong: `/${d}`, lastModified: trangThongTin[d].capNhat })),

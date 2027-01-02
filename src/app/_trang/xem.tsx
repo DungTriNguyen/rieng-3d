@@ -8,7 +8,7 @@ import { BoAnh } from "@/shared/ui/bo-anh";
 
 /** Link thiết kế. Tên khách đọc ở trình duyệt nên trang vẫn dựng sẵn được. Không ép force-static. */
 /** Địa chỉ giống nhau ở mọi ngôn ngữ. */
-export const thamSo = async () => (await getKho(MAC_DINH).dsMon()).map(({ slug }) => ({ slug }));
+export const thamSo = async () => (await getKho(MAC_DINH).dsTrangMon()).map(({ slug }) => ({ slug }));
 
 export async function seo(nn: NgonNgu, slug: string) {
   const mon = await getKho(nn).mon(slug);
