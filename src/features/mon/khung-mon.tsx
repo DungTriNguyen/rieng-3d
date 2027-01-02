@@ -124,7 +124,10 @@ export function KhungMon({ mon, dsMau, dau, anh, than }: Props) {
               <ChonMau nhan={loi.mon.mau} ten="mau" ds={mon.mau} chon={mau.id} dat={(id) => dat({ mau: id })} />
               {thieuMau && (
                 <p className="mt-1 text-[.95rem] text-phu">
-                  {loi.mon.thieuMau(thieuMau.ten.toLowerCase(), mau.ten.toLowerCase())}
+                  {loi.mon[mon.mauHet.includes(thieuMau) ? "hetMau" : "thieuMau"](
+                    thieuMau.ten.toLowerCase(),
+                    mau.ten.toLowerCase(),
+                  )}
                 </p>
               )}
             </div>

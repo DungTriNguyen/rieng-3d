@@ -22,6 +22,13 @@
 6. **Tệp nào đã đưa lên từ trang quản trị thì bản trong repo chỉ còn là bản dự phòng.** Danh sách tệp được sửa ở `src/domain/tep-sua.ts`, tên ngoài danh sách bị từ chối ở cả hai đầu.
 7. **Web khách ghi số bản đang chạy ở `/phien-ban.json`.** Trang quản trị đọc số này để báo khách đã thấy bản mới hay chưa, không đoán theo thời gian.
 
+### Bổ sung ngày 02/01/2027, khi làm phần cài đặt shop
+
+8. **Màu hết hàng nằm ở tệp riêng `mau-het.json`**, chỉ gồm mã các màu đang hết, thay cho trường `conHang` trong `mau-nhua.json`. Tệp đã đưa lên từ trang quản trị sẽ đè bản trong repo, nên để chung thì lần sau thêm màu hay sửa mã màu trong repo sẽ bị bản cũ che mất.
+9. **Bản đã đưa lên có thể cũ hơn danh sách món và màu trong repo.** Món mới chưa có dòng giá thì coi như trống, dòng của món hoặc màu không còn nữa thì bỏ qua. Bài thử vẫn giữ tệp trong repo đủ và đúng.
+10. **Màu hết thì ẩn khỏi mọi chỗ chọn, nhưng web vẫn giữ ảnh và mã màu của nó.** Link xem lại là bằng chứng khách đã đặt gì, nên phải hiện đúng màu cũ kèm câu báo tạm hết.
+11. **Ô gõ sai thì gửi nguyên chữ lên máy chủ** để bị từ chối ở đúng ô đó. Trình duyệt không tự đoán, không lặng lẽ biến thành ô trống.
+
 ## Đã cân nhắc
 
 | Cách | Vì sao không chọn |
@@ -40,6 +47,7 @@
 - **Khó hơn:** web cập nhật sau vài phút chứ không tức thì. Gói miễn phí có 3.000 phút build mỗi tháng, mỗi lúc một build. Bấm dồn thì Cloudflare gộp các lượt đang xếp hàng.
 - **Thêm trường mới vào lược đồ** thì phải có giá trị mặc định, hoặc viết bước đổi dữ liệu. Nếu không, bản đã lưu trên R2 sẽ làm build dừng. Web khách lúc đó vẫn chạy bản cũ.
 - **Hai Worker, hai lần nối repo.** Không đưa cả hai lên trong một lần build, vì Cloudflare Builds ép tên Worker theo Worker đang nối, sẽ ghi đè web khách.
+- **Giờ CPU:** gói miễn phí cho 10 ms mỗi lượt. Xem và lưu thì nhẹ. Đưa lên web phải kiểm cả bộ nội dung, đo ở máy là khoảng 21 ms lượt đầu, 3 tới 5 ms các lượt sau. Cloudflare cho vượt khi lâu lâu mới có một lượt như vậy. Nếu bấm Đưa lên mà báo lỗi 1102 thì bỏ bước kiểm cả bộ ở đây, vì lúc build vẫn kiểm lại.
 - **Chưa kiểm được trên máy chủ thật:** lệnh build có đọc được khóa của Cloudflare Builds hay không. Tài liệu chỉ nói khóa dùng để đưa lên. Nếu không đọc được thì chuyển bước build vào lệnh deploy, không phải đổi kiến trúc.
 - Khi chưa lấy được bản đăng, build vẫn chạy với nội dung trong repo và ghi lời nhắc. Sau lần đưa lên đầu tiên thành công, đổi `BAT_BUOC` trong `scripts/lay-noi-dung.ts` thành `true`, để lỗi tải không làm web lùi về bản cũ.
 - **Xem lại khi:** có người thứ hai cùng sửa, hoặc khi số lần build chạm giới hạn.

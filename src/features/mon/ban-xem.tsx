@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { ghiGia, tamTinh } from "@/domain/gia";
 import { linkXem, thamSo } from "@/domain/lien-ket";
 import { maDoiChieu } from "@/domain/ma-doi-chieu";
@@ -15,9 +15,11 @@ import { useLuaChon } from "./dung-chon";
 import type { MonGon } from "./mon-gon";
 
 /** Bản xem thử mở từ link: để shop đối chiếu, hoặc để khách gửi cho người khác xem. */
-export function BanXem({ mon, dsMau, anh }: { mon: MonGon; dsMau: MauNhua[]; anh: ReactNode }) {
+export function BanXem({ mon: goc, dsMau, anh }: { mon: MonGon; dsMau: MauNhua[]; anh: ReactNode }) {
   const nn = useNn();
   const loi = useChu();
+  // Link có thể là của đơn đang làm, nên màu hết nhựa sau đó vẫn phải hiện đúng màu khách đã đặt.
+  const mon = useMemo(() => ({ ...goc, mau: [...goc.mau, ...goc.mauHet] }), [goc]);
   const { chon } = useLuaChon(mon, dsMau);
   const hien = chon.chu.trim() || mon.khac.goiY;
   const { phong, rongEm } = useVuaMon(hien, mon.khac);
@@ -53,6 +55,7 @@ export function BanXem({ mon, dsMau, anh }: { mon: MonGon; dsMau: MauNhua[]; anh
         <p role="status" className={baoLoi ? "" : "sr-only"}>
           {baoLoi && `${baoLoi} ${loi.xem.suaTruoc}`}
         </p>
+        {mon.mauHet.includes(mau) && <p>{loi.mon.dangHet(mau.ten.toLowerCase())}</p>}
         <dl className="so-lieu">
           {dong.map(([t, d]) => (
             <div key={t}>

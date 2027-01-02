@@ -1,12 +1,24 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
-import type { CuaHang } from "@/domain/cua-hang";
+import { DS_TEP_SUA, laTepSua, type TepSua } from "@/domain/tep-sua";
 import { Logo } from "@/shared/ui/logo";
-import type { KetQuaDuaLen, LoiO, TepDaLuu, TrangThai } from "../chung/api";
+import type { DanhMuc, KetQuaDuaLen, LoiO, TepDaLuu, TrangThai } from "../chung/api";
 import { tinhTrang } from "../chung/tinh-trang";
 import { chuChung } from "./chu";
-import { TrangCuaHang } from "./cua-hang";
+import { mucCuaHang } from "./cua-hang";
+import { mucDieuKhoan } from "./dieu-khoan";
+import { mucGiaNhom } from "./gia-nhom";
 import { goi, type KetQua } from "./goi";
+import { KhungSua } from "./khung-sua";
+import { mucMauHet } from "./mau-het";
+import type { MucBatKy } from "./muc";
 import { TrangDau } from "./trang-dau";
+
+const MUC: Record<TepSua, MucBatKy> = {
+  "mau-het": mucMauHet,
+  "gia-nhom": mucGiaNhom,
+  "dieu-khoan": mucDieuKhoan,
+  "cua-hang": mucCuaHang,
+};
 
 /** Hỏi lại web khách sau chừng này, trong lúc chờ dựng xong. */
 const HOI_LAI = 10_000;
@@ -17,8 +29,30 @@ const nghe = (f: () => void) => {
 };
 const useTrang = () => useSyncExternalStore(nghe, () => location.hash.replace(/^#\/?/, ""));
 
-type Tep = { noiDung: CuaHang; daLuu: string; lan: number };
+/** go: những gì đang nằm trong các ô. daLuu: các ô lúc vừa lưu, để biết có gì chưa lưu. */
+type Tep = { go: unknown; daLuu: string; lan: number };
+type DuLieu = { danhMuc: DanhMuc; tep: Record<TepSua, Tep> };
 type TinhHinh = { t: TrangThai; bayGio: number };
+
+const moTep = (ten: TepSua, x: TepDaLuu, danhMuc: DanhMuc): Tep => {
+  const go = MUC[ten].raGo(x.noiDung, danhMuc);
+  return { go, daLuu: JSON.stringify(go), lan: x.lan };
+};
+
+async function taiDuLieu(): Promise<KetQua<DuLieu>> {
+  const [dm, ...ds] = await Promise.all([
+    goi<DanhMuc>("GET", "/api/danh-muc"),
+    ...DS_TEP_SUA.map((t) => goi<TepDaLuu>("GET", `/api/tep/${t}`)),
+  ]);
+  if (!dm.duoc) return dm;
+  const tep = {} as Record<TepSua, Tep>;
+  for (const [i, t] of DS_TEP_SUA.entries()) {
+    const kq = ds[i]!;
+    if (!kq.duoc) return kq;
+    tep[t] = moTep(t, kq.than, dm.than);
+  }
+  return { duoc: true, than: { danhMuc: dm.than, tep } };
+}
 
 /** Chưa có tên miền thì trang quản trị đoán địa chỉ web khách từ địa chỉ của chính nó. */
 const diaChiWeb = (t: TrangThai | undefined) => {
@@ -30,7 +64,7 @@ const diaChiWeb = (t: TrangThai | undefined) => {
 export function UngDung() {
   const trang = useTrang();
   const [th, datTh] = useState<TinhHinh | null>(null);
-  const [tep, datTep] = useState<Tep | null>(null);
+  const [dl, datDl] = useState<DuLieu | null>(null);
   const [lanGoi, datLanGoi] = useState<KetQuaDuaLen["goi"] | null>(null);
   const [dangDua, datDangDua] = useState(false);
   const [loi, datLoi] = useState<string | null>(null);
@@ -44,10 +78,9 @@ export function UngDung() {
 
   useEffect(() => {
     void hoi();
-    void goi<TepDaLuu>("GET", "/api/tep/cua-hang").then((kq) => {
-      if (!kq.duoc) return datLoiTai(kq.loi[0]?.chu ?? chuChung.matMang);
-      const noiDung = kq.than.noiDung as CuaHang;
-      datTep({ noiDung, daLuu: JSON.stringify(noiDung), lan: kq.than.lan });
+    void taiDuLieu().then((kq) => {
+      if (kq.duoc) datDl(kq.than);
+      else datLoiTai(kq.loi[0]?.chu ?? chuChung.matMang);
     });
   }, [hoi]);
 
@@ -61,18 +94,21 @@ export function UngDung() {
     return () => clearInterval(id);
   }, [dangCho, hoi]);
 
-  const chuaLuu = !!tep && JSON.stringify(tep.noiDung) !== tep.daLuu;
+  const datTep = (ten: TepSua, sua: (cu: Tep) => Tep) =>
+    datDl((cu) => cu && { ...cu, tep: { ...cu.tep, [ten]: sua(cu.tep[ten]) } });
+  const chuaLuu = dl ? DS_TEP_SUA.filter((t) => JSON.stringify(dl.tep[t].go) !== dl.tep[t].daLuu) : [];
+  const coChuaLuu = chuaLuu.length > 0;
   useEffect(() => {
-    if (!chuaLuu) return;
+    if (!coChuaLuu) return;
     const giu = (e: BeforeUnloadEvent) => e.preventDefault();
     addEventListener("beforeunload", giu);
     return () => removeEventListener("beforeunload", giu);
-  }, [chuaLuu]);
+  }, [coChuaLuu]);
 
-  const luu = async (noiDung: CuaHang): Promise<LoiO[]> => {
-    const kq = await goi<TepDaLuu>("PUT", "/api/tep/cua-hang", { noiDung, lan: tep?.lan ?? 0 });
+  const luu = async ({ danhMuc, tep }: DuLieu, ten: TepSua, noiDung: unknown): Promise<LoiO[]> => {
+    const kq = await goi<TepDaLuu>("PUT", `/api/tep/${ten}`, { noiDung, lan: tep[ten].lan });
     if (!kq.duoc) return kq.loi;
-    datTep({ noiDung: kq.than.noiDung as CuaHang, daLuu: JSON.stringify(kq.than.noiDung), lan: kq.than.lan });
+    datTep(ten, () => moTep(ten, kq.than, danhMuc));
     datLanGoi(null);
     await hoi();
     return [];
@@ -114,17 +150,28 @@ export function UngDung() {
               {chuChung.taiLai}
             </button>
           </div>
-        ) : !tt || !tep ? (
+        ) : !tt || !dl ? (
           <p role="status">{chuChung.dangTai}</p>
-        ) : trang === "cua-hang" ? (
-          <TrangCuaHang
-            noiDung={tep.noiDung}
-            chuaLuu={chuaLuu}
-            doi={(noiDung) => datTep({ ...tep, noiDung })}
-            luu={luu}
+        ) : laTepSua(trang) ? (
+          <KhungSua
+            key={trang}
+            ten={trang}
+            muc={MUC[trang]}
+            go={dl.tep[trang].go}
+            chuaLuu={chuaLuu.includes(trang)}
+            danhMuc={dl.danhMuc}
+            doi={(go) => datTep(trang, (cu) => ({ ...cu, go }))}
+            luu={(noiDung) => luu(dl, trang, noiDung)}
           />
         ) : (
-          <TrangDau tinhTrang={tt} daSua={th.t.daSua} dangDua={dangDua} loi={loi} duaLen={() => void duaLen()} />
+          <TrangDau
+            tinhTrang={tt}
+            daSua={th.t.daSua}
+            chuaLuu={chuaLuu}
+            dangDua={dangDua}
+            loi={loi}
+            duaLen={() => void duaLen()}
+          />
         )}
       </main>
     </>

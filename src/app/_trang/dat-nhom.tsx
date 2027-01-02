@@ -1,4 +1,5 @@
 import { dinhDangTien, hienGia, hienSoNgay } from "@/domain/gia";
+import { giaTungMoc } from "@/domain/gia-nhom";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import { getKho } from "@/data";
 import { FormNhom } from "@/features/nhom";
@@ -21,7 +22,7 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
     .sort((a, b) => Number(b.slug === MON_DAU) - Number(a.slug === MON_DAU));
   if (!mon.length) throw new Error("Trang đặt nhóm cần ít nhất một món có datNhom");
   const t = chuTrangTheo(nn).datNhom;
-  const giaTheoSo = (slug: string) => nhom.gia[slug] ?? [];
+  const giaTheoSo = (slug: string) => giaTungMoc(nhom, slug);
   const conTrong = mon.some((m) => giaTheoSo(m.slug).includes(null));
 
   return (

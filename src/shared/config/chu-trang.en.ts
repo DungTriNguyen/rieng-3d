@@ -22,7 +22,7 @@ export const chuTrangEn: ChuTrang = {
     chuTa:
       "Letters and base are one piece, with accents joined to the letters so they do not snap. We draw each name by hand and you check it before we print.",
     chuNut: "Make this name",
-    mauDe: (n) => `Pick one of ${n} plastic colours`,
+    mauDe: (n) => (n > 1 ? `Pick one of ${n} plastic colours` : "One plastic colour in stock"),
     mauTa:
       "Each item is printed in one colour. Tap one to see the whole site in it. The plastic can look slightly different from your screen.",
     mauNut: "See the plastics",
@@ -45,7 +45,7 @@ export const chuTrangEn: ChuTrang = {
   },
   tatCaMon: {
     tieuDe: "3D printed items with your name",
-    moTa: "Standing names, name keychains, desk letters and little houses. Each has a price, size, lead time, five plastic colours and a lettering preview.",
+    moTa: "Standing names, name keychains, desk letters and little houses. Each has a price, size, lead time, plastic colours and a lettering preview.",
   },
   xem: {
     moTa: (ten) =>
@@ -117,7 +117,7 @@ export const chuTrangEn: ChuTrang = {
     tieuDe: "PLA, PETG and the colours you can pick",
     moDau:
       "Each item is printed in one plastic colour. The colour is in the plastic, not painted on. Pick one here and the whole site follows, on every item you open.",
-    mauDe: (n) => `${n} plastic colours`,
+    mauDe: (n) => (n > 1 ? `${n} plastic colours` : "One plastic colour"),
     mauTa:
       "Illustrations, coloured on a computer as a preview. Real plastic looks slightly different, white and black most of all.",
     loaiDe: "PLA or PETG",

@@ -109,6 +109,8 @@ export const chuEn: Chu = {
     datNhom: "Order this for a group",
     giaTuTa: "The price depends on the length of the name. We confirm it with the approval image.",
     thieuMau: (muon, gan) => `This item does not come in ${muon}. The closest colour is ${gan}.`,
+    hetMau: (muon, gan) => `We are out of ${muon} for now. The closest colour is ${gan}.`,
+    dangHet: (mau) => `We are out of ${mau} for now. Message us to ask when it is back, or switch to another colour.`,
     kyTu: (k) => `We cannot print ${k}. Please use letters, numbers and common punctuation.`,
     deLamGi: "What it is for",
     cachLam: "How it is made",

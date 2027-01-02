@@ -5,13 +5,15 @@ import { chuChung, CHU_MUC, chuTinhTrang } from "./chu";
 type Props = {
   tinhTrang: TinhTrang;
   daSua: TepSua[];
+  /** Mục đang có chữ gõ dở, mới nằm trên máy này. */
+  chuaLuu: TepSua[];
   dangDua: boolean;
   loi: string | null;
   duaLen: () => void;
 };
 
 /** Trong trang quản trị, màu của shop chỉ có một nghĩa: chỗ này đã sửa mà khách chưa thấy. */
-export function TrangDau({ tinhTrang, daSua, dangDua, loi, duaLen }: Props) {
+export function TrangDau({ tinhTrang, daSua, chuaLuu, dangDua, loi, duaLen }: Props) {
   const { de, chu, nut } = chuTinhTrang(tinhTrang);
   const noi = tinhTrang.kieu === "da-sua";
   return (
@@ -38,6 +40,7 @@ export function TrangDau({ tinhTrang, daSua, dangDua, loi, duaLen }: Props) {
             <a href={`#/${t}`} className="grid gap-1 py-5">
               <span className="chu-de-muc text-[1.35rem]">{CHU_MUC[t].de}</span>
               <span className="text-phu">{CHU_MUC[t].chu}</span>
+              {chuaLuu.includes(t) && <span className="mt-1 font-semibold">{chuChung.chuaLuuMuc}</span>}
               {daSua.includes(t) && (
                 <span className="mt-1 inline-flex items-center gap-2 font-semibold">
                   <span aria-hidden className="size-4 bg-nhan" />

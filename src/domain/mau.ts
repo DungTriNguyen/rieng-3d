@@ -46,3 +46,22 @@ export function mauGanNhat<M extends { id: string; hex: string }>(
   const xa = (m: M) => oklab(m.hex).reduce((t, x, i) => t + (x - a[i]!) ** 2, 0);
   return [...coSan].sort((x, y) => xa(x) - xa(y))[0]!;
 }
+
+type Mau = { id: string; hex: string };
+
+/**
+ * Món hiện màu nào khi khách chưa bấm chọn. Màu ghi trên link đi trước, rồi tới màu khách đã nhớ cho cả web.
+ * thieu: màu khách muốn mà món không có hoặc đang hết nhựa, khi đó lấy màu gần nhất.
+ * Màu đã nhớ mà hết nhựa thì bỏ qua, vì lúc đó cả web đã về màu của shop, món cũng phải theo.
+ */
+export function xetMau<M extends Mau>(
+  trenLink: string | null,
+  daNho: string,
+  mon: { mau: readonly M[]; mauHet: readonly M[] },
+  dsMau: readonly M[],
+): { mau: string; thieu?: M; theoLink: boolean } {
+  const link = [...dsMau, ...mon.mauHet].find((m) => m.id === trenLink);
+  const muon = link ?? dsMau.find((m) => m.id === daNho);
+  const mau = muon ? mauGanNhat(muon, mon.mau).id : mon.mau[0]!.id;
+  return { mau, thieu: muon?.id === mau ? undefined : muon, theoLink: Boolean(link) };
+}

@@ -12,7 +12,7 @@ import chinhSach from "@/content/chinh-sach.json";
 import { getKho, taoKho } from "@/data";
 import { diaChiCu } from "../../scripts/dia-chi-cu";
 
-const tho = { mon, dip: chuDe, mau, anh, hoiDap, dieuKhoan, giaNhom, cuaHang, chinhSach, nguonAnh };
+const tho = { mon, dip: chuDe, mau, mauHet: [], anh, hoiDap, dieuKhoan, giaNhom, cuaHang, chinhSach, nguonAnh };
 const nha = mon.find((m) => m.slug === "can-nha-nho")!;
 /** Một mẫu của người khác, dùng để thử luật giấy phép. Món đang bày đều do shop tự vẽ. */
 const thietKe = { ten: "Little house", tacGia: "Ai Đó", link: "https://vi.du/mau", giayPhep: "CC BY 4.0" };

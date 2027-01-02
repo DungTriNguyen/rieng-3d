@@ -1,4 +1,4 @@
-import { soThapPhan } from "@/domain/bai-viet";
+import { soThapPhan } from "@/domain/so";
 import type { NgonNgu } from "@/domain/ngon-ngu";
 import { getKho } from "@/data";
 import { FormRieng } from "@/features/lam-rieng";
@@ -37,7 +37,12 @@ export async function Trang({ nn }: { nn: NgonNgu }) {
       <MucDoc de={t.soDe}>
         <dl className="so-lieu">
           {t
-            .so(khoan.datCocPhanTram, khoan.suaHinhLan, soThapPhan(khoan.saiSoMm, nn), khoan.canhDaiNhatMm / 10)
+            .so(
+              khoan.datCocPhanTram,
+              khoan.suaHinhLan,
+              soThapPhan(khoan.saiSoMm, nn),
+              soThapPhan(khoan.canhDaiNhatMm / 10, nn),
+            )
             .map((x) => (
               <div key={x.de}>
                 <dt>{x.de}</dt>

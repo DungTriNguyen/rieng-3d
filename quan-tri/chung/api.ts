@@ -10,6 +10,12 @@ export type TrangThai = {
   /** Bản web khách đang chạy. null là không đọc được. */
   web: PhienBan | null;
 };
+/** Những gì màn hình sửa cần biết về món và màu. */
+export type DanhMuc = {
+  mau: { id: string; ten: string; hex: string }[];
+  /** Các món đặt được theo nhóm. gia là giá lẻ. */
+  nhom: { slug: string; ten: string; gia: number }[];
+};
 export type TepDaLuu = {
   noiDung: unknown;
   /** Số lần đã lưu, gửi kèm khi lưu để không đè lên máy khác. */ lan: number;

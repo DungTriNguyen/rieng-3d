@@ -19,6 +19,7 @@ import {
   type NguonAnh,
 } from "@/domain/mon";
 import { mauGanNhat } from "@/domain/mau";
+import { loiMauHet, mauHetSchema } from "@/domain/mau-het";
 import { xepDip } from "@/domain/lich";
 import { NGON_NGU, type NgonNgu } from "@/domain/ngon-ngu";
 import { duLieuTho, TEP_GOC, type BoTep, type DuLieuTho } from "./tep";
@@ -34,10 +35,12 @@ export interface Kho {
   dsDip(luc?: number): Promise<DipDayDu[]>;
   dip(slug: string): Promise<DipDayDu | null>;
   monCuaDip(slug: string): Promise<MonDayDu[]>;
-  /** mau: các màu của món. Bỏ trống là mọi màu nhựa đang có. */
+  /** mau: các màu của món, tính cả màu đang hết. Bỏ trống là mọi màu nhựa. */
   anh(a: AnhMon, mau?: MauNhua[]): AnhDayDu;
-  /** Mọi màu nhựa, màu đầu là màu của shop. */
+  /** Các màu nhựa còn hàng. Màu đầu là màu của shop, hết thì màu kế tiếp thế chỗ. */
   dsMau(): MauNhua[];
+  /** Các màu nhựa đang hết, để link khách đã gửi từ trước vẫn hiện đúng màu. */
+  dsMauHet(): MauNhua[];
   hoiDap(): Promise<HoiDap[]>;
   dieuKhoan(): Promise<DieuKhoan>;
   /** Giá một cái theo số lượng của các món đặt nhóm. */
@@ -72,6 +75,10 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
       .parse(tho.mau)
       .map((m) => [m.id, m]),
   );
+  const het = mauHetSchema.parse(tho.mauHet);
+  const loiHet = loiMauHet(het, [...mau.values()], dsMon);
+  if (loiHet) throw new Error(loiHet);
+  const conHang = (m: MauNhua) => !het.includes(m.id);
   const anhGoc = z.record(z.string(), thongSoAnhSchema).parse(tho.anh);
   const dsNguonAnh = z.array(nguonAnhSchema).parse(tho.nguonAnh);
   const khoan = dieuKhoanSchema.parse(tho.dieuKhoan);
@@ -107,20 +114,24 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     coSeo.map((x) => x.seo.moTa),
   );
 
-  const dsMau = [...mau.values()];
+  const moiMau = [...mau.values()];
+  const dsMau = moiMau.filter(conHang);
   const motAnh = ({ ta, loai, viTri }: AnhMon, tep: string, tenMau = "") => {
     const t = anhGoc[tep];
     if (!t) throw new Error(`Thiếu ảnh ${tep}: đặt ảnh gốc vào assets-src/ rồi chạy npm run anh`);
     return { tep, ta: ta.replace("{mau}", tenMau.toLowerCase()), loai, viTri, ...t };
   };
-  const anh = (a: AnhMon, cacMau: MauNhua[] = dsMau): AnhDayDu => {
+  const anh = (a: AnhMon, cacMau: MauNhua[] = moiMau): AnhDayDu => {
     if (!a.theoMau) return motAnh(a, a.tep);
+    const con = cacMau.filter(conHang);
+    /** Màu còn hàng thì hiện ảnh màu còn hàng gần nhất, màu đã hết thì hiện đúng ảnh của nó. */
+    const anhCua = (x: MauNhua) => mauGanNhat(x, conHang(x) ? con : cacMau).id;
     const theoMau = cacMau.map((m) => ({
       ...motAnh(a, `${a.tep}-${m.id}`, m.ten),
       mau: m.id,
-      cho: dsMau.filter((x) => mauGanNhat(x, cacMau).id === m.id).map((x) => x.id),
+      cho: moiMau.filter((x) => anhCua(x) === m.id).map((x) => x.id),
     }));
-    const cuaShop = mauGanNhat(dsMau[0]!, cacMau);
+    const cuaShop = mauGanNhat(dsMau[0]!, con);
     return { ...motAnh(a, `${a.tep}-${cuaShop.id}`, cuaShop.ten), theoMau };
   };
   const monDayDu = dsMon.map((m): MonDayDu => {
@@ -130,7 +141,13 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
       if (!x) throw new Error(`${m.slug}: không có màu nhựa ${id}`);
       return x;
     });
-    return { ...m, mau: mauMon, anh: m.anh.map((a) => anh(a, mauMon)), bac: bacGia(giaTheoSo, m.slug) };
+    return {
+      ...m,
+      mau: mauMon.filter(conHang),
+      mauHet: mauMon.filter((x) => !conHang(x)),
+      anh: m.anh.map((a) => anh(a, mauMon)),
+      bac: bacGia(giaTheoSo, m.slug),
+    };
   });
   const timMon = (noi: string, slug: string): MonDayDu => {
     const m = monDayDu.find((x) => x.slug === slug);
@@ -174,6 +191,7 @@ export function taoKho(tho: DuLieuTho, nn: NgonNgu = "vi"): Kho {
     },
     anh,
     dsMau: () => dsMau,
+    dsMauHet: () => moiMau.filter((m) => !conHang(m)),
     hoiDap: async () => hoi,
     dieuKhoan: async () => khoan,
     giaNhom: async () => giaTheoSo,

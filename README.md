@@ -46,7 +46,7 @@ Nhánh chưa gộp cũng được Cloudflare dựng thử, với bộ biến ri�
 
 ### Nội dung sửa từ trang quản trị
 
-Trước mỗi lần build trên Cloudflare, `scripts/lay-noi-dung.ts` lấy bản chủ shop đưa lên gần nhất và chép đè lên `src/content/` trong máy build. Tệp đang được sửa từ trang quản trị (danh sách ở `src/domain/tep-sua.ts`, hiện có `cua-hang.json`) thì bản trong repo chỉ còn là bản dự phòng.
+Trước mỗi lần build trên Cloudflare, `scripts/lay-noi-dung.ts` lấy bản chủ shop đưa lên gần nhất và chép đè lên `src/content/` trong máy build. Tệp đang được sửa từ trang quản trị (danh sách ở `src/domain/tep-sua.ts`, hiện có `mau-het.json`, `gia-nhom.json`, `dieu-khoan.json`, `cua-hang.json`) thì bản trong repo chỉ còn là bản dự phòng.
 
 ## Thêm hoặc sửa món
 
@@ -70,6 +70,9 @@ Cũng nằm trong `src/content/`, không phải sửa code.
 
 5. Link Zalo, Messenger, Instagram, Telegram và tên, địa chỉ, mã số thuế người bán ghi ở `cua-hang.json`, chưa có thì để `null`. Có ít nhất một link thì web chỉ hiện các kênh có link.
 6. Giá đặt từ 10, 30, 50, 100 cái ghi ở `gia-nhom.json`, chưa chốt thì để `null`. Tổng tiền trên web tự lấy theo mốc khách đã đủ số cái.
+7. Hết một màu nhựa thì ghi mã màu vào `mau-het.json`, ví dụ `["do"]`. Màu đó ẩn khỏi mọi chỗ chọn, link khách đã gửi từ trước vẫn mở được.
+
+Các mục 1, 3, 5, 6, 7 sửa được ở trang quản trị, không cần đụng tới tệp, xem `docs/quan-tri.md`.
 
 Câu chữ trên web ghi ở `src/shared/config/`: `chu-giao-dien.ts` (nút, nhãn) và `chu-trang.ts` (từng trang).
 

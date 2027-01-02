@@ -12,6 +12,7 @@ import {
   type Canh,
   type YeuCauRieng,
 } from "@/domain/lam-rieng";
+import { soThapPhan } from "@/domain/so";
 import { moNhanTin } from "@/features/nhan-tin";
 import { useChu, useNn } from "@/shared/lib/ngon-ngu";
 import { HinhDo } from "./hinh-do";
@@ -123,7 +124,7 @@ export function FormRieng({ canhDaiNhatMm }: { canhDaiNhatMm: number }) {
               {t.saiSo(t.canh[k])}
             </p>
           ))}
-          {xet.luuY.includes("ghep") && <p className="text-phu">{t.luuY.ghep(canhDaiNhatMm / 10)}</p>}
+          {xet.luuY.includes("ghep") && <p className="text-phu">{t.luuY.ghep(soThapPhan(canhDaiNhatMm / 10, nn))}</p>}
         </div>
       </fieldset>
       <NhomChon

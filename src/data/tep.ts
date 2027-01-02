@@ -5,6 +5,7 @@ import cuaHang from "@/content/cua-hang.json";
 import dieuKhoan from "@/content/dieu-khoan.json";
 import giaNhom from "@/content/gia-nhom.json";
 import hoiDap from "@/content/hoi-dap.json";
+import mauHet from "@/content/mau-het.json";
 import mauNhua from "@/content/mau-nhua.json";
 import mon from "@/content/mon.json";
 import nguonAnh from "@/content/nguon-anh.json";
@@ -25,6 +26,7 @@ export const TEP_GOC = {
   "dieu-khoan": dieuKhoan,
   "gia-nhom": giaNhom,
   "hoi-dap": hoiDap,
+  "mau-het": mauHet,
   "mau-nhua": mauNhua,
   mon,
   "nguon-anh": nguonAnh,
@@ -40,7 +42,7 @@ export type BoTep = Record<keyof typeof TEP_GOC, unknown>;
 type TepCoBanDich = keyof BoTep extends infer T ? (T extends `en/${infer G}` ? G : never) : never;
 
 export type DuLieuTho = Record<
-  "mon" | "dip" | "mau" | "anh" | "hoiDap" | "dieuKhoan" | "giaNhom" | "cuaHang" | "chinhSach" | "nguonAnh",
+  "mon" | "dip" | "mau" | "mauHet" | "anh" | "hoiDap" | "dieuKhoan" | "giaNhom" | "cuaHang" | "chinhSach" | "nguonAnh",
   unknown
 >;
 
@@ -53,6 +55,7 @@ export function duLieuTho(t: BoTep, nn: NgonNgu): DuLieuTho {
     dieuKhoan: t["dieu-khoan"],
     giaNhom: t["gia-nhom"],
     cuaHang: t["cua-hang"],
+    mauHet: t["mau-het"],
     mon: dich("món", "mon", "slug"),
     dip: dich("dịp", "chu-de", "slug"),
     mau: dich("màu nhựa", "mau-nhua", "id"),
